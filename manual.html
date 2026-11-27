@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Marca Oficial • EL CÓNDOR Servicios Integrales</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --azul-condor: #0F2D59;
+            --azul-deep: #08162B;
+            --cyan-electric: #00A3E0;
+            --cyan-glow: rgba(0, 163, 224, 0.2);
+            --oro-alerta: #F59E0B;
+            --oro-glow: rgba(245, 158, 11, 0.2);
+            --dark-bg: #070B14;
+            --dark-surface: #0D1527;
+            --dark-card: #111C33;
+            --border-color: #1E2E4A;
+            --border-active: #00A3E0;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --text-dim: #64748B;
+            --success: #10B981;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Contenedor principal */
+        .wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px 80px 24px;
+        }
+
+        /* Header / Navbar */
+        header.top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7, 11, 20, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 24px;
+            margin-bottom: 30px;
+        }
+
+        .nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .badge-logo {
+            width: 42px;
+            height: 42px;
+            background: var(--azul-condor);
+            border: 1px solid var(--cyan-electric);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+        }
+
+        .badge-info h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-info h1 span.tag {
+            font-size: 0.7rem;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 163, 224, 0.15);
+            color: var(--cyan-electric);
+            padding: 2px 7px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 163, 224, 0.3);
+        }
+
+        .badge-info p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border: 1px solid transparent;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--cyan-electric);
+            color: #041021;
+        }
+
+        .btn-primary:hover {
+            background: #38bdf8;
+            box-shadow: 0 0 16px var(--cyan-glow);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--cyan-electric);
+            color: var(--cyan-electric);
+            background: rgba(0, 163, 224, 0.08);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(15, 45, 89, 0.5) 0%, rgba(13, 21, 39, 0.8) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(0, 163, 224, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 163, 224, 0.12);
+            border: 1px solid rgba(0, 163, 224, 0.3);
+            color: var(--cyan-electric);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .hero-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.7rem;
+            font-weight: 900;
+            line-height: 1.15;
+            color: #ffffff;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-title span.accent {
+            color: var(--cyan-electric);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #cbd5e1;
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+
+        .hero-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-meta-item {
+            font-size: 0.85rem;
+        }
+
+        .hero-meta-item .label {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+
+        .hero-meta-item .val {
+            font-weight: 700;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Secciones */
+        .section-box {
+            background: var(--dark-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 35px;
+            margin-bottom: 35px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 163, 224, 0.12);
+            color: var(--cyan-electric);
+            border: 1px solid rgba(0, 163, 224, 0.25);
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: -12px;
+            margin-bottom: 25px;
+        }
+
+        /* Grid de cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--cyan-electric);
+            transform: translateY(-2px);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .card-body {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* Quote box institucional */
+        .quote-box {
+            background: linear-gradient(90deg, rgba(15, 45, 89, 0.4) 0%, rgba(17, 28, 51, 0.4) 100%);
+            border-left: 4px solid var(--cyan-electric);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+
+        .quote-box .quote-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .quote-box .quote-label {
+            font-size: 0.8rem;
+            color: var(--cyan-electric);
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Visualizador de Logo SVG */
+        .logo-stage-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .logo-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-tab {
+            padding: 6px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            background: var(--dark-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-tab.active, .btn-tab:hover {
+            background: var(--cyan-electric);
+            color: #041021;
+            border-color: var(--cyan-electric);
+        }
+
+        .logo-stage {
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            min-height: 380px;
+            transition: background 0.3s ease;
+            position: relative;
+        }
+
+        .logo-stage.bg-dark {
+            background: #070B14;
+        }
+
+        .logo-stage.bg-navy {
+            background: #0F2D59;
+        }
+
+        .logo-stage.bg-white {
+            background: #FFFFFF;
+        }
+
+        .logo-stage svg {
+            max-width: 440px;
+            max-height: 340px;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Paleta de Colores Interactiva */
+        .swatch-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .swatch-preview {
+            height: 120px;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 12px;
+            position: relative;
+        }
+
+        .swatch-badge {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .swatch-info {
+            padding: 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .swatch-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .swatch-usage {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            min-height: 36px;
+        }
+
+        .swatch-codes {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+        }
+
+        .swatch-code-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .swatch-code-row:hover {
+            background: rgba(0, 163, 224, 0.15);
+            border-color: var(--cyan-electric);
+        }
+
+        .swatch-code-row .code-val {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .swatch-code-row .code-copy-icon {
+            color: var(--cyan-electric);
+            font-size: 0.7rem;
+        }
+
+        /* Tipografía */
+        .type-sample-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        .type-family-title {
+            font-size: 0.8rem;
+            color: var(--cyan-electric);
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .type-display {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .type-spec-list {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .type-spec-list li {
+            margin-bottom: 4px;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .type-spec-list li span.val {
+            font-family: 'JetBrains Mono', monospace;
+            color: #fff;
+        }
+
+        /* Mockup de Indumentaria Interactivo */
+        .uniform-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .uniform-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .uniform-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .uniform-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .uniform-tag {
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .uniform-preview {
+            background: #090e18;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 280px;
+        }
+
+        .shirt-mockup {
+            width: 220px;
+            height: 250px;
+            position: relative;
+            border-radius: 12px 12px 6px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .shirt-navy {
+            background: #0F2D59;
+        }
+
+        .shirt-black {
+            background: #121212;
+            border-color: #262626;
+        }
+
+        .shirt-collar {
+            width: 60px;
+            height: 20px;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0 0 30px 30px;
+            position: absolute;
+            top: 0;
+        }
+
+        .shirt-chest-logo {
+            position: absolute;
+            top: 50px;
+            left: 28px;
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px dashed var(--cyan-electric);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3px;
+        }
+
+        .shirt-chest-logo span {
+            font-size: 0.4rem;
+            font-weight: 800;
+            color: #fff;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .shirt-chest-name {
+            position: absolute;
+            top: 104px;
+            left: 28px;
+            font-size: 0.52rem;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+
+        .shirt-back-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .shirt-back-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+
+        .shirt-back-sub {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: var(--cyan-electric);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .shirt-back-services {
+            font-size: 0.48rem;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        .shirt-back-contact {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55rem;
+            font-weight: 700;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Tabla de Vehículos */
+        .fleet-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .fleet-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .fleet-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .fleet-spec-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: var(--radius-sm);
+        }
+
+        .fleet-spec-box h5 {
+            font-size: 0.85rem;
+            color: var(--cyan-electric);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fleet-spec-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Sticker de Tablero Interactivo */
+        .sticker-stage {
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+            background: #05080f;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .equipment-sticker {
+            width: 360px;
+            background: #FFFFFF;
+            color: #0A0F1D;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 2px solid #0F2D59;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+        }
+
+        .sticker-banner-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #0F2D59;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .sticker-brand-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #0F2D59;
+            line-height: 1;
+        }
+
+        .sticker-brand-sub {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #00A3E0;
+            letter-spacing: 0.5px;
+        }
+
+        .sticker-warning {
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            border-radius: 4px;
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #92400E;
+        }
+
+        .sticker-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+        }
+
+        .sticker-field {
+            background: #F1F5F9;
+            padding: 5px 8px;
+            border-radius: 4px;
+            border: 1px solid #CBD5E1;
+        }
+
+        .sticker-field .f-lbl {
+            font-size: 0.6rem;
+            color: #64748B;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .sticker-field .f-val {
+            font-weight: 800;
+            color: #0F2D59;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .sticker-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px dashed #CBD5E1;
+            padding-top: 8px;
+        }
+
+        .sticker-qr-mock {
+            width: 48px;
+            height: 48px;
+            background: #000;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.55rem;
+            font-family: 'JetBrains Mono', monospace;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .sticker-contact-info {
+            font-size: 0.68rem;
+            color: #334155;
+            text-align: right;
+            line-height: 1.3;
+        }
+
+        .sticker-contact-info strong {
+            color: #0F2D59;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+        }
+
+        /* Plantillas de Comunicación */
+        .template-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .template-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .template-box {
+            background: #070B14;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        /* Toast de copiado */
+        #copy-toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--cyan-electric);
+            color: #041021;
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.88rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 9999;
+            align-items: center;
+            gap: 8px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Reglas @media print para A4 impecable */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                font-size: 10pt;
+            }
+
+            header.top-nav, .nav-actions, .logo-controls, #copy-toast, .btn {
+                display: none !important;
+            }
+
+            .wrapper {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .hero-banner {
+                background: #0F2D59 !important;
+                color: #FFFFFF !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 25px !important;
+                page-break-after: always;
+            }
+
+            .hero-title {
+                color: #FFFFFF !important;
+                font-size: 24pt !important;
+            }
+
+            .section-box {
+                background: #FFFFFF !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 6px !important;
+                padding: 20px !important;
+                margin-bottom: 25px !important;
+                page-break-inside: avoid;
+            }
+
+            .section-title {
+                color: #0F2D59 !important;
+            }
+
+            .card, .swatch-card, .uniform-card, .fleet-card, .template-card {
+                background: #F8FAFC !important;
+                border: 1px solid #E2E8F0 !important;
+                color: #1E293B !important;
+                page-break-inside: avoid;
+            }
+
+            .card-title, .swatch-title {
+                color: #0F2D59 !important;
+            }
+
+            .card-body, .swatch-usage, .section-desc {
+                color: #475569 !important;
+            }
+
+            .logo-stage {
+                background: #FFFFFF !important;
+                border: 1px solid #E2E8F0 !important;
+            }
+
+            .quote-box {
+                background: #F1F5F9 !important;
+                border-left: 4px solid #0F2D59 !important;
+            }
+
+            .quote-box .quote-text {
+                color: #0F2D59 !important;
+            }
+
+            .template-box {
+                background: #F8FAFC !important;
+                color: #0F172A !important;
+                border: 1px solid #CBD5E1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Fijo con Navegación y Acciones -->
+    <header class="top-nav">
+        <div class="nav-inner">
+            <div class="brand-badge">
+                <div class="badge-logo">
+                    <!-- SVG mini icono -->
+                    <svg viewBox="0 0 500 500" width="100%" height="100%">
+                        <path d="M 135,212 L 250,115 L 365,212" fill="none" stroke="#00a3e0" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M 310,160 L 310,125 L 328,125 L 328,175 Z" fill="#00a3e0"/>
+                        <path d="M 188,183 L 168,214 L 184,214 L 176,239 L 198,206 L 181,206 Z" fill="#fff"/>
+                    </svg>
+                </div>
+                <div class="badge-info">
+                    <h1>EL CÓNDOR <span class="tag">MANUAL V1.0</span></h1>
+                    <p>Servicios Integrales • Manual de Identidad y Normas</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="copyWhatsAppSummary()">
+                    📱 Copiar Ficha WhatsApp
+                </button>
+                <button class="btn btn-primary" onclick="window.print()">
+                    🖨️ Imprimir / Guardar PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+
+        <!-- Hero Banner Principal -->
+        <div class="hero-banner">
+            <div class="hero-pill">⚡ Documento Técnico de Identidad • Edición 2026/2027</div>
+            <h1 class="hero-title">MANUAL DE MARCA <span class="accent">OFICIAL</span></h1>
+            <p class="hero-subtitle">
+                Sistema integral de identidad visual, fundamentos de ingeniería, arquitectura de comunicación y normas de aplicación en campo para <strong>EL CÓNDOR • Servicios Integrales</strong>.
+            </p>
+            <div class="hero-meta-grid">
+                <div class="hero-meta-item">
+                    <div class="label">Razón Comercial</div>
+                    <div class="val">EL CÓNDOR Servicios Integrales</div>
+                </div>
+                <div class="hero-meta-item">
+                    <div class="label">Titular & Dirección Técnica</div>
+                    <div class="val">Pablo Blanco & Asoc.</div>
+                </div>
+                <div class="hero-meta-item">
+                    <div class="label">Slogan Oficial Aprobado</div>
+                    <div class="val" style="color: var(--cyan-electric);">Mantenimiento y Soluciones Técnicas Integrales</div>
+                </div>
+                <div class="hero-meta-item">
+                    <div class="label">Canales Oficiales</div>
+                    <div class="val">IG • FB • TikTok • WhatsApp</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 1: ADN Y FILOSOFÍA -->
+        <div class="section-box" id="sec-adn">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-number">01</div>
+                    <h2 class="section-title">ADN, Propósito y Pilares Inquebrantables</h2>
+                </div>
+            </div>
+            <p class="section-desc">Definición estratégica de quiénes somos, qué problema resolvemos y el estándar ético y técnico que rige cada intervención.</p>
+
+            <div class="quote-box">
+                <div class="quote-label">Slogan Institucional de Portada</div>
+                <div class="quote-text">"Mantenimiento y Soluciones Técnicas Integrales"</div>
+                <div class="quote-label" style="margin-top: 10px; color: var(--text-muted);">Bajada Comercial y Valor Humano</div>
+                <div style="font-size: 1.05rem; color: #cbd5e1; font-weight: 500;">
+                    "Tranquilidad, seguridad y confort a través de soluciones técnicas profesionales."
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 25px;">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-title">Propósito Central</div>
+                    <div class="card-body">
+                        Garantizar la seguridad física, el confort térmico y la continuidad operativa de cada hogar, comercio y consorcio, transformando el mantenimiento técnico en un proceso transparente, medible y sin imprevistos.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🚀</div>
+                    <div class="card-title">Visión 2030</div>
+                    <div class="card-body">
+                        Consolidarse como la empresa líder en mantenimiento y soluciones técnicas en CABA y Zona Sur (Avellaneda, Quilmes, Bernal, Berazategui, Varela, La Plata), reconocida por su trazabilidad digital QR y contratos corporativos de alta fidelidad.
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; margin: 30px 0 15px 0; color: #fff;">
+                Los 4 Pilares Técnicos de El Cóndor
+            </h3>
+
+            <div class="grid-4">
+                <div class="card">
+                    <div class="card-icon">⚖️</div>
+                    <div class="card-title">1. Honestidad Técnica</div>
+                    <div class="card-body">
+                        Diagnóstico real sin sobrecostos ficticios. Si un componente tiene reparación segura, se repara; si requiere sustitución, se justifica con fotos y mediciones.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <div class="card-title">2. Materiales Líderes</div>
+                    <div class="card-body">
+                        Tolerancia cero a cables subnormalizados o insumos descartables. Trabajamos únicamente con <strong>Schneider, Prysmian, Steck, Kalop, Dahua, Uniview, Midea y BGH</strong>.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <div class="card-title">3. Trazabilidad QR</div>
+                    <div class="card-body">
+                        Cada equipo o tablero intervenido lleva una etiqueta QR con su <strong>Hoja de Vida Digital</strong>: fechas de service, mediciones eléctricas, gas refrigerante y fotos.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🤝</div>
+                    <div class="card-title">4. Llave en Mano</div>
+                    <div class="card-body">
+                        Presupuesto cerrado (Mano de Obra + Materiales de Primera). Cero sorpresas en obra: el cliente sabe exactamente qué paga y cuándo finaliza.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: ISOLOGOTIPO OFICIAL Y GEOMETRÍA -->
+        <div class="section-box" id="sec-logo">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-number">02</div>
+                    <h2 class="section-title">Isologotipo Oficial y Morfología</h2>
+                </div>
+                <div class="logo-controls">
+                    <button class="btn-tab active" onclick="setLogoBg('bg-dark')">Fondo Dark</button>
+                    <button class="btn-tab" onclick="setLogoBg('bg-navy')">Fondo Azul Cóndor</button>
+                    <button class="btn-tab" onclick="setLogoBg('bg-white')">Fondo Blanco Puro</button>
+                </div>
+            </div>
+            <p class="section-desc">Estructura geométrica original vectorizada de El Cóndor: doble caída de techo, chimenea técnica, ventana de inspección y la tríada operativa (Electricidad, CCTV, Climatización).</p>
+
+            <div class="logo-stage-container">
+                <div class="logo-stage bg-dark" id="main-logo-stage">
+                    <!-- SVG OFICIAL VECTORIZADO -->
+                    <svg id="official-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+                        <defs>
+                            <style>
+                                .roof-line { fill: none; stroke: #38bdf8; stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s; }
+                                .chimney-elem { fill: #38bdf8; transition: fill 0.3s; }
+                                .window-box { fill: none; stroke: #38bdf8; stroke-width: 4; transition: stroke 0.3s; }
+                                .window-cross { stroke: #38bdf8; stroke-width: 3; transition: stroke 0.3s; }
+                                .bolt-icon { fill: #00A3E0; }
+                                .cam-body-elem { fill: #38bdf8; transition: fill 0.3s; }
+                                .cam-lens-elem { fill: #070B14; }
+                                .cam-visor-elem { stroke: #38bdf8; stroke-width: 3; stroke-linecap: round; transition: stroke 0.3s; }
+                                .cam-bracket-elem { fill: none; stroke: #38bdf8; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s; }
+                                .ac-body-elem { fill: none; stroke: #00A3E0; stroke-width: 4.5; }
+                                .ac-line-elem { stroke: #00A3E0; stroke-width: 2.5; }
+                                .ac-flow-elem { fill: none; stroke: #00A3E0; stroke-width: 2.5; stroke-linecap: round; }
+                                .wave-elem { fill: none; stroke: #00A3E0; stroke-width: 6; stroke-linecap: round; }
+                                
+                                .txt-condor { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 42px; fill: #FFFFFF; letter-spacing: 4px; text-anchor: middle; transition: fill 0.3s; }
+                                .txt-servicios { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 24px; fill: #00A3E0; letter-spacing: 5px; text-anchor: middle; }
+                                .txt-slogan { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 13px; fill: #94A3B8; letter-spacing: 2px; text-anchor: middle; transition: fill 0.3s; }
+                            </style>
+                        </defs>
+                        
+                        <!-- House Roof -->
+                        <path class="roof-line" d="M 135,212 L 250,115 L 365,212" />
+                        <!-- Chimney -->
+                        <path class="chimney-elem" d="M 310,160 L 310,125 L 328,125 L 328,175 Z" />
+                        
+                        <!-- Window -->
+                        <rect class="window-box" x="235" y="137" width="30" height="30" />
+                        <line class="window-cross" x1="250" y1="137" x2="250" y2="167" />
+                        <line class="window-cross" x1="235" y1="152" x2="265" y2="152" />
+                        
+                        <!-- Icons Inside -->
+                        <!-- Lightning Bolt (Electricidad) -->
+                        <path class="bolt-icon" d="M 188,183 L 168,214 L 184,214 L 176,239 L 198,206 L 181,206 Z" />
+                        
+                        <!-- CCTV Camera (Seguridad Electrónica) -->
+                        <path class="cam-bracket-elem" d="M 242,212 L 242,228 L 254,228" />
+                        <rect class="cam-body-elem" x="220" y="195" width="45" height="19" rx="4" transform="rotate(-25 242 205)" />
+                        <rect class="cam-lens-elem" x="215" y="195" width="6" height="19" rx="1" transform="rotate(-25 242 205)" />
+                        <path class="cam-visor-elem" d="M 211,191 L 256,212" />
+                        
+                        <!-- AC Unit (Climatización) -->
+                        <rect class="ac-body-elem" x="282" y="195" width="56" height="22" rx="3.5" />
+                        <line class="ac-line-elem" x1="287" y1="211" x2="333" y2="211" />
+                        <path class="ac-flow-elem" d="M 292,223 C 291,228 295,232 294,237" />
+                        <path class="ac-flow-elem" d="M 310,223 C 309,228 313,232 312,237" />
+                        <path class="ac-flow-elem" d="M 328,223 C 327,228 331,232 330,237" />
+                        
+                        <!-- Wavy Base Curve -->
+                        <path class="wave-elem" d="M 145,255 C 200,270 290,240 355,255" />
+                        
+                        <!-- Logo Typography -->
+                        <text class="txt-condor" x="250" y="325">EL CÓNDOR</text>
+                        <text class="txt-servicios" x="250" y="365">SERVICIOS INTEGRALES</text>
+                        <text class="txt-slogan" x="250" y="405">MANTENIMIENTO Y SOLUCIONES TÉCNICAS</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 25px;">
+                <div class="card">
+                    <div class="card-title">Área de Protección (X)</div>
+                    <div class="card-body">
+                        Espacio perimetral libre equivalente a la altura de la letra <strong>"C"</strong> de CÓNDOR en todas las direcciones. Ningún elemento gráfico o texto secundario puede invadir esta zona.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Tamaño Mínimo</div>
+                    <div class="card-body">
+                        <strong>Impresión offset / digital:</strong> 30 mm de ancho.<br>
+                        <strong>Pantallas digitales:</strong> 110 px de ancho.<br>
+                        <strong>Bordado indumentaria:</strong> 75 mm de ancho en pecho izquierdo.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Usos Prohibidos</div>
+                    <div class="card-body">
+                        ❌ No distorsionar proporciones horizontales/verticales.<br>
+                        ❌ No cambiar los colores oficiales por verdes, rojos o violetas.<br>
+                        ❌ No colocar sombras difusas o biselados noventosos.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: PALETA CROMÁTICA TÉCNICA -->
+        <div class="section-box" id="sec-colores">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-number">03</div>
+                    <h2 class="section-title">Paleta Cromática Técnica</h2>
+                </div>
+                <div style="font-size: 0.82rem; color: var(--cyan-electric); font-family: 'JetBrains Mono', monospace;">
+                    Hacé clic en cualquier código para copiarlo al portapapeles
+                </div>
+            </div>
+            <p class="section-desc">Valores estandarizados para impresión en cuatricromía (CMYK), rotulación vehicular (Pantone) y entornos digitales (HEX y RGB).</p>
+
+            <div class="grid-4">
+                <!-- Color 1: Azul Cóndor -->
+                <div class="swatch-card">
+                    <div class="swatch-preview" style="background: #0F2D59;">
+                        <span class="swatch-badge">PRIMARIO</span>
+                    </div>
+                    <div class="swatch-info">
+                        <div class="swatch-title">Azul Cóndor</div>
+                        <div class="swatch-usage">Color dominante institucional. Transmite solidez, ingeniería, seriedad y respaldo.</div>
+                        <div class="swatch-codes">
+                            <div class="swatch-code-row" onclick="copyCode('#0F2D59', 'HEX Azul Cóndor')">
+                                <span>HEX</span>
+                                <span class="code-val">#0F2D59</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('rgb(15, 45, 89)', 'RGB Azul Cóndor')">
+                                <span>RGB</span>
+                                <span class="code-val">15, 45, 89</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('C83 M49 Y0 K65', 'CMYK Azul Cóndor')">
+                                <span>CMYK</span>
+                                <span class="code-val">83, 49, 0, 65</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('Pantone 295 C', 'Pantone Azul Cóndor')">
+                                <span>PANTONE</span>
+                                <span class="code-val">295 C</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color 2: Cyan Neón / Eléctrico -->
+                <div class="swatch-card">
+                    <div class="swatch-preview" style="background: #00A3E0;">
+                        <span class="swatch-badge" style="color: #000; background: #fff;">ACENTO</span>
+                    </div>
+                    <div class="swatch-info">
+                        <div class="swatch-title">Cyan Eléctrico</div>
+                        <div class="swatch-usage">Tecnología, refrigeración, señal viva y alta visibilidad nocturna / tableros.</div>
+                        <div class="swatch-codes">
+                            <div class="swatch-code-row" onclick="copyCode('#00A3E0', 'HEX Cyan Eléctrico')">
+                                <span>HEX</span>
+                                <span class="code-val">#00A3E0</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('rgb(0, 163, 224)', 'RGB Cyan Eléctrico')">
+                                <span>RGB</span>
+                                <span class="code-val">0, 163, 224</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('C100 M27 Y0 K12', 'CMYK Cyan Eléctrico')">
+                                <span>CMYK</span>
+                                <span class="code-val">100, 27, 0, 12</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('Pantone Process Cyan C', 'Pantone Cyan')">
+                                <span>PANTONE</span>
+                                <span class="code-val">Proc. Cyan C</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color 3: Oro Alerta / Energía -->
+                <div class="swatch-card">
+                    <div class="swatch-preview" style="background: #F59E0B;">
+                        <span class="swatch-badge" style="color: #000; background: #fff;">ALERTA / ENERGÍA</span>
+                    </div>
+                    <div class="swatch-info">
+                        <div class="swatch-title">Oro Cóndor</div>
+                        <div class="swatch-usage">Seguridad eléctrica, advertencias en calcos, llamadas a la acción y tensión viva.</div>
+                        <div class="swatch-codes">
+                            <div class="swatch-code-row" onclick="copyCode('#F59E0B', 'HEX Oro Cóndor')">
+                                <span>HEX</span>
+                                <span class="code-val">#F59E0B</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('rgb(245, 158, 11)', 'RGB Oro Cóndor')">
+                                <span>RGB</span>
+                                <span class="code-val">245, 158, 11</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('C0 M35 Y95 K4', 'CMYK Oro Cóndor')">
+                                <span>CMYK</span>
+                                <span class="code-val">0, 35, 95, 4</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('Pantone 1235 C', 'Pantone Oro')">
+                                <span>PANTONE</span>
+                                <span class="code-val">1235 C</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color 4: Negro Stealth Chasis -->
+                <div class="swatch-card">
+                    <div class="swatch-preview" style="background: #070B14; border-bottom: 1px solid #1E2E4A;">
+                        <span class="swatch-badge">CHASIS</span>
+                    </div>
+                    <div class="swatch-info">
+                        <div class="swatch-title">Negro Stealth</div>
+                        <div class="swatch-usage">Base de fondos oscuros, interfaces técnicas y uniformes de obra pesada.</div>
+                        <div class="swatch-codes">
+                            <div class="swatch-code-row" onclick="copyCode('#070B14', 'HEX Negro Stealth')">
+                                <span>HEX</span>
+                                <span class="code-val">#070B14</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('rgb(7, 11, 20)', 'RGB Negro Stealth')">
+                                <span>RGB</span>
+                                <span class="code-val">7, 11, 20</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('C65 M50 Y40 K90', 'CMYK Negro Profundo')">
+                                <span>CMYK</span>
+                                <span class="code-val">65, 50, 40, 90</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                            <div class="swatch-code-row" onclick="copyCode('Pantone Black 6 C', 'Pantone Negro')">
+                                <span>PANTONE</span>
+                                <span class="code-val">Black 6 C</span>
+                                <span class="code-copy-icon">📋</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 4: TIPOGRAFÍAS DE MARCA -->
+        <div class="section-box" id="sec-tipografia">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-number">04</div>
+                    <h2 class="section-title">Tipografías del Sistema</h2>
+                </div>
+            </div>
+            <p class="section-desc">Jerarquía tipográfica optimizada para lectura en pantallas técnicas, presupuestos ejecutivos y planos de obra.</p>
+
+            <div class="grid-3">
+                <div class="type-sample-card">
+                    <div class="type-family-title">TITULARES & MARCA</div>
+                    <div class="type-display">
+                        <div style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 900; line-height: 1.1; color: #fff;">
+                            Outfit
+                        </div>
+                        <div style="font-family: 'Outfit', sans-serif; font-size: 1rem; color: var(--cyan-electric); font-weight: 700; margin-top: 4px;">
+                            Aa Bb Cc 12345
+                        </div>
+                    </div>
+                    <ul class="type-spec-list">
+                        <li><span>Pesos oficiales:</span> <span class="val">800 ExtraBold / 900 Black</span></li>
+                        <li><span>Uso exclusivo:</span> <span class="val">Títulos, portadas, membretes</span></li>
+                        <li><span>Tracking (Espaciado):</span> <span class="val">+2% a +5% en mayúsculas</span></li>
+                    </ul>
+                </div>
+
+                <div class="type-sample-card">
+                    <div class="type-family-title">CUERPO, PRESUPUESTOS Y REPORTES</div>
+                    <div class="type-display">
+                        <div style="font-family: 'Inter', sans-serif; font-size: 2.2rem; font-weight: 700; line-height: 1.1; color: #fff;">
+                            Inter
+                        </div>
+                        <div style="font-family: 'Inter', sans-serif; font-size: 1rem; color: #94A3B8; font-weight: 400; margin-top: 4px;">
+                            Aa Bb Cc 12345
+                        </div>
+                    </div>
+                    <ul class="type-spec-list">
+                        <li><span>Pesos oficiales:</span> <span class="val">400 Regular / 600 SemiBold</span></li>
+                        <li><span>Uso exclusivo:</span> <span class="val">Presupuestos, memorias, chat</span></li>
+                        <li><span>Interlineado:</span> <span class="val">1.55 a 1.6 para máxima legibilidad</span></li>
+                    </ul>
+                </div>
+
+                <div class="type-sample-card">
+                    <div class="type-family-title">DATOS TÉCNICOS & CÓDIGO QR</div>
+                    <div class="type-display">
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: 700; line-height: 1.1; color: #fff;">
+                            JetBrains
+                        </div>
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--oro-alerta); font-weight: 600; margin-top: 4px;">
+                            [TÉCNICA_QR_220V]
+                        </div>
+                    </div>
+                    <ul class="type-spec-list">
+                        <li><span>Pesos oficiales:</span> <span class="val">500 Medium / 700 Bold</span></li>
+                        <li><span>Uso exclusivo:</span> <span class="val">Calcos tableros, seriales, amperajes</span></li>
+                        <li><span>Propiedad:</span> <span class="val">Ancho fijo para tablas y mediciones</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5: INDUMENTARIA Y EQUIPO DE CAMPO -->
+        <div class="section-box" id="sec-indumentaria">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-number">05</div>
+                    <h2 class="section-title">Indumentaria Técnica y Equipo de Campo</h2>
+                </div>
+            </div>
+            <p class="section-desc">Diseño normalizado para uniformes de Pablo, Cristian, Axel y Benjamín, garantizando presencia impecable tanto en countries como en obras pesadas.</p>
+
+            <div class="uniform-container">
+                <!-- Modelo A: Azul Marino Clásico -->
+                <div class="uniform-card">
+                    <div class="uniform-header">
+                        <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: #fff;">Modelo A • Azul Marino Clásico</h4>
+                        <span class="uniform-tag" style="background: rgba(15, 45, 89, 0.8); color: #38bdf8; border: 1px solid #00a3e0;">
+                            CLIENTES / VISITAS
+                        </span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">
+                        Uso preferencial para relevamientos en countries, oficinas comerciales, reuniones de consorcio y entregas finales de obra.
+                    </p>
+
+                    <div class="uniform-preview">
+                        <!-- Chomba Azul Marino -->
+                        <div class="shirt-mockup shirt-navy">
+                            <div class="shirt-collar"></div>
+                            
+                            <!-- Pecho Izquierdo -->
+                            <div class="shirt-chest-logo">
+                                <svg viewBox="0 0 500 500" width="100%" height="70%">
+                                    <path d="M 135,212 L 250,115 L 365,212" fill="none" stroke="#fff" stroke-width="36"/>
+                                    <path d="M 310,160 L 310,125 L 328,125 L 328,175 Z" fill="#fff"/>
+                                    <path d="M 188,183 L 168,214 L 184,214 L 176,239 L 198,206 L 181,206 Z" fill="#00a3e0"/>
+                                </svg>
+                                <span>CÓNDOR</span>
+                            </div>
+                            <div class="shirt-chest-name">PABLO B.</div>
+
+                            <!-- Espalda simulada -->
+                            <div class="shirt-back-content">
+                                <div class="shirt-back-title">EL CÓNDOR</div>
+                                <div class="shirt-back-sub">SERVICIOS INTEGRALES</div>
+                                <div class="shirt-back-services">
+                                    ❄️ CLIMATIZACIÓN<br>
+                                    ⚡ ELECTRICIDAD<br>
+                                    📹 CCTV & SEGURIDAD
+                                </div>
+                                <div class="shirt-back-contact">WA: 11 2613-9527</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
+                        • <strong>Material sugerido:</strong> Piqué de algodón 100% 24/1 azul marino noche.<br>
+                        • <strong>Frente:</strong> Bordado computarizado de 8x8 cm en pecho izquierdo.<br>
+                        • <strong>Espalda:</strong> Serigrafía plastisol de alta definición o vinilo textil blanco y cyan.
+                    </div>
+                </div>
+
+                <!-- Modelo B: Negro Stealth Operativo -->
+                <div class="uniform-card">
+                    <div class="uniform-header">
+                        <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: #fff;">Modelo B • Negro Stealth Operativo</h4>
+                        <span class="uniform-tag" style="background: #262626; color: #fff; border: 1px solid #404040;">
+                            OBRA PESADA / TABLEROS
+                        </span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">
+                        Uso en zanjeos, canalizaciones, picado de mampostería, pase de cables y montajes donde el polvo y la grasa mancharían telas claras.
+                    </p>
+
+                    <div class="uniform-preview">
+                        <!-- Chomba Negra -->
+                        <div class="shirt-mockup shirt-black">
+                            <div class="shirt-collar" style="border-bottom-color: rgba(255,255,255,0.2);"></div>
+                            
+                            <!-- Pecho Izquierdo -->
+                            <div class="shirt-chest-logo" style="border-color: #38bdf8;">
+                                <svg viewBox="0 0 500 500" width="100%" height="70%">
+                                    <path d="M 135,212 L 250,115 L 365,212" fill="none" stroke="#fff" stroke-width="36"/>
+                                    <path d="M 310,160 L 310,125 L 328,125 L 328,175 Z" fill="#fff"/>
+                                    <path d="M 188,183 L 168,214 L 184,214 L 176,239 L 198,206 L 181,206 Z" fill="#00a3e0"/>
+                                </svg>
+                                <span>CÓNDOR</span>
+                            </div>
+                            <div class="shirt-chest-name" style="color: #38bdf8;">TÉCNICO</div>
+
+                            <!-- Espalda simulada -->
+                            <div class="shirt-back-content">
+                                <div class="shirt-back-title" style="color: #fff;">EL CÓNDOR</div>
+                                <div class="shirt-back-sub" style="color: #38bdf8;">SOLUCIONES TÉCNICAS</div>
+                                <div class="shirt-back-services">
+                                    INGENIERÍA & MANTENIMIENTO<br>
+                                    TRAZABILIDAD QR<br>
+                                    SEGURIDAD CERTIFICADA
+                                </div>
+                                <div class="shirt-back-contact" style="border-color: #38bdf8; color: #38bdf8;">WA: 11 2613-9527</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
+                        • <strong>Material sugerido:</strong> Jersey de algodón pesado peinado o tela rip-stop antidesgarro.<br>
+                        • <strong>Resistencia:</strong> Cero visibilidad de marcas de roce o polvo de amoladora.<br>
+                        • <strong>Seguridad:</strong> Se complementa con chaleco reflectivo reglamentario según norma IRAM 3870.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 6: IDENTIFICACIÓN VEHICULAR (FLOTA EL CÓNDOR) -->
+        <div class="section-box" id="sec-flota">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-number">06</div>
+                    <h2 class="section-title">Rotulación de Flota y Vehículos</h2>
+                </div>
+            </div>
+            <p class="section-desc">Especificaciones técnicas para el ploteo vehicular del VW Gol 1.6 de Pablo y la Chery Tiggo de Cristian.</p>
+
+            <div class="fleet-card">
+                <div class="fleet-header">
+                    <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.2rem; color: #fff;">
+                        🚗 VW Gol 1.6 (Unidad Móvil 01 - Pablo) & Chery Tiggo (Unidad Móvil 02 - Cristian)
+                    </h4>
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; background: rgba(0, 163, 224, 0.15); color: var(--cyan-electric); padding: 4px 10px; border-radius: 4px;">
+                        PLÓTER CALANDRADO UV
+                    </span>
+                </div>
+
+                <div class="fleet-specs-grid">
+                    <div class="fleet-spec-box">
+                        <h5>🚪 Puertas Delanteras (Ambos lados)</h5>
+                        <p>
+                            • Isologotipo El Cóndor de <strong>35 x 25 cm</strong> en vinilo calandrado polimérico fundido.<br>
+                            • Leyenda inferior: <em>"Mantenimiento & Soluciones Técnicas"</em>.<br>
+                            • Teléfono de contacto directo: <strong>11 2613-9527</strong> en tipografía Inter SemiBold a 15 mm de altura.
+                        </p>
+                    </div>
+
+                    <div class="fleet-spec-box">
+                        <h5>🪟 Luneta Trasera (Visibilidad total)</h5>
+                        <p>
+                            • Vinilo <strong>microperforado homologado</strong> para no entorpecer la visión por retrovisor.<br>
+                            • Fondo Azul Cóndor (#0F2D59) degradado a Negro Stealth.<br>
+                            • Íconos de las 3 especialidades (Climatización • Electricidad • Cámaras CCTV).<br>
+                            • Código QR de 15 x 15 cm: <em>"Escaneá para coordinar tu service técnico"</em>.
+                        </p>
+                    </div>
+
+                    <div class="fleet-spec-box">
+                        <h5>⚠️ Zócalos y Paragolpes</h5>
+                        <p>
+                            • Banda reflectiva perimetral reglamentaria blanca/roja según <strong>Ley Nacional de Tránsito N° 24.449</strong>.<br>
+                            • Calco trasero discreto: <em>"Herramientas y escaleras aseguradas • Vehículo monitoreado"</em>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 7: SEÑALÉTICA DE OBRA Y CALCOS QR -->
+        <div class="section-box" id="sec-calcos">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-number">07</div>
+                    <h2 class="section-title">Señalética Técnica y Calcos Vinílicos para Equipos</h2>
+                </div>
+            </div>
+            <p class="section-desc">Etiquetas adhesivas indelebles para adherir a tableros eléctricos principales, condensadoras de aire y gabinetes CCTV para asegurar la trazabilidad.</p>
+
+            <div class="sticker-stage">
+                <!-- Calco de Tablero / Equipo en Vivo -->
+                <div class="equipment-sticker">
+                    <div class="sticker-banner-top">
+                        <div>
+                            <div class="sticker-brand-title">EL CÓNDOR</div>
+                            <div class="sticker-brand-sub">SERVICIOS INTEGRALES</div>
+                        </div>
+                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 700; color: #0F2D59;">
+                            TRAZABILIDAD QR<br>CERTIFICADA
+                        </div>
+                    </div>
+
+                    <div class="sticker-warning">
+                        <span style="font-size: 1rem;">⚠️</span>
+                        <span>INSTALACIÓN CONFORME A NORMA AEA 90364 / BUENAS PRÁCTICAS</span>
+                    </div>
+
+                    <div class="sticker-fields">
+                        <div class="sticker-field">
+                            <div class="f-lbl">ID EQUIPO / TABLERO</div>
+                            <div class="f-val">TAB-PPAL-0042</div>
+                        </div>
+                        <div class="sticker-field">
+                            <div class="f-lbl">FECHA SERVICE</div>
+                            <div class="f-val">26/11/2026</div>
+                        </div>
+                        <div class="sticker-field">
+                            <div class="f-lbl">TÉCNICO RESPONSABLE</div>
+                            <div class="f-val">PABLO BLANCO</div>
+                        </div>
+                        <div class="sticker-field">
+                            <div class="f-lbl">PRÓXIMO CONTROL</div>
+                            <div class="f-val">NOVIEMBRE 2027</div>
+                        </div>
+                    </div>
+
+                    <div class="sticker-footer">
+                        <div class="sticker-qr-mock">
+                            QR CODE<br>HISTORIAL
+                        </div>
+                        <div class="sticker-contact-info">
+                            <strong>Guardia & Asistencia Técnica:</strong><br>
+                            WhatsApp: +54 9 11 2613-9527<br>
+                            elcondorclimatizacion@gmail.com
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title">Especificación de Material</div>
+                    <div class="card-body">
+                        Vinilo autoadhesivo blanco de 100 micrones con <strong>laminado protector UV mate</strong> para resistir intemperie, lluvia, calor de compresores y limpieza química con hidrolavadora.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Ubicación en Climatización</div>
+                    <div class="card-body">
+                        Pegado en el lateral de la unidad exterior (junto a las válvulas de servicio) y en el borde interior del chasis plástico de la unidad interior (evaporadora).
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Ubicación en Electricidad</div>
+                    <div class="card-body">
+                        Pegado en la contratapa del tablero principal o seccional, inmediatamente visible al abrir la puerta ciega, junto al diagrama unifilar del circuito.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 8: TONO DE VOZ Y PROTOCOLOS COMERCIALES -->
+        <div class="section-box" id="sec-protocolos">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <div class="section-number">08</div>
+                    <h2 class="section-title">Tono de Voz y Protocolos Comerciales</h2>
+                </div>
+            </div>
+            <p class="section-desc">Estructura de comunicación directa, respetuosa y transparente para WhatsApp y presupuestos ejecutivos.</p>
+
+            <!-- Plantilla WhatsApp: Primer Contacto -->
+            <div class="template-card">
+                <div class="template-header">
+                    <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.05rem; color: #fff;">
+                        💬 Mensaje de Bienvenida y Coordinación de Relevamiento
+                    </h4>
+                    <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.75rem;" onclick="copyTemplate('tpl-bienvenida')">
+                        📋 Copiar Mensaje
+                    </button>
+                </div>
+                <div class="template-box" id="tpl-bienvenida">¡Hola [Nombre del Cliente]! 👋 Buenas tardes.
+
+Te saluda Pablo Blanco, titular de *EL CÓNDOR • Servicios Integrales*.
+
+Recibimos tu consulta por [instalación de aire / tablero eléctrico / cámaras de seguridad]. Para poder darte un presupuesto exacto y definitivo (sin imprevistos ni costos sorpresa en obra), coordinamos una visita técnica de relevamiento.
+
+En la visita:
+1. Verificamos la carga y capacidad eléctrica real de la línea.
+2. Definimos el mejor recorrido estético y seguro para las canalizaciones.
+3. Te entregamos un informe técnico y la cotización detallada en el día.
+
+¿Qué día y franja horaria te queda más cómodo para que pasemos por tu domicilio?
+
+Quedo a tu disposición.
+*EL CÓNDOR • Servicios Integrales*
+📞 11 2613-9527</div>
+            </div>
+
+            <!-- Plantilla WhatsApp: Envío de Presupuesto -->
+            <div class="template-card">
+                <div class="template-header">
+                    <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.05rem; color: #fff;">
+                        📑 Envío de Cotización Formal (Esquema 60/40 y Garantía)
+                    </h4>
+                    <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.75rem;" onclick="copyTemplate('tpl-presupuesto')">
+                        📋 Copiar Mensaje
+                    </button>
+                </div>
+                <div class="template-box" id="tpl-presupuesto">Estimado/a [Nombre del Cliente], te adjunto la propuesta técnica formal de *EL CÓNDOR*:
+
+📋 *Presupuesto Oficial:* [Número / Nombre de Obra]
+🛠️ *Alcance del Trabajo:* [Resumen conciso: ej. Instalación Split 6000 Fg + Tablero Seccional]
+⚡ *Materiales Incluidos:* 100% normalizados de primeras marcas (cables Prysmian/FacBSA, térmicas Schneider, cañería de cobre con aislación de 9mm).
+
+💰 *Condición Comercial:*
+• 60% de anticipo para reserva de fecha y acopio de materiales.
+• 40% restante contra entrega y prueba de funcionamiento satisfactoria.
+
+🛡️ *Garantía Escrita:* 12 meses sobre la instalación, respaldada con la Hoja de Vida y Trazabilidad QR del equipo.
+
+Podés confirmar la fecha de inicio respondiendo a este mensaje para reservar la cuadrilla operativa.
+
+Atentamente,
+*Pablo Blanco • EL CÓNDOR Servicios Integrales*</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast flotante de copiado -->
+    <div id="copy-toast">
+        <span>✅</span>
+        <span id="toast-text">Copiado al portapapeles</span>
+    </div>
+
+    <!-- Scripts Interactivos -->
+    <script>
+        // Cambiar fondo del visor de logo
+        function setLogoBg(bgClass) {
+            const stage = document.getElementById('main-logo-stage');
+            const svg = document.getElementById('official-logo-svg');
+            const roof = svg.querySelectorAll('.roof-line, .chimney-elem, .window-box, .window-cross, .cam-body-elem, .cam-visor-elem, .cam-bracket-elem');
+            const txtCondor = svg.querySelector('.txt-condor');
+            const txtSlogan = svg.querySelector('.txt-slogan');
+
+            stage.className = 'logo-stage ' + bgClass;
+
+            // Actualizar botones activos
+            document.querySelectorAll('.logo-controls .btn-tab').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (bgClass === 'bg-white') {
+                roof.forEach(el => {
+                    if (el.tagName === 'path' || el.tagName === 'rect' || el.tagName === 'line') {
+                        if (el.getAttribute('stroke')) el.style.stroke = '#0F2D59';
+                        if (el.getAttribute('fill') && el.getAttribute('fill') !== 'none') el.style.fill = '#0F2D59';
+                    }
+                });
+                txtCondor.style.fill = '#0F2D59';
+                txtSlogan.style.fill = '#475569';
+            } else if (bgClass === 'bg-navy') {
+                roof.forEach(el => {
+                    if (el.tagName === 'path' || el.tagName === 'rect' || el.tagName === 'line') {
+                        if (el.getAttribute('stroke')) el.style.stroke = '#38bdf8';
+                        if (el.getAttribute('fill') && el.getAttribute('fill') !== 'none') el.style.fill = '#38bdf8';
+                    }
+                });
+                txtCondor.style.fill = '#FFFFFF';
+                txtSlogan.style.fill = '#94A3B8';
+            } else { // dark
+                roof.forEach(el => {
+                    if (el.tagName === 'path' || el.tagName === 'rect' || el.tagName === 'line') {
+                        if (el.getAttribute('stroke')) el.style.stroke = '#38bdf8';
+                        if (el.getAttribute('fill') && el.getAttribute('fill') !== 'none') el.style.fill = '#38bdf8';
+                    }
+                });
+                txtCondor.style.fill = '#FFFFFF';
+                txtSlogan.style.fill = '#94A3B8';
+            }
+        }
+
+        // Copiar texto genérico con Toast
+        function showToast(msg) {
+            const toast = document.getElementById('copy-toast');
+            const text = document.getElementById('toast-text');
+            text.innerText = msg;
+            toast.style.display = 'flex';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2500);
+        }
+
+        function copyCode(val, desc) {
+            navigator.clipboard.writeText(val).then(() => {
+                showToast(`Copiado: ${desc} (${val})`);
+            });
+        }
+
+        function copyTemplate(id) {
+            const el = document.getElementById(id);
+            navigator.clipboard.writeText(el.innerText).then(() => {
+                showToast('Plantilla copiada para WhatsApp');
+            });
+        }
+
+        function copyWhatsAppSummary() {
+            const summary = `🦅 *EL CÓNDOR • Servicios Integrales*
+"Mantenimiento y Soluciones Técnicas Integrales"
+
+📍 CABA y Gran Buenos Aires (Zona Sur)
+❄️ Climatización (Split, Multi-split, VRF)
+⚡ Electricidad y Tableros Normalizados
+📹 Seguridad Electrónica y Cámaras CCTV
+🏠 Domótica y Automatización
+
+📱 WhatsApp Directo: +54 9 11 2613-9527
+🌐 Web: https://elcondorclimatizacion-oss.github.io/elcondor-/
+🛡️ Trazabilidad QR en cada equipo • Garantía Escrita 12 Meses`;
+
+            navigator.clipboard.writeText(summary).then(() => {
+                showToast('Ficha de presentación copiada');
+            });
+        }
+    </script>
+</body>
+</html>

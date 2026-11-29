@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Campo • Instalación y Diagnóstico AA | EL CÓNDOR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070b14;
+            --card: #0f172a;
+            --card-2: #162238;
+            --card-3: #0b1120;
+            --border: rgba(56, 189, 248, 0.25);
+            --border-soft: rgba(255, 255, 255, 0.09);
+            --accent: #38bdf8;
+            --gold: #f59e0b;
+            --green: #10b981;
+            --red: #ef4444;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
+        body {
+            background: radial-gradient(circle at top, #0f1e3a 0%, #070b14 65%);
+            color: var(--text);
+            padding: 18px 14px 70px;
+            max-width: 1080px;
+            margin: 0 auto;
+            line-height: 1.55;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* HEADER */
+        .hero {
+            background: linear-gradient(135deg, #0f2d59 0%, #0b172c 100%);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+        }
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .logo {
+            width: 52px; height: 52px; border-radius: 14px;
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+        }
+        .hero h1 { font-size: 20px; font-weight: 900; letter-spacing: 0.3px; }
+        .hero p { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
+        .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn {
+            border: none; border-radius: 11px; padding: 10px 14px;
+            font-weight: 800; font-size: 13px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 7px; transition: 0.15s;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-blue { background: var(--accent); color: #04101f; }
+        .btn-green { background: var(--green); color: #03150e; }
+        .btn-dark { background: var(--card-2); color: #fff; border: 1px solid var(--border); }
+
+        /* NAV TABS */
+        .nav-tabs {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 680px) { .nav-tabs { grid-template-columns: repeat(2, 1fr); } }
+        .tab-btn {
+            background: var(--card); border: 1px solid var(--border-soft);
+            color: var(--muted); padding: 12px 10px; border-radius: 13px;
+            font-size: 13px; font-weight: 800; cursor: pointer; text-align: center;
+            transition: 0.15s;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(2,132,199,0.08));
+            border-color: var(--accent); color: #fff;
+            box-shadow: 0 4px 14px rgba(56,189,248,0.18);
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* CARDS */
+        .card {
+            background: var(--card); border: 1px solid var(--border-soft);
+            border-radius: 16px; padding: 18px 20px; margin-bottom: 14px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+        }
+        .card-accent { border-color: var(--border); }
+        .card-gold { border-color: rgba(245, 158, 11, 0.35); }
+        .card-red { border-color: rgba(239, 68, 68, 0.35); }
+        .card-green { border-color: rgba(16, 185, 129, 0.35); }
+
+        .tag {
+            display: inline-block; padding: 3px 10px; border-radius: 999px;
+            font-size: 11px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.5px; margin-bottom: 8px;
+        }
+        .tag-blue { background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); }
+        .tag-gold { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+        .tag-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+        .tag-red { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+
+        h2 { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+        h3 { font-size: 15px; font-weight: 800; color: var(--accent); margin: 12px 0 6px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 7px; font-size: 14px; color: #e2e8f0; }
+
+        .alert {
+            border-radius: 12px; padding: 12px 14px; margin: 10px 0;
+            font-size: 13.5px; line-height: 1.5;
+        }
+        .alert-warn { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.4); color: #fde68a; }
+        .alert-danger { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.4); color: #fecaca; }
+        .alert-info { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35); color: #bae6fd; }
+
+        /* TABLES */
+        .tbl-wrap { overflow-x: auto; margin-top: 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: top; }
+        th { background: rgba(255,255,255,0.04); color: var(--accent); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+        /* CHECKLIST */
+        .chk-progress-wrap {
+            background: var(--card-3); border: 1px solid var(--border);
+            border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+        }
+        .prog-track { flex: 1; min-width: 180px; height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+        .prog-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #10b981); width: 0%; transition: width 0.2s; }
+        .chk-item {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 9px 11px; border-radius: 10px; margin-bottom: 6px;
+            background: var(--card-3); border: 1px solid var(--border-soft);
+            cursor: pointer; transition: 0.15s;
+        }
+        .chk-item:hover { border-color: var(--border); }
+        .chk-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); cursor: pointer; }
+        .chk-item.done { opacity: 0.62; text-decoration: line-through; border-color: rgba(16,185,129,0.35); }
+
+        /* CALC GRID */
+        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .field label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+        .field select, .field input {
+            width: 100%; background: var(--card-3); color: #fff;
+            border: 1px solid rgba(255,255,255,0.16); border-radius: 10px;
+            padding: 10px 12px; font-size: 14px;
+        }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+        .kpi {
+            background: var(--card-3); border: 1px solid var(--border);
+            border-radius: 12px; padding: 12px;
+        }
+        .kpi .k-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+        .kpi .k-val { font-size: 16px; font-weight: 800; color: var(--accent); margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+        .kpi .k-sub { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
+
+        /* SEARCH & FILTERS */
+        .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .search-box {
+            flex: 1; min-width: 220px; background: var(--card-3); color: #fff;
+            border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; font-size: 14px;
+        }
+        .pill {
+            background: var(--card-3); border: 1px solid var(--border-soft); color: var(--muted);
+            padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+        }
+        .pill.active { background: rgba(56,189,248,0.2); border-color: var(--accent); color: #fff; }
+        .fault-card {
+            background: var(--card-3); border-radius: 13px; padding: 14px 16px; margin-bottom: 10px;
+            border-left: 4px solid var(--accent); border-top: 1px solid var(--border-soft);
+            border-right: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft);
+        }
+        .fault-card.lvl-1 { border-left-color: var(--green); }
+        .fault-card.lvl-2 { border-left-color: var(--gold); }
+        .fault-card.lvl-3 { border-left-color: var(--red); }
+        .fault-title { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .fault-meta { font-size: 13px; color: #cbd5e1; margin-bottom: 4px; }
+
+        /* TOAST */
+        #toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: #10b981; color: #02140d; font-weight: 800; padding: 11px 18px;
+            border-radius: 999px; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.45); z-index: 999;
+        }
+
+        /* PRINT OPTIMIZATION */
+        @media print {
+            body { background: #fff !important; color: #0f172a !important; padding: 0; max-width: 100%; }
+            .nav-tabs, .hero-actions, .filter-bar, .no-print, #toast { display: none !important; }
+            .section { display: block !important; page-break-before: auto; }
+            .hero { background: #0f2d59 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .card, .fault-card, .kpi, .chk-item {
+                background: #fff !important; color: #0f172a !important;
+                border: 1px solid #cbd5e1 !important; box-shadow: none !important;
+                break-inside: avoid;
+            }
+            h2, h3, .fault-title, li, td, .fault-meta { color: #0f172a !important; }
+            th { background: #e2e8f0 !important; color: #0f172a !important; }
+            .alert { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="brand">
+            <div class="logo">🦅</div>
+            <div>
+                <h1>MANUAL DE CAMPO • CLIMATIZACIÓN SPLIT (ON/OFF &amp; INVERTER)</h1>
+                <p>EL CÓNDOR Servicios Integrales • Protocolo de Instalación, Diagnóstico de Fallas y Criterio Técnico</p>
+            </div>
+        </div>
+        <div class="hero-actions">
+            <button class="btn btn-green" onclick="copyChecklistWA()">📲 Copiar Checklist WhatsApp</button>
+            <button class="btn btn-blue" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab('tab-inst', this)">❄️ 1. INSTALACIÓN PASO A PASO</button>
+        <button class="tab-btn" onclick="showTab('tab-diag', this)">🔍 2. POR DÓNDE EMPEZAR (FALLAS)</button>
+        <button class="tab-btn" onclick="showTab('tab-matriz', this)">🛠️ 3. MATRIZ DE FALLAS (BUSCADOR)</button>
+        <button class="tab-btn" onclick="showTab('tab-calc', this)">🧮 4. CALCULADOR TORQUE &amp; GAS</button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: INSTALACIÓN PASO A PASO + CHECKLIST INTERACTIVO              -->
+    <!-- =================================================================== -->
+    <section id="tab-inst" class="section active">
+        <div class="chk-progress-wrap no-print">
+            <div>
+                <div style="font-size:13px;font-weight:800;color:#fff;">✅ Control de Ejecución en Obra</div>
+                <div id="chkCountLbl" style="font-size:12px;color:var(--muted);">0 de 16 pasos completados</div>
+            </div>
+            <div class="prog-track"><div id="chkBar" class="prog-fill"></div></div>
+            <button class="btn btn-dark" style="padding:7px 11px;font-size:12px;" onclick="resetChecklist()">↺ Reiniciar</button>
+        </div>
+
+        <div class="card card-accent">
+            <span class="tag tag-blue">FASE 1 • REPLANTEO, FÍSICA DEL AIRE Y ELÉCTRICA PREVIA</span>
+            <h2>1. Ubicación y Verificación Eléctrica (AEA 90364)</h2>
+            <label class="chk-item"><input type="checkbox" data-chk="p1"><div><b>Distancias mínimas de Unidad Interior:</b> dejar mínimo <b>15 cm al techo</b> (evita ahogo de retorno y congelamiento de serpentina) y <b>15 cm a laterales</b>. Evitar soplado directo sobre cama o encima de heladeras/estufas.</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p2"><div><b>Distancias mínimas de Unidad Exterior:</b> mínimo <b>15–20 cm</b> espalda a pared y <b>50 cm libres al frente</b> para evitar recirculación de aire caliente (dispara presión de condensación y amperaje).</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p3"><div><b>Circuito eléctrico dedicado (TUE):</b> verificar térmica bipolar Curva C (<b>16A</b> con 2,5 mm² hasta 4500 Fg; <b>20A</b> con 2,5–4 mm² en 6000 Fg), tensión en red (207–231V) y <b>Puesta a Tierra real ($R_a &lt; 40\,\Omega$)</b> — obligatoria en Inverter por filtros EMI.</div></label>
+        </div>
+
+        <div class="card card-accent">
+            <span class="tag tag-blue">FASE 2 • PERFORACIÓN, PLACA INTERIOR Y MÉNSULAS</span>
+            <h2>2. Montaje Mecánico y Desagüe por Gravedad</h2>
+            <label class="chk-item"><input type="checkbox" data-chk="p4"><div><b>Protección y detección:</b> pegar film protector con cinta abajo de la pared y pasar <b>detector de caños/cables</b> antes de perforar.</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p5"><div><b>Chapa trasera evaporadora:</b> 6 a 8 tarugos <b>Fischer SX6/SX8</b>, nivelada a burbuja a <b>0° exacto</b> (o 1–2 mm hacia el lado del desagüe — jamás al revés).</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p6"><div><b>Pase de pared Ø 65 mm:</b> perforar con <b>pendiente negativa hacia afuera (2° a 3°)</b> para escurrimiento libre sin sifón ni panzas en la manguera.</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p7"><div><b>Ménsulas D-Control + Amortigomas:</b> 42 cm (≤3500 Fg), 50 cm (4500 Fg) o <b>55 cm reforzadas</b> (6000 Fg). Fijar con <b>Fischer SX10/SX12</b> en pared maciza (varilla roscada 3/8" pasante en ladrillo hueco) + <b>4 tacos de caucho virgen</b> para absorber resonancias 15–90 Hz del Inverter.</div></label>
+        </div>
+
+        <div class="card card-gold">
+            <span class="tag tag-gold">FASE 3 • CAÑERÍA FRIGORÍFICA, PESTAÑAS Y TORQUE</span>
+            <h2>3. Cobre 0,8 mm, Abocardado y Cableado de Interconexión</h2>
+            <label class="chk-item"><input type="checkbox" data-chk="p8"><div><b>Cobre 0,8 mm ASTM B280 (Eluma/Halcor) + Armacell individual:</b> jamás usar 0,6 mm en R410A/R32 (&gt;400 PSI). Aislar cada caño <b>por separado</b> para evitar transferencia térmica parásita entre líquido y succión.</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p9"><div><b>Curvado y escariado:</b> curvar con <b>varillas plásticas internas</b> o dobladora de palanca (jamás a mano en 1/2" y 5/8"). Cortar parejo y <b>escariar apuntando hacia abajo</b> para que no caiga viruta de cobre adentro.</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p10"><div><b>Pestaña flare + aceite POE + Torque:</b> pasar tuerca antes, usar pestañadora excéntrica con embrague, <b>1 gota de aceite POE</b> en el cono (<b>jamás teflón en la rosca</b>) y ajustar con contratuerca según torque: <b>1/4" 15–20 Nm | 3/8" 35–42 Nm | 1/2" 50–55 Nm | 5/8" 65–75 Nm</b>.</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p11"><div><b>Interconexión eléctrica Prysmian:</b> cable taller 5×1,5 mm² (≤3500 Fg) o 5×2,5 mm² (4500–6000 Fg) con <b>terminales TIF/horquilla crimpados</b> respetando bornera exacta <span class="mono">1(L) - 2(N) - 3(S) - PE</span>.</div></label>
+        </div>
+
+        <div class="card card-green">
+            <span class="tag tag-green">FASE 4 &amp; 5 • ESTANQUEIDAD, VACÍO PROFUNDO Y PUESTA EN MARCHA</span>
+            <h2>4. Presurización, Vacío y Certificación de Rendimiento</h2>
+            <label class="chk-item"><input type="checkbox" data-chk="p12"><div><b>Prueba de estanqueidad con Nitrógeno Seco:</b> presurizar a <b>200–300 PSI</b> y verificar las 4 tuercas flare con agua jabonosa abundante. <i>(Jamás usar oxígeno ni aire comprimido).</i></div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p13"><div><b>Vacío profundo (aceite POE higroscópico):</b> bajar de <b>500 micrones</b> con vacuómetro digital, o con manifold hacer <b>30–40 min continuos</b> tras tocar -30 inHg con aceite de bomba limpio (+ quiebre con N₂ a los 15 min) + <b>20 min de prueba de retención</b> cerrando llave antes de apagar la bomba.</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p14"><div><b>Apertura de robinetes y compensación por balanza:</b> abrir 1/4 de vuelta alta (fino) para romper vacío, luego abrir ambos a fondo y ajustar tapas ciegas. Si supera 5 m de caño, compensar 15–25 g/m por <b>balanza digital</b> (R410A siempre en <b>fase líquida</b>).</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p15"><div><b>Control eléctrico y térmico en marcha:</b> tensión en carga (207–231V), amperaje True RMS vs placa, baja en frío (<b>R22: 60–70 PSI | R410A/R32: 115–135 PSI</b>) y salto térmico <b>&Delta;T = 12 °C a 15 °C</b>.</div></label>
+            <label class="chk-item"><input type="checkbox" data-chk="p16"><div><b>Prueba real de desagüe y sellado:</b> volcar 1 litro de agua despacio en la bandeja interior, verificar salida fluida afuera y sellar pase de 65 mm con silicona neutra/masilla.</div></label>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: ÁRBOL DE DIAGNÓSTICO PASO A PASO                             -->
+    <!-- =================================================================== -->
+    <section id="tab-diag" class="section">
+        <div class="alert alert-info">
+            <b>Regla de oro en obra:</b> siempre revisá <b>de afuera hacia adentro y de lo eléctrico a lo frigorífico</b>. Jamás conectes el manifold antes de comprobar tensión, limpieza de turbina y amperaje.
+        </div>
+
+        <div class="card card-accent">
+            <span class="tag tag-blue">ESCALÓN 1 • AGUAS ARRIBA (5 MINUTOS)</span>
+            <h2>⚡ 1. Tablero, Térmica, Toma 220V y Encendido</h2>
+            <ul>
+                <li><b>Tablero eléctrico:</b> determinar si saltó la <b>térmica</b> (sobrecarga o cortocircuito) o el <b>disyuntor diferencial</b> (fuga a tierra / compresor o resistencia a masa).</li>
+                <li><b>Toma 10A/20A y ficha macho:</b> inspección visual de plástico derretido o bornera floja (Efecto Joule <span class="mono">P = I²·R</span>).</li>
+                <li><b>Medición de tensión en vacío y bajo carga:</b> <span class="mono">V(L-N) &approx; 220V</span> (si cae debajo de <b>195V</b> al intentar arrancar el compresor, el problema es cable fino o empalme flojo de la casa). Verificar <span class="mono">V(L-PE) &approx; 220V</span> y <span class="mono">V(N-PE) &lt; 2V</span>.</li>
+                <li><b>Control remoto vs botón manual:</b> probar encendido desde el botón físico <b>Auto/Test</b> bajo la tapa frontal para descartar pilas o receptor IR.</li>
+            </ul>
+        </div>
+
+        <div class="card card-accent">
+            <span class="tag tag-blue">ESCALÓN 2 • UNIDAD INTERIOR (EVAPORADORA)</span>
+            <h2>🖥️ 2. Placa Interior, Limpieza, Sensores NTC y Bornera</h2>
+            <ul>
+                <li><b>Display 100% muerto con 220V presentes:</b> revisar en orden <b>fusible de vidrio (3,15A)</b> &rarr; <b>varistor (MOV)</b> reventado por golpe de tensión &rarr; salidas de fuente (<span class="mono">12V</span> y <span class="mono">5V DC</span>).</li>
+                <li><b>Caudal de aire (Causa #1 de falsos diagnósticos):</b> revisar filtros, serpentina y <b>turbina (rotor)</b>. Si está tapada de moho/pelusa, el evaporador se congela y cae la presión (parece falta de gas y el gas está perfecto).</li>
+                <li><b>Sensores NTC (Ambiente y Pozo/Serpentina):</b> desconectar y medir en Ohms a ~25 °C (típicos: <b>5 k&Omega;, 10 k&Omega; o 15 k&Omega;</b>). Si marca <span class="mono">OL</span>, <span class="mono">0 &Omega;</span> o no baja la resistencia al calentarlo con la mano &rarr; sensor defectuoso (códigos E1/E2/F1/F2).</li>
+                <li><b>Salida de bornera hacia Unidad Exterior:</b>
+                    <ul>
+                        <li><b>En On/Off:</b> en modo frío (18 °C), tras 3 min de retardo deben salir <b>220V AC</b> al borne del compresor. Si salen 220V &rarr; la falla está afuera. Si no salen &rarr; relé o placa interior.</li>
+                        <li><b>En Inverter:</b> debe haber <b>220V AC fijos</b> entre <span class="mono">L</span> y <span class="mono">N</span> afuera, y entre <b><span class="mono">N</span> y <span class="mono">S</span> (Señal)</b> en <b>DC</b> el tester debe <b>oscilar continuamente</b> (~5V a 24–60V DC). Si queda fijo en 0V o estático &rarr; cable cortado o falla de comunicación entre placas.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card card-gold">
+            <span class="tag tag-gold">ESCALÓN 3 • UNIDAD EXTERIOR (ELÉCTRICA)</span>
+            <h2>⚙️ 3. Capacitor, Bobinas del Compresor y Módulo IPM</h2>
+            <div class="alert alert-danger">
+                <b>⚠️ PELIGRO ELÉCTRICO INVERTER:</b> Los capacitores del Bus DC de la placa exterior cargan <b>~310V DC</b> (<span class="mono">220 &times; &radic;2</span>). Esperá <b>5 minutos</b> tras cortar la térmica y medí con tester en DC antes de meter mano.
+            </div>
+            <ul>
+                <li><b>Capacitor de marcha (On/Off):</b> descargar primero y medir en &mu;F. Tolerancia máxima <b>&plusmn;5%</b>. Si un 35 &mu;F mide 20 &mu;F, el compresor zumba 3 seg, dispara corriente a rotor bloqueado (LRA) y salta el térmico.</li>
+                <li><b>Aislación a masa del compresor (Prueba decisiva):</b> con cables desconectados, medir entre cada borne y un caño de cobre raspado en escala máxima (<span class="mono">20 M&Omega;</span> o megóhmetro 500V). Debe dar <b><span class="mono">OL</span> (&gt;2 M&Omega;)</b>. Si marca continuidad &rarr; <b>compresor a masa (muerto)</b>.</li>
+                <li><b>Resistencia de bobinados:</b>
+                    <ul>
+                        <li><b>On/Off (C-R-S):</b> debe cumplirse <span class="mono">R(C-R) + R(C-S) = R(R-S)</span> (&plusmn;5%). Si da <span class="mono">OL</span> verificar primero que no esté caliente con el térmico interno abierto.</li>
+                        <li><b>Inverter (U-V-W):</b> las 3 mediciones <span class="mono">U-V = V-W = W-U</span> deben ser <b>idénticas</b> (típicamente <b>1,0 a 4,5 &Omega;</b>).</li>
+                    </ul>
+                </li>
+                <li><b>Módulo IPM (Inverter):</b> en escala <b>diodo</b> entre <span class="mono">+DC / -DC</span> y las salidas <span class="mono">U, V, W</span>, los 6 diodos deben medir parejos (~0,4–0,6V en un sentido y <span class="mono">OL</span> en el otro). Si alguno da <span class="mono">0,00V</span> &rarr; IPM en corto.</li>
+            </ul>
+        </div>
+
+        <div class="card card-green">
+            <span class="tag tag-green">ESCALÓN 4 • CIRCUITO FRIGORÍFICO (EN MARCHA)</span>
+            <h2>❄️ 4. Cruce de Variables: Presión + Amperaje + Caños + &Delta;T</h2>
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Presión Baja</th><th>Amperaje</th><th>Caños en Robinetes</th><th>Diagnóstico Exacto</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><b>Baja</b> (&lt;50 R22 / &lt;95 R410A)</td><td><b>Bajo</b></td><td><b>Caño fino (alta) congelado</b> con escarcha blanca</td><td><b>Falta de gas por fuga.</b> Buscar y reparar fuga antes de recargar.</td></tr>
+                        <tr><td><b>Baja</b></td><td>Normal / Bajo</td><td><b>Caño grueso (succión) congelado</b> hasta el compresor</td><td><b>Falta de aire interior</b> (turbina/filtros tapados o forzador lento). <b>NO cargar gas.</b></td></tr>
+                        <tr><td><b>Casi en vacío</b></td><td>Bajo</td><td>Caño fino helado con carga completa</td><td><b>Obstrucción</b> (capilar tapado, filtro saturado o válvula EEV trabada).</td></tr>
+                        <tr><td><b>Muy alta</b></td><td><b>Alto</b></td><td>Condensadora muy caliente / aire hirviendo</td><td><b>Condensadora sucia</b>, forzador exterior lento, exceso de gas o aire en circuito.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: MATRIZ DE FALLAS CON BUSCADOR EN TIEMPO REAL                 -->
+    <!-- =================================================================== -->
+    <section id="tab-matriz" class="section">
+        <div class="filter-bar">
+            <input type="text" id="faultSearch" class="search-box" placeholder="🔎 Buscar falla (ej: gotea, zumba, congela, IPM, masa, E1, aluminio)..." oninput="renderFaults()">
+            <button class="pill active" onclick="setFaultFilter('all', this)">Todas</button>
+            <button class="pill" onclick="setFaultFilter('1', this)">🟢 Nivel 1: Salvar Rápido</button>
+            <button class="pill" onclick="setFaultFilter('2', this)">🟡 Nivel 2: Reparación Media</button>
+            <button class="pill" onclick="setFaultFilter('3', this)">🔴 Nivel 3: Baja / No Sirve</button>
+        </div>
+        <div id="faultList"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: CALCULADOR INTERACTIVO DE TORQUE, CABLEADO Y COMPENSACIÓN    -->
+    <!-- =================================================================== -->
+    <section id="tab-calc" class="section">
+        <div class="card card-accent">
+            <span class="tag tag-blue">CALCULADOR RÁPIDO DE OBRA</span>
+            <h2>🧮 Especificaciones Exactas por Frigorías, Gas y Recorrido</h2>
+            <div class="calc-grid">
+                <div class="field">
+                    <label>Capacidad del Equipo</label>
+                    <select id="cFrig" onchange="calcSpecs()">
+                        <option value="3000">2.250 a 3.500 Frigorías (9k–12k BTU)</option>
+                        <option value="4500">4.500 a 5.000 Frigorías (18k BTU)</option>
+                        <option value="6000" selected>6.000+ Frigorías (22k–24k BTU — Ej. Bárbara)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Refrigerante</label>
+                    <select id="cGas" onchange="calcSpecs()">
+                        <option value="R32" selected>R32 (Inverter Moderno)</option>
+                        <option value="R410A">R410A (Inverter / On-Off)</option>
+                        <option value="R22">R22 (Equipos Antiguos)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Largo Total de Cañería (metros)</label>
+                    <input type="number" id="cMetros" value="6" min="2" max="20" step="0.5" class="mono" oninput="calcSpecs()">
+                </div>
+            </div>
+
+            <div class="kpi-grid" id="calcOut"></div>
+
+            <div class="alert alert-warn" style="margin-top:14px;">
+                <b>📌 Nota de Manifold:</b> Si trabajás con manifold escala R22 (500 PSI máx.), podés hacer vacío y medir presión en modo <b>FRÍO</b> (115–135 PSI) sin problema, pero <b>jamás lo dejes conectado en modo CALOR</b> ni presurices arriba de 300 PSI por el reloj azul.
+            </div>
+        </div>
+    </section>
+
+    <div id="toast"></div>
+
+    <script>
+        const FAULTS = [
+            { lvl: 1, tag: "🟢 SALVAR RÁPIDO", title: "Equipo totalmente muerto (no prende display)", causa: "Térmica baja, toma 10A/20A derretido, fusible 3,15A o varistor (MOV) en placa interior.", accion: "Medir 220V en toma y entrada de placa. Cambiar toma/ficha, reemplazar fusible + varistor y controlar tensión de red." },
+            { lvl: 1, tag: "🟢 SALVAR RÁPIDO", title: "Compresor zumba 3 segundos y corta por térmico (On/Off)", causa: "Capacitor de marcha desvalorizado o hinchado (fuera de tolerancia ±5%).", accion: "Descargar capacitor, medir con capacímetro y reemplazar por igual µF / 450V AC. Medir amperaje de arranque." },
+            { lvl: 1, tag: "🟢 SALVAR RÁPIDO", title: "Tira poco aire, congela caño grueso y gotea adentro", causa: "Filtros, serpentina y turbina interior empastados de moho/grasa (falta de intercambio).", accion: "Limpieza química + hidrolavado con funda protectora. NO cargar gas porque la presión baja es por falta de aire." },
+            { lvl: 1, tag: "🟢 SALVAR RÁPIDO", title: "Gotea agua por la pared adentro de la habitación", causa: "Manguera de desagüe tapada con baba biológica, bandeja sucia o contra-pendiente.", accion: "Destapar con nitrógeno/sonda, limpiar bandeja y corregir pendiente continua hacia el exterior." },
+            { lvl: 1, tag: "🟢 SALVAR RÁPIDO", title: "Arranca y corta a los pocos minutos / Error E1, E2, F1, F2", causa: "Sensor NTC de ambiente o de pozo (serpentina) abierto, en corto o corrido de curva.", accion: "Desconectar y medir Ohms a ~25°C (5k / 10k / 15k Ω). Reemplazar por mismo valor nominal." },
+            { lvl: 1, tag: "🟢 SALVAR RÁPIDO", title: "Enfría poco y aparece escarcha blanca en el caño fino", causa: "Microfuga en pestaña flare floja o válvula schrader.", accion: "Rehacer pestañas con aceite POE y torquímetro, presurizar con N₂, vacío profundo y carga por balanza." },
+
+            { lvl: 2, tag: "🟡 REPARACIÓN MEDIA", title: "Placa interior On/Off quemada sin arreglo", causa: "Microcontrolador quemado por golpe de tensión de red.", accion: "Se salva instalando placa universal On/Off (ej. QD-U03A+) respetando sensores y protecciones." },
+            { lvl: 2, tag: "🟡 REPARACIÓN MEDIA", title: "Sin gas y las 4 pestañas flare están 100% sanas", causa: "Fuga interna en serpentina de cobre (picada por corrosión).", accion: "Desmontar unidad, ubicar poro en batea con N₂ a 350 PSI, soldar con varilla de plata, barrido, vacío y carga." },
+            { lvl: 2, tag: "🟡 REPARACIÓN MEDIA", title: "Solo anda en frío (o solo calor) y mezcla presiones", causa: "Bobina de válvula inversora quemada o válvula de 4 vías trabada mecánicamente.", accion: "Medir 220V en bobina (si está abierta se cambia en 10 min). Si es el cuerpo mecánico: desoldar con barrido N₂ y cambiar." },
+            { lvl: 2, tag: "🟡 REPARACIÓN MEDIA", title: "Inverter muerto afuera con bobinas U-V-W sanas", causa: "Módulo IPM o fuente de placa exterior quemada.", accion: "Viable si se consigue placa/reparación por menos del 40–45% del valor de un equipo nuevo." },
+
+            { lvl: 3, tag: "🔴 NO SIRVE / BAJA", title: "Compresor a masa (salta disyuntor) o bobinado quemado + aceite ácido", causa: "Aislación destruida (marca continuidad a chasis) y aceite negro/ácido.", accion: "Cambiar compresor + barrido R141b + filtro + gas + MO supera 60–75% de un equipo nuevo con garantía. Recomendar cambio de equipo." },
+            { lvl: 3, tag: "🔴 NO SIRVE / BAJA", title: "Compresor descomprimido o clavado mecánicamente (LRA)", causa: "Válvulas rotas (presiones empatadas y amperaje < 50% nominal) o biela/pistón agarrado con capacitor nuevo.", accion: "Baja técnica del compresor. Evaluar costo-beneficio: en equipos viejos o Inverter conviene equipo nuevo." },
+            { lvl: 3, tag: "🔴 NO SIRVE / BAJA", title: "Serpentinas de aluminio perforadas en múltiples puntos", causa: "Corrosión electroquímica / salitre en cañería de aluminio económica.", accion: "No admite soldadura durable a largo plazo (vuelve a perder al mes). Diagnosticar reemplazo de equipo." },
+            { lvl: 3, tag: "🔴 NO SIRVE / BAJA", title: "Placa Inverter quemada sin repuesto oficial en el país", causa: "Marca discontinuada o microprocesador destruido por rayo.", accion: "No existe placa universal que maneje compresores BLDC Inverter con curva PWM propia. Equipo sin reparación viable." }
+        ];
+
+        let faultFilter = "all";
+
+        function showTab(id, btn) {
+            document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            btn.classList.add("active");
+        }
+
+        function setFaultFilter(f, btn) {
+            faultFilter = f;
+            document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            renderFaults();
+        }
+
+        function renderFaults() {
+            const q = (document.getElementById("faultSearch").value || "").toLowerCase().trim();
+            const list = FAULTS.filter(item => {
+                if (faultFilter !== "all" && String(item.lvl) !== faultFilter) return false;
+                if (!q) return true;
+                return (item.title + " " + item.causa + " " + item.accion).toLowerCase().includes(q);
+            });
+            const box = document.getElementById("faultList");
+            if (!list.length) {
+                box.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No se encontraron fallas con ese criterio.</div>`;
+                return;
+            }
+            box.innerHTML = list.map(f => `
+                <div class="fault-card lvl-${f.lvl}">
+                    <div class="fault-title">
+                        <span>${f.title}</span>
+                        <span class="tag ${f.lvl===1?'tag-green':f.lvl===2?'tag-gold':'tag-red'}" style="margin:0;">${f.tag}</span>
+                    </div>
+                    <div class="fault-meta"><b>Causa técnica:</b> ${f.causa}</div>
+                    <div class="fault-meta"><b>Acción en obra:</b> ${f.accion}</div>
+                </div>
+            `).join("");
+        }
+
+        function calcSpecs() {
+            const frig = document.getElementById("cFrig").value;
+            const gas = document.getElementById("cGas").value;
+            const metros = Math.max(2, Number(document.getElementById("cMetros").value) || 3);
+
+            const map = {
+                "3000": { canos: '1/4" y 3/8"', torque: "18 Nm / 38 Nm", mensula: "42 cm + SX10", elec: "2,5 mm² + 16A (10A/20A)", gPerM: 15, amp: "4,5 – 6,0 A" },
+                "4500": { canos: '1/4" y 1/2"', torque: "18 Nm / 52 Nm", mensula: "50 cm + SX10", elec: "2,5 mm² + 16A/20A", gPerM: 20, amp: "6,5 – 8,5 A" },
+                "6000": { canos: '3/8" y 5/8"', torque: "38 Nm / 70 Nm", mensula: "55 cm Ref. + SX12", elec: "2,5–4 mm² + 20A (Toma 20A)", gPerM: 25, amp: "8,5 – 11,5 A" }
+            };
+            const d = map[frig];
+            const extraM = Math.max(0, metros - 5);
+            const extraG = Math.round(extraM * d.gPerM);
+            const psi = gas === "R22" ? "60 – 70 PSI" : "115 – 135 PSI";
+            const cargaModo = gas === "R410A" ? "SIEMPRE fase líquida (invertida)" : (gas === "R32" ? "Fase líquida o gaseosa (puro)" : "Fase gaseosa");
+
+            document.getElementById("calcOut").innerHTML = `
+                <div class="kpi"><div class="k-lbl">Cañería Cobre (0,8 mm)</div><div class="k-val">${d.canos}</div><div class="k-sub">Eluma/Halcor + Armacell indiv.</div></div>
+                <div class="kpi"><div class="k-lbl">Torque Tuercas Flare</div><div class="k-val">${d.torque}</div><div class="k-sub">Con contratuerca + 1 gota POE</div></div>
+                <div class="kpi"><div class="k-lbl">Ménsulas y Anclaje</div><div class="k-val">${d.mensula}</div><div class="k-sub">+ 4 tacos Amortigomas</div></div>
+                <div class="kpi"><div class="k-lbl">Alimentación y Consumo</div><div class="k-val">${d.amp}</div><div class="k-sub">${d.elec}</div></div>
+                <div class="kpi"><div class="k-lbl">Presión Baja Frío (${gas})</div><div class="k-val">${psi}</div><div class="k-sub">Salto térmico &Delta;T: 12 a 15 °C</div></div>
+                <div class="kpi"><div class="k-lbl">Compensación Gas (&gt;5m)</div><div class="k-val">${extraG > 0 ? "+" + extraG + " g" : "0 g (Precarga OK)"}</div><div class="k-sub">${cargaModo}</div></div>
+            `;
+        }
+
+        // CHECKLIST PERSISTENCE
+        const CHK_KEY = "el_condor_aa_chk_v1";
+        function loadChecklist() {
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(CHK_KEY) || "{}"); } catch {}
+            document.querySelectorAll("input[data-chk]").forEach(cb => {
+                cb.checked = !!saved[cb.dataset.chk];
+                cb.closest(".chk-item").classList.toggle("done", cb.checked);
+                cb.addEventListener("change", saveChecklist);
+            });
+            updateChkProgress();
+        }
+        function saveChecklist() {
+            const saved = {};
+            document.querySelectorAll("input[data-chk]").forEach(cb => {
+                saved[cb.dataset.chk] = cb.checked;
+                cb.closest(".chk-item").classList.toggle("done", cb.checked);
+            });
+            localStorage.setItem(CHK_KEY, JSON.stringify(saved));
+            updateChkProgress();
+        }
+        function updateChkProgress() {
+            const all = document.querySelectorAll("input[data-chk]");
+            const done = Array.from(all).filter(c => c.checked).length;
+            document.getElementById("chkCountLbl").textContent = `${done} de ${all.length} pasos completados`;
+            document.getElementById("chkBar").style.width = `${Math.round((done / all.length) * 100)}%`;
+        }
+        function resetChecklist() {
+            localStorage.removeItem(CHK_KEY);
+            document.querySelectorAll("input[data-chk]").forEach(cb => {
+                cb.checked = false;
+                cb.closest(".chk-item").classList.remove("done");
+            });
+            updateChkProgress();
+            toast("Checklist reiniciado para nueva obra");
+        }
+
+        function copyChecklistWA() {
+            const txt = `🦅 *PROTOCOLO RÁPIDO AA SPLIT • EL CÓNDOR*\n\n` +
+                `✅ *INSTALACIÓN:*\n` +
+                `• 15cm techo / 20cm espalda UE / Toma TUE + Tierra\n` +
+                `• Pase Ø65mm pendiente afuera (2-3°) + Ménsulas reforzadas + Amortigomas\n` +
+                `• Cobre 0,8mm + Armacell individual + Escariar hacia abajo\n` +
+                `• Torque: 1/4" 18Nm | 3/8" 38Nm | 1/2" 52Nm | 5/8" 70Nm (+1 gota POE)\n` +
+                `• Nitrógeno 250 PSI + agua jabonosa + Vacío 30-40 min (<500 mic) + retención 20 min\n` +
+                `• Control final: R410A/R32 115-135 PSI | ΔT 12-15°C | Prueba 1L agua desagüe\n\n` +
+                `🔍 *ORDEN DIAGNÓSTICO FALLAS:*\n` +
+                `1️⃣ Tablero / Toma 220V (tensión en carga + tierra)\n` +
+                `2️⃣ Limpieza turbina/filtros + Sensores NTC + Salida bornera (220V On/Off o señal DC oscilante Inverter)\n` +
+                `3️⃣ Capacitor ±5% / Bobinas C-R-S o U-V-W / Aislación a masa (>2MΩ) / IPM\n` +
+                `4️⃣ Presión + Amperaje + Caños + ΔT juntos`;
+            navigator.clipboard.writeText(txt).then(() => toast("📲 Protocolo copiado para WhatsApp!"));
+        }
+
+        function toast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.style.display = "block";
+            setTimeout(() => { t.style.display = "none"; }, 2600);
+        }
+
+        renderFaults();
+        calcSpecs();
+        loadChecklist();
+    </script>
+</body>
+</html>

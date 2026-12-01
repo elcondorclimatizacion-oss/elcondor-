@@ -65,10 +65,10 @@
 
         /* NAV TABS */
         .nav-tabs {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
             margin-bottom: 16px;
         }
-        @media (max-width: 680px) { .nav-tabs { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 780px) { .nav-tabs { grid-template-columns: repeat(2, 1fr); } }
         .tab-btn {
             background: var(--card); border: 1px solid var(--border-soft);
             color: var(--muted); padding: 12px 10px; border-radius: 13px;
@@ -222,10 +222,11 @@
     </header>
 
     <nav class="nav-tabs">
-        <button class="tab-btn active" onclick="showTab('tab-inst', this)">❄️ 1. INSTALACIÓN PASO A PASO</button>
-        <button class="tab-btn" onclick="showTab('tab-diag', this)">🔍 2. POR DÓNDE EMPEZAR (FALLAS)</button>
-        <button class="tab-btn" onclick="showTab('tab-matriz', this)">🛠️ 3. MATRIZ DE FALLAS (BUSCADOR)</button>
-        <button class="tab-btn" onclick="showTab('tab-calc', this)">🧮 4. CALCULADOR TORQUE &amp; GAS</button>
+        <button class="tab-btn active" onclick="showTab('tab-inst', this)">❄️ 1. INSTALACIÓN</button>
+        <button class="tab-btn" onclick="showTab('tab-diag', this)">🔍 2. DIAGNÓSTICO</button>
+        <button class="tab-btn" onclick="showTab('tab-matriz', this)">🛠️ 3. MATRIZ FALLAS</button>
+        <button class="tab-btn" onclick="showTab('tab-calc', this)">🧮 4. CALCULADOR</button>
+        <button class="tab-btn" onclick="showTab('tab-gases', this)">🧪 5. GASES (R32/R410/R22)</button>
     </nav>
 
     <!-- =================================================================== -->
@@ -400,6 +401,88 @@
             <div class="alert alert-warn" style="margin-top:14px;">
                 <b>📌 Nota de Manifold:</b> Si trabajás con manifold escala R22 (500 PSI máx.), podés hacer vacío y medir presión en modo <b>FRÍO</b> (115–135 PSI) sin problema, pero <b>jamás lo dejes conectado en modo CALOR</b> ni presurices arriba de 300 PSI por el reloj azul.
             </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: GUÍA TÉCNICA Y SEGURIDAD DE GASES REFRIGERANTES              -->
+    <!-- =================================================================== -->
+    <section id="tab-gases" class="section">
+        <div class="card card-accent">
+            <span class="tag tag-blue">TABLA MAESTRA DE REFRIGERANTES DE CAMPO (ARGENTINA)</span>
+            <h2>🧪 Comparativa Técnica: R32 • R410A • R22 • R290 • R134a / R600a</h2>
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Gas</th>
+                            <th>Tipo / Seguridad</th>
+                            <th>Aceite</th>
+                            <th>Rosca Servicio</th>
+                            <th>Baja Frío (PSI)</th>
+                            <th>Forma de Carga y Clave de Obra</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b style="color:var(--accent);">R32</b><br><span class="mono" style="font-size:11px;">CH₂F₂</span></td>
+                            <td>Puro<br><b style="color:#fbbf24;">A2L</b> (Lig. Inflam.)</td>
+                            <td><b>POE</b> (Sintético)</td>
+                            <td><span class="mono">5/16"</span><br><span style="font-size:11px;color:#fbbf24;">Garrafa: Rosca Izq.</span></td>
+                            <td><span class="mono">115 – 140</span></td>
+                            <td><b>Por balanza</b> (fase líquida o gas). Lleva 20–30% menos gramos que R410A. Descarga +10–15 °C más caliente.</td>
+                        </tr>
+                        <tr>
+                            <td><b style="color:#38bdf8;">R410A</b><br><span class="mono" style="font-size:11px;">50% R32 / 50% R125</span></td>
+                            <td>Mezcla<br><b style="color:#34d399;">A1</b> (No Inflam.)</td>
+                            <td><b>POE</b> (Sintético)</td>
+                            <td><span class="mono">5/16"</span></td>
+                            <td><span class="mono">115 – 135</span></td>
+                            <td><b>SIEMPRE en FASE LÍQUIDA</b> (garrafa invertida) y por balanza. Si pierde mucho gas conviene recuperar y cargar de cero.</td>
+                        </tr>
+                        <tr>
+                            <td><b style="color:#a7f3d0;">R22</b><br><span class="mono" style="font-size:11px;">HCFC</span></td>
+                            <td>Puro<br><b style="color:#34d399;">A1</b> (No Inflam.)</td>
+                            <td><b>Mineral / AB</b></td>
+                            <td><span class="mono">1/4"</span></td>
+                            <td><span class="mono">60 – 70</span></td>
+                            <td>Admite fase gaseosa. <b>NO reutilizar cañerías viejas de R22 en R410A/R32</b> sin barrido químico R141b (aceite incompatible).</td>
+                        </tr>
+                        <tr>
+                            <td><b style="color:#fca5a5;">R290</b><br><span class="mono" style="font-size:11px;">Propano C₃H₈</span></td>
+                            <td>Puro<br><b style="color:#ef4444;">A3</b> (Muy Inflam.)</td>
+                            <td>POE / Mineral</td>
+                            <td><span class="mono">1/4"</span></td>
+                            <td><span class="mono">60 – 75</span></td>
+                            <td>Presente en portátiles y comercial. Carga exacta en gramos por balanza. <b>Cero chispas, ventilación extrema, barrido N₂ antes de soldar.</b></td>
+                        </tr>
+                        <tr>
+                            <td><b>R134a / R600a</b><br><span class="mono" style="font-size:11px;">Heladeras</span></td>
+                            <td>R134a: <b>A1</b><br>R600a: <b style="color:#ef4444;">A3</b></td>
+                            <td>R134a: POE<br>R600a: Min/POE</td>
+                            <td><span class="mono">1/4"</span></td>
+                            <td>R134a: <span class="mono">0–15</span><br>R600a: <span class="mono">-5 a 0</span></td>
+                            <td>R600a (Isobutano) trabaja en <b>vacío parcial</b> en baja y es inflamable (A3). Nunca cargar por presión sin balanza.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card card-gold">
+            <span class="tag tag-gold">FOCO ESPECIAL • REFRIGERANTE R32 (EQUIPOS INVERTER NUEVOS)</span>
+            <h2>🔥 Reglas de Seguridad A2L y Campo para R32</h2>
+            <div class="alert alert-danger">
+                <b>⚠️ PROHIBIDO SOLDAR CON RESTOS DE R32:</b> Jamás acerques soplete a una cañería sin evacuar el gas y hacer <b>barrido con Nitrógeno Seco</b>. Al quemarse, el R32 genera <b>Fluoruro de Hidrógeno (HF)</b>, gas ácido altamente tóxico.
+            </div>
+            <ul>
+                <li><b>Más pesado que el aire (1,8&times;):</b> Ante una fuga grande en ambiente cerrado o subsuelo se acumula a ras del piso. Trabajá siempre con <b>ventana/puerta abierta</b> y sin cigarrillos ni amoladoras cerca.</li>
+                <li><b>Garrafa con rosca izquierda (W21,8 LH):</b> Muchas garrafas de R32 en Argentina traen rosca invertida por norma A2L. Verificá en el mostrador que tengas el <b>adaptador rosca izquierda a 1/4" macho</b> para tu manguera amarilla.</li>
+                <li><b>Compatibilidad de tus herramientas Value:</b> Tus mangueras <b>Value 800 PSI (1/4"&ndash;5/16")</b> y tu válvula <b>Value VVO-3 (5/16"&ndash;5/16")</b> son <b>100% compatibles con R32 y R410A</b>.</li>
+                <li><b>Bomba de vacío:</b> En instalaciones de <b>equipos nuevos</b> (cañería con aire/nitrógeno) sirve cualquier bomba común de 2 etapas. Solo para <b>recuperar R32</b> de circuitos cargados se exige recuperadora/bomba brushless certificada A2L.</li>
+                <li><b>Transporte en vehículo (Gol / Tiggo):</b> Garrafa siempre <b>vertical, asegurada y nunca al sol dentro del baúl cerrado en verano</b> (a 55 °C supera 500 PSI).</li>
+                <li><b>Prohibición de mezclas:</b> Jamás mezcles R32 con R410A ni con R22 en un mismo circuito: descalibra la expansión, dispara la temperatura de descarga y destruye el compresor.</li>
+            </ul>
         </div>
     </section>
 

@@ -1096,7 +1096,7 @@
 
     <script>
         const ENDPOINT_BITACORA = "https://script.google.com/macros/s/AKfycbzG0RQclI4K2Ct6G307sfa7wGRnH0j8FGl3_pNFfiykuxiZbplEeiHSfAF6FoIGHrY_/exec";
-        const STORAGE_KEY = "sgo_el_condor_v11_2911";
+        const STORAGE_KEY = "sgo_el_condor_v12_3011";
 
         const DEFAULT_STATE = {
             config: {
@@ -1184,20 +1184,21 @@
                     caja: "CONDOR_50_50",
                     rubro: "⚡ Eléctrica",
                     estado: "⏳ Pago Diferido",
-                    fechas: "Etapa 1 Terminada (5 días) • Saldo Nov $898.138 + Etapa 2 Dic $1.498.138",
+                    fechas: "Etapa 1 Terminada • Cobrado $1.600.000 • Saldo total $1.896.276 con aguinaldo Dic",
                     totalMO: 3496276,
                     cobradoAntes: 500000,
-                    diferidoDic: 1498138,
-                    cobradoMes: 600000,
+                    diferidoDic: 1896276,
+                    cobradoMes: 1100000,
                     adicionalesMO: 0,
                     reintegrosPendientes: 0,
                     listaMateriales: "",
-                    estrategia: "Etapa 1 finalizada (5 días: 06/11, 16/11, 18/11, 19/11 y 20/11). Karina adelantó $1.100.000 totales ($500k + $600k el 19/11). A Axel se le pagó 1 día ($100k) y quedan 4 días pendientes ($400k) al cobrar el saldo Etapa 1 ($898.138). Quedan $1.498.138 diferidos para Etapa 2 en Diciembre.",
+                    estrategia: "Etapa 1 finalizada (5 días: 06/11, 16/11, 18/11, 19/11 y 20/11). Karina lleva abonados $1.600.000 ($500k previos + $600k el 19/11 + $500k el 30/11). Axel cobró 2 días ($200k) y le quedan 3 días pendientes ($300k). Confirmado por Karina: cancela el saldo total restante ($1.896.276 = $398.138 Etapa 1 + $1.498.138 Etapa 2) de una sola vez con el aguinaldo de Diciembre.",
                     movimientos: [
+                        { id: "c_kar_3011", fecha: "30/11 (Lunes)", tipo: "💰 Dinero", resumen: "Cobro Adelanto Karina: $500.000 ($100.000 Axel pagado + $200.000 Pablo + $200.000 Cristian • Saldo total $1.896.276 cancela de una con aguinaldo Dic)", revert: { kind: "cobro_mo", monto: 500000 } },
                         { id: "j_kar_2011", fecha: "20/11 (Viernes - Mediodía)", tipo: "👷 Jornada", resumen: "Equipo (Día 5 - Cierre Etapa 1): Pablo, Cristian, Axel ($100.000 pendiente) • Comida: $30.000 • Terminales TIFF stock: $25.000", revert: { kind: "jornada" } },
                         { id: "c_kar_1911", fecha: "19/11 (Jueves)", tipo: "💰 Dinero", resumen: "Cobro Adelanto en Obra: $600.000 ($100.000 pagados a Axel + $250.000 Pablo + $250.000 Cristian • Total adelantado Karina: $1.100.000)", revert: { kind: "cobro_mo", monto: 600000 } },
                         { id: "j_kar_1911", fecha: "19/11 (Jueves)", tipo: "👷 Jornada", resumen: "Equipo (Día 4): Pablo, Cristian, Axel ($100.000 - Pagado) • Comida real: $50.000", revert: { kind: "jornada" } },
-                        { id: "j_kar_1811", fecha: "18/11 (Miércoles)", tipo: "👷 Jornada", resumen: "Equipo (Día 3): Pablo, Cristian, Axel ($100.000 pendiente) • Comida real: $40.000", revert: { kind: "jornada" } },
+                        { id: "j_kar_1811", fecha: "18/11 (Miércoles)", tipo: "👷 Jornada", resumen: "Equipo (Día 3): Pablo, Cristian, Axel ($100.000 - Pagado el 30/11) • Comida real: $40.000", revert: { kind: "jornada" } },
                         { id: "j_kar_1611", fecha: "16/11 (Lunes)", tipo: "👷 Jornada", resumen: "Equipo (Día 2): Pablo, Cristian, Axel ($100.000 pendiente) • Comida: $30.000", revert: { kind: "jornada" } },
                         { id: "n_kar_1311", fecha: "13/11 (Viernes)", tipo: "📅 Agenda", resumen: "Karina no podía el viernes 13/11; se reprograma continuación para el Lunes 16/11, Miércoles 18/11 y Jueves 19/11." },
                         { id: "j_kar_0611", fecha: "06/11 (Viernes)", tipo: "👷 Jornada", resumen: "Equipo: Pablo, Cristian, Axel ($100.000 pendiente) • Comida: $100.000 • Gol [Desg $3.500 + Naf $10.000 + Pea $0] | Tiggo [Desg $4.500 + Naf $10.000 + Pea $0]", revert: { kind: "jornada" } }

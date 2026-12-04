@@ -1,0 +1,251 @@
+================================================================================
+MANUAL DE MARCA OFICIAL • EL CÓNDOR SERVICIOS INTEGRALES (V1.1 - 2026/2027)
+================================================================================
+
+DATOS INSTITUCIONALES
+- Razón Comercial: EL CÓNDOR Servicios Integrales
+- Titular & Dirección Técnica: Pablo Blanco & Asoc.
+- Slogan Oficial Aprobado: "Mantenimiento y Soluciones Técnicas Integrales"
+- Bajada Comercial y Valor Humano: "Tranquilidad, seguridad y confort a través de soluciones técnicas profesionales."
+- Zona de Cobertura: CABA y Gran Buenos Aires / Zona Sur (Avellaneda, Quilmes, Bernal, Berazategui, Varela, La Plata)
+- WhatsApp Directo: +54 9 11 2613-9527
+- Email: elcondorclimatizacion@gmail.com
+- Web: https://elcondorclimatizacion-oss.github.io/elcondor-/
+- Canales Oficiales: Instagram • Facebook • TikTok • WhatsApp
+
+--------------------------------------------------------------------------------
+01. ADN, PROPÓSITO Y PILARES INQUEBRANTABLES
+--------------------------------------------------------------------------------
+• Propósito Central:
+  Garantizar la seguridad física, el confort térmico y la continuidad operativa
+  de cada hogar, comercio y consorcio, transformando el mantenimiento técnico
+  en un proceso transparente, medible y sin imprevistos.
+
+• Visión 2030:
+  Consolidarse como la empresa líder en mantenimiento y soluciones técnicas en
+  CABA y Zona Sur (Avellaneda, Quilmes, Bernal, Berazategui, Varela, La Plata),
+  reconocida por su trazabilidad digital QR y contratos corporativos de alta
+  fidelidad.
+
+• Especialidades Oficiales:
+  - Climatización (Split, Multi-split, VRF)
+  - Electricidad, Tableros Normalizados y Cargadores Wallbox EV (Autos Eléctricos)
+  - Seguridad Electrónica: Alarmas (Intelbras Serie 8000), Cercos y Cámaras CCTV IP/IA
+  - Redes Profesionales (TP-Link Omada / Ubiquiti) y Domótica
+
+• Los 4 Pilares Técnicos de El Cóndor:
+  1. Honestidad Técnica: Diagnóstico real sin sobrecostos ficticios. Si un
+     componente tiene reparación segura, se repara; si requiere sustitución,
+     se justifica con fotos y mediciones.
+  2. Materiales Líderes: Tolerancia cero a cables subnormalizados o insumos
+     descartables. Trabajamos únicamente con Schneider, Prysmian, Steck, Scame,
+     Genrod, Kalop, Intelbras, Dahua, Uniview, TP-Link Omada, Ubiquiti, Midea y BGH.
+  3. Trazabilidad QR: Cada equipo o tablero intervenido lleva una etiqueta QR
+     con su Hoja de Vida Digital (fechas de service, mediciones eléctricas,
+     gas refrigerante y fotos).
+  4. Llave en Mano: Presupuesto cerrado (Mano de Obra + Materiales de Primera).
+     Cero sorpresas en obra: el cliente sabe exactamente qué paga y cuándo
+     finaliza.
+
+--------------------------------------------------------------------------------
+02. ISOLOGOTIPO OFICIAL Y MORFOLOGÍA
+--------------------------------------------------------------------------------
+• Estructura Geométrica:
+  Doble caída de techo con chimenea técnica, ventana de inspección de 4 paños,
+  la tríada operativa interna (Rayo = Electricidad, Cámara = Seguridad
+  Electrónica/CCTV, Split con flujo de aire = Climatización) y onda base curva.
+  Debajo, bloque tipográfico centrado:
+  - Línea 1: EL CÓNDOR (Outfit Black, mayúsculas, tracking amplio)
+  - Línea 2: SERVICIOS INTEGRALES (Outfit ExtraBold, Cyan Eléctrico)
+  - Línea 3: MANTENIMIENTO Y SOLUCIONES TÉCNICAS (Inter SemiBold)
+
+• Fondos Oficiales Habilitados:
+  - Fondo Dark (#070B14): Techo e íconos en Cyan/Celeste, "EL CÓNDOR" en Blanco.
+  - Fondo Azul Cóndor (#0F2D59): Techo e íconos en Celeste, "EL CÓNDOR" en Blanco.
+  - Fondo Blanco Puro (#FFFFFF): Techo y "EL CÓNDOR" en Azul Cóndor (#0F2D59),
+    acentos en Cyan Eléctrico (#00A3E0).
+
+• Área de Protección (X):
+  Espacio perimetral libre equivalente a la altura de la letra "C" de CÓNDOR
+  en todas las direcciones. Ningún elemento gráfico o texto puede invadirla.
+
+• Tamaños Mínimos:
+  - Impresión offset / digital: 30 mm de ancho.
+  - Pantallas digitales: 110 px de ancho.
+  - Bordado indumentaria: 75 mm de ancho en pecho izquierdo.
+
+• Usos Prohibidos:
+  - NO distorsionar proporciones horizontales/verticales.
+  - NO cambiar los colores oficiales por verdes, rojos o violetas.
+  - NO colocar sombras difusas o biselados noventosos.
+
+--------------------------------------------------------------------------------
+03. PALETA CROMÁTICA TÉCNICA
+--------------------------------------------------------------------------------
+1. AZUL CÓNDOR (Primario Institucional)
+   - Uso: Color dominante institucional. Solidez, ingeniería, seriedad y respaldo.
+   - HEX: #0F2D59
+   - RGB: rgb(15, 45, 89)
+   - CMYK: C83 M49 Y0 K65
+   - PANTONE: 295 C
+
+2. CYAN ELÉCTRICO (Acento Tecnológico)
+   - Uso: Tecnología, refrigeración, señal viva y alta visibilidad nocturna/tableros.
+   - HEX: #00A3E0
+   - RGB: rgb(0, 163, 224)
+   - CMYK: C100 M27 Y0 K12
+   - PANTONE: Process Cyan C
+
+3. ORO CÓNDOR (Alerta / Energía)
+   - Uso: Seguridad eléctrica, advertencias en calcos, llamadas a la acción y tensión viva.
+   - HEX: #F59E0B
+   - RGB: rgb(245, 158, 11)
+   - CMYK: C0 M35 Y95 K4
+   - PANTONE: 1235 C
+
+4. NEGRO STEALTH (Chasis / Base Oscura)
+   - Uso: Fondos oscuros, interfaces técnicas y uniformes de obra pesada.
+   - HEX: #070B14
+   - RGB: rgb(7, 11, 20)
+   - CMYK: C65 M50 Y40 K90
+   - PANTONE: Black 6 C
+
+--------------------------------------------------------------------------------
+04. TIPOGRAFÍAS DEL SISTEMA
+--------------------------------------------------------------------------------
+1. OUTFIT (Titulares & Marca)
+   - Pesos oficiales: 800 ExtraBold / 900 Black
+   - Uso exclusivo: Títulos, portadas, membretes
+   - Tracking (Espaciado): +2% a +5% en mayúsculas
+
+2. INTER (Cuerpo, Presupuestos y Reportes)
+   - Pesos oficiales: 400 Regular / 600 SemiBold
+   - Uso exclusivo: Presupuestos, memorias técnicas, comunicación
+   - Interlineado: 1.55 a 1.6 para máxima legibilidad
+
+3. JETBRAINS MONO (Datos Técnicos & Código QR)
+   - Pesos oficiales: 500 Medium / 700 Bold
+   - Uso exclusivo: Calcos de tableros, seriales, amperajes, tablas y mediciones
+
+--------------------------------------------------------------------------------
+05. INDUMENTARIA TÉCNICA Y EQUIPO DE CAMPO
+--------------------------------------------------------------------------------
+Diseño normalizado para uniformes de Pablo, Cristian, Axel y Benjamín:
+
+• MODELO A — AZUL MARINO CLÁSICO (Clientes / Visitas)
+  - Uso: Relevamientos en countries, oficinas comerciales, reuniones de consorcio
+    y entregas finales de obra.
+  - Material: Piqué de algodón 100% 24/1 azul marino noche (#0F2D59).
+  - Frente (pecho izquierdo): Isologo bordado computarizado de 8 x 8 cm + nombre
+    (ej. PABLO B.).
+  - Espalda (serigrafía plastisol HD o vinilo textil blanco y cyan):
+    EL CÓNDOR / SERVICIOS INTEGRALES
+    CLIMATIZACIÓN • ELECTRICIDAD & WALLBOX EV • ALARMAS, CCTV & REDES
+    WA: 11 2613-9527
+
+• MODELO B — NEGRO STEALTH OPERATIVO (Obra Pesada / Tableros)
+  - Uso: Zanjeos, canalizaciones, picado de mampostería, pase de cables y
+    montajes con polvo/grasa.
+  - Material: Jersey de algodón pesado peinado o tela rip-stop antidesgarro.
+  - Frente: Isologo + "TÉCNICO" en pecho izquierdo.
+  - Espalda:
+    EL CÓNDOR / SOLUCIONES TÉCNICAS
+    INGENIERÍA & MANTENIMIENTO • TRAZABILIDAD QR • SEGURIDAD CERTIFICADA
+    WA: 11 2613-9527
+  - Seguridad: Se complementa con chaleco reflectivo reglamentario IRAM 3870.
+
+--------------------------------------------------------------------------------
+06. ROTULACIÓN DE FLOTA Y VEHÍCULOS
+--------------------------------------------------------------------------------
+Unidades: VW Gol 1.6 (Unidad Móvil 01 - Pablo) y Chery Tiggo (Unidad Móvil 02 - Cristian)
+Material: Plóter vinilo calandrado polimérico con protección UV.
+
+• Puertas Delanteras (ambos lados):
+  - Isologotipo El Cóndor de 35 x 25 cm.
+  - Leyenda inferior: "Mantenimiento & Soluciones Técnicas".
+  - Teléfono directo: 11 2613-9527 (Inter SemiBold, 15 mm de altura).
+
+• Luneta Trasera (visibilidad total):
+  - Vinilo microperforado homologado.
+  - Fondo Azul Cóndor (#0F2D59) degradado a Negro Stealth (#070B14).
+  - Íconos de especialidades (Climatización • Electricidad & Wallbox EV •
+    Alarmas Intelbras, CCTV & Redes).
+  - Código QR de 15 x 15 cm: "Escaneá para coordinar tu service técnico".
+
+• Zócalos y Paragolpes:
+  - Banda reflectiva perimetral reglamentaria blanca/roja (Ley Nacional N° 24.449).
+  - Calco trasero discreto: "Herramientas y escaleras aseguradas • Vehículo monitoreado".
+
+--------------------------------------------------------------------------------
+07. SEÑALÉTICA TÉCNICA Y CALCOS VINÍLICOS QR PARA EQUIPOS
+--------------------------------------------------------------------------------
+• Material: Vinilo autoadhesivo blanco de 100 micrones con laminado protector
+  UV mate (resistente a intemperie, lluvia, calor de compresores e hidrolavadora).
+• Estructura del Calco:
+  - Encabezado: EL CÓNDOR / SERVICIOS INTEGRALES | TRAZABILIDAD QR CERTIFICADA
+  - Banda alerta (Oro #F59E0B): "INSTALACIÓN CONFORME A NORMA AEA 90364 / BUENAS PRÁCTICAS"
+  - Campos técnicos: ID EQUIPO/TABLERO | FECHA SERVICE | TÉCNICO RESPONSABLE | PRÓXIMO CONTROL
+  - Pie: QR CODE HISTORIAL + Guardia & Asistencia Técnica (+54 9 11 2613-9527 / elcondorclimatizacion@gmail.com)
+• Ubicación Climatización: Lateral de unidad exterior (junto a válvulas) y borde
+  interior del chasis plástico de unidad interior.
+• Ubicación Electricidad: Contratapa del tablero principal o seccional, visible
+  al abrir la puerta ciega, junto al diagrama unifilar.
+• Ubicación Alarmas, CCTV & Wallbox EV: Contratapa de la central de alarma
+  Intelbras / rack NVR y tablero dedicado del Cargador Wallbox EV (con registro
+  de puesta a tierra y protección diferencial).
+
+--------------------------------------------------------------------------------
+08. TONO DE VOZ Y PLANTILLAS OFICIALES DE COMUNICACIÓN
+--------------------------------------------------------------------------------
+Tono: Directo, respetuoso, técnico y transparente.
+
+[PLANTILLA 1 — BIENVENIDA Y COORDINACIÓN DE RELEVAMIENTO]
+¡Hola [Nombre del Cliente]! 👋 Buenas tardes.
+
+Te saluda Pablo Blanco, titular de *EL CÓNDOR • Servicios Integrales*.
+
+Recibimos tu consulta por [instalación de aire / tablero eléctrico / cargador Wallbox EV / cámaras CCTV o alarma Intelbras]. Para poder darte un presupuesto exacto y definitivo (sin imprevistos ni costos sorpresa en obra), coordinamos una visita técnica de relevamiento.
+
+En la visita:
+1. Verificamos la carga y capacidad eléctrica real de la línea.
+2. Definimos el mejor recorrido estético y seguro para las canalizaciones.
+3. Te entregamos un informe técnico y la cotización detallada en el día.
+
+¿Qué día y franja horaria te queda más cómodo para que pasemos por tu domicilio?
+
+Quedo a tu disposición.
+*EL CÓNDOR • Servicios Integrales*
+📞 11 2613-9527
+
+[PLANTILLA 2 — ENVÍO DE COTIZACIÓN FORMAL]
+Estimado/a [Nombre del Cliente], te adjunto la propuesta técnica formal de *EL CÓNDOR*:
+
+📋 *Presupuesto Oficial:* [Número / Nombre de Obra]
+🛠️ *Alcance del Trabajo:* [Resumen conciso: ej. Instalación Split 6000 Fg / Cargador Wallbox EV / Alarma Intelbras + CCTV]
+⚡ *Materiales Incluidos:* 100% normalizados de primeras marcas (cables Prysmian/FacBSA, protecciones Schneider/Steck, cargadores Scame, seguridad Intelbras/Dahua/Uniview, redes Omada/Ubiquiti, cañería de cobre con aislación de 9mm).
+
+💰 *Condición Comercial:*
+• 60% de anticipo para reserva de fecha y acopio de materiales.
+• 40% restante contra entrega y prueba de funcionamiento satisfactoria.
+
+🛡️ *Garantía Escrita:* 12 meses sobre la instalación, respaldada con la Hoja de Vida y Trazabilidad QR del equipo.
+
+Podés confirmar la fecha de inicio respondiendo a este mensaje para reservar la cuadrilla operativa.
+
+Atentamente,
+*Pablo Blanco • EL CÓNDOR Servicios Integrales*
+
+[PLANTILLA 3 — FICHA RESUMEN PARA WHATSAPP / REDES]
+🦅 *EL CÓNDOR • Servicios Integrales*
+"Mantenimiento y Soluciones Técnicas Integrales"
+
+📍 CABA y Gran Buenos Aires (Zona Sur)
+❄️ Climatización (Split, Multi-split, VRF)
+⚡ Electricidad, Tableros Normalizados y Cargadores Wallbox EV (Autos Eléctricos)
+🚨 Seguridad Electrónica: Alarmas (Intelbras), Cercos y Cámaras CCTV IP/IA
+🌐 Redes Profesionales (TP-Link Omada / Ubiquiti) y Domótica
+
+📱 WhatsApp Directo: +54 9 11 2613-9527
+🌐 Web: https://elcondorclimatizacion-oss.github.io/elcondor-/
+🛡️ Trazabilidad QR en cada equipo • Garantía Escrita 12 Meses
+================================================================================

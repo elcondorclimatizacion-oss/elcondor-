@@ -1028,47 +1028,40 @@
                 }
             }
 
-            // 3. DERECHA: Información nítida de marca, ID, equipo y teléfonos oficiales
+            // 3. DERECHA: Placa limpia de marca, ID gigante y teléfonos oficiales (sin equipo/cliente)
             const rx = 216, rw = 160, rcx = rx + rw / 2;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
             // Cabecera negra con letra blanca
             ctx.fillStyle = '#000000';
-            ctx.fillRect(rx, 12, rw, 31);
+            ctx.fillRect(rx, 12, rw, 34);
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 21px Arial, sans-serif';
-            ctx.fillText('EL CÓNDOR', rcx, 28);
+            ctx.font = 'bold 22px Arial, sans-serif';
+            ctx.fillText('EL CÓNDOR', rcx, 30);
 
             // Subtítulo
             ctx.fillStyle = '#000000';
-            ctx.font = 'bold 11.5px Arial, sans-serif';
-            ctx.fillText('SERVICIOS INTEGRALES', rcx, 56);
+            ctx.font = 'bold 12px Arial, sans-serif';
+            ctx.fillText('SERVICIOS INTEGRALES', rcx, 62);
 
             // Separador superior
-            ctx.fillRect(rx + 4, 67, rw - 8, 2);
+            ctx.fillRect(rx + 4, 76, rw - 8, 2);
 
-            // ID grande en monospace
-            ctx.font = 'bold 27px "Courier New", monospace';
-            ctx.fillText(fitText(ctx, info.id, rw - 4), rcx, 93);
-
-            // Equipo + Cliente (2 líneas limpias)
-            ctx.font = 'bold 12.5px Arial, sans-serif';
-            ctx.fillText(fitText(ctx, info.eq || 'Equipo Registrado', rw - 4), rcx, 118);
-
-            ctx.font = 'bold 11.5px Arial, sans-serif';
-            ctx.fillText(fitText(ctx, info.cli || 'Historial Digital', rw - 4), rcx, 136);
+            // ID gigante en monospace con buen aire visual
+            ctx.font = 'bold 31px "Courier New", monospace';
+            ctx.fillText(fitText(ctx, info.id, rw - 4), rcx, 110);
 
             // Separador inferior
-            ctx.fillRect(rx + 4, 150, rw - 8, 2);
+            ctx.fillRect(rx + 4, 142, rw - 8, 2);
 
-            // Llamado a escanear + 2 teléfonos oficiales
-            ctx.font = 'bold 11px Arial, sans-serif';
-            ctx.fillText('ESCANEÁ PARA SERVICE', rcx, 166);
+            // Llamado a escanear + 2 teléfonos oficiales grandes
+            ctx.font = 'bold 12px Arial, sans-serif';
+            ctx.fillText('ESCANEÁ PARA SERVICE', rcx, 162);
 
-            ctx.font = 'bold 16.5px "Courier New", monospace';
-            ctx.fillText('11 2613-9527', rcx, 190);
-            ctx.fillText('11 6927-2348', rcx, 212);
+            ctx.font = 'bold 18px "Courier New", monospace';
+            ctx.fillText('11 2613-9527', rcx, 188);
+            ctx.fillText('11 6927-2348', rcx, 213);
 
             // 4. Binarización estricta 1-bit (#000000 o #ffffff) para quemado térmico perfecto en NIIMBOT B1
             const imgData = ctx.getImageData(0, 0, W, H);

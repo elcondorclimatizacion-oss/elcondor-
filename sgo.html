@@ -1117,19 +1117,20 @@
                     nombre: "Leandro (La Boca - 5 Cámaras IP PoE)",
                     caja: "CONDOR_50_50",
                     rubro: "📹 CCTV",
-                    estado: "3-Agendada",
-                    fechas: "Sáb 12/12 • 08:00 a 17:00 hs (CONFIRMADA • Calendar OK)",
+                    estado: "5-Terminada",
+                    fechas: "Sáb 12/12 • TERMINADA Y COBRADA (100% Adelantado)",
                     totalMO: 1450000,
                     cobradoAntes: 0,
-                    diferidoDic: 725000,
-                    cobradoMes: 725000,
+                    diferidoDic: 0,
+                    cobradoMes: 1450000,
                     adicionalesMO: 0,
                     reintegrosPendientes: 0,
                     listaMateriales: "PRESUPUESTO MATERIALES DAHUA IP PoE (09/12/2026 — Neto $1.533.673,68 | c/IVA $1.855.745,15):\n• 3 u. Cámara Bullet IP 4MP Dahua DH-IPC-HFW1439TL1P-A-IL-0280B-S6-QH (Interior, Smart Dual Light 30m, MIC, PoE)\n• 2 u. Cámara Eyeball IP 2MP Dahua DH-IPC-HDW1230V-SA-0280B-S6 (Exterior, IR 30m, MIC, IP67, PoE)\n• 1 u. Grabador NVR 8CH Dahua DHI-NVR1108HS-S3/H\n• 1 u. Switch PoE Administrable Dahua 8p+1G 110W DH-CS4009-8ET1GT-110\n• 1 u. Disco Rígido 2 TB CCTV 24/7 Seagate SkyHawk\n• 2 u. Rollo Cable UTP Exterior 100% Cobre ×100m Signotel (200 m)\n• 1 u. Rack / Gabinete Mural Metálico 40×40×8 cm\n• 1 u. Zapatilla Multitoma Top 5 Tomas c/cable (N3199)\n• 5 u. Caja Estanca 115×115×50 mm TAAD CI3100\n• Insumos El Cóndor s/cargo: RJ45, capuchones, patch cords a medida, Fischer SX6/SX8, precintos UV y grampas.",
-                    estrategia: "Obra confirmada Sábado 12/12 de 08:00 a 17:00 hs en Comandante Carbonari 1609, CABA (La Boca). Equipamiento DAHUA confirmado: 5 Cámaras IP PoE Dahua (3× 4MP interior + 2× 2MP exterior) + 180 m UTP 100% Cobre en superficie/cabreadas (sin cañería, Nivel 2 Media Altura 2,5–4 m) + Gabinete mural 40×40×8 + NVR 8CH + Switch PoE 8p + HDD 2 TB + App DMSS. MO: $1.450.000 (Factura C — Anticipo 50% $725.000 RECIBIDO / Saldo 50% $725.000 contra entrega). Equipo confirmado: Pablo, Cristian y Axel ($100.000 jornal). Checklist: escalera extensible 4-5m + tijera + arnés + rotomartillo SDS+ + mecha pasamuros 10/12x400 + escalonada + crimpeadora/tester RJ45 + notebook + monitor portátil + silicona neutra.",
+                    estrategia: "Obra EJECUTADA, TERMINADA y 100% COBRADA por adelantado el Sábado 12/12 en Comandante Carbonari 1609, CABA (La Boca). MO Total: $1.450.000 (Factura C) • Axel pagado: $150.000 • Neto repartible antes de viáticos: $1.300.000 ($650.000 Pablo / $650.000 Cristian). Sistema Dahua instalado: 5 Cámaras IP PoE (3× 4MP interior + 2× 2MP exterior) + 180 m UTP 100% Cobre en superficie/cabreadas (Nivel 2 Altura 2,5–4 m) + Gabinete mural 40×40×8 + NVR 8CH + Switch PoE 110W + HDD 2 TB + App DMSS.",
                     movimientos: [
-                        { id: "c_lea_1112", fecha: "11/12 (Viernes)", tipo: "💰 Dinero", resumen: "Cobro Anticipo 50% Mano de Obra (Transferencia): $725.000 • Saldo restante contra entrega: $725.000 • Confirmado equipo Pablo + Cristian + Axel con equipos Dahua.", revert: { kind: "cobro_mo", monto: 725000 } },
-                        { id: "n_lea_1112", fecha: "11/12 (Viernes)", tipo: "📅 Agenda", resumen: "Agendada obra Leandro (Comandante Carbonari 1609, La Boca) Sábado 12/12 de 08:00 a 17:00 hs en SGO y Google Calendar. MO $1.450.000 (50% inicio $725k cobrado / 50% entrega $725k • Factura C). 5 Cámaras IP PoE Dahua + 180 m UTP + NVR 8CH + Switch PoE." },
+                        { id: "c_lea_1212", fecha: "12/12 (Sábado)", tipo: "💰 Dinero", resumen: "Cobro Total Mano de Obra (100% por adelantado): $1.450.000 • Axel $150.000 pagado • Neto repartible (antes de viáticos): $1.300.000 ($650.000 Pablo / $650.000 Cristian) • Obra Cerrada", revert: { kind: "cobro_mo", monto: 1450000 } },
+                        { id: "j_lea_1212", fecha: "12/12 (Sábado)", tipo: "👷 Jornada", resumen: "Equipo: Pablo, Cristian, Axel ($150.000 - Pagado) • Obra terminada y entregada (5 Cámaras IP PoE Dahua + NVR 8CH + 180m UTP)", revert: { kind: "jornada" } },
+                        { id: "n_lea_1112", fecha: "11/12 (Viernes)", tipo: "📅 Agenda", resumen: "Agendada obra Leandro (Comandante Carbonari 1609, La Boca) Sábado 12/12 de 08:00 a 17:00 hs en SGO y Google Calendar. MO $1.450.000 (Factura C). 5 Cámaras IP PoE Dahua + 180 m UTP + NVR 8CH + Switch PoE." },
                         { id: "n_lea_0912", fecha: "09/12 (Miércoles)", tipo: "💰 Presupuesto", resumen: "Presupuesto Materiales Dahua ($1.533.673,68 neto / $1.855.745,15 c/IVA) + MO $1.450.000 (08/12) + Checklist de Herramientas cargados en carpeta LEANDRO_LA_BOCA." }
                     ]
                 },
@@ -1513,6 +1514,11 @@
                     movId: "j_jos_2711", obraId: "jose", obraNombre: "José (2 Cámaras Imou)", caja: "CONDOR_50_50", fecha: "27/11 (Viernes)",
                     pablo: true, cristian: true, axel: 50000, benja: 0, comida: 0,
                     golDesg: 0, golNaf: 50000, golPea: 0, tiggoDesg: 0, tiggoNaf: 0, tiggoPea: 0
+                },
+                {
+                    movId: "j_lea_1212", obraId: "leandro", obraNombre: "Leandro (La Boca - 5 Cámaras IP PoE)", caja: "CONDOR_50_50", fecha: "12/12 (Sábado)",
+                    pablo: true, cristian: true, axel: 150000, benja: 0, comida: 0,
+                    golDesg: 0, golNaf: 0, golPea: 0, tiggoDesg: 0, tiggoNaf: 0, tiggoPea: 0
                 }
             ],
             reintegrosSocios: { pablo: 0, cristian: 0, desgasteGol: 0, desgasteTiggo: 0 }
@@ -1552,6 +1558,7 @@
                         if ((defObra.adicionalesMO || 0) > (target.adicionalesMO || 0)) target.adicionalesMO = defObra.adicionalesMO;
                         if (Array.isArray(defObra.movimientos)) {
                             if (!Array.isArray(target.movimientos)) target.movimientos = [];
+                            if (defObra.id === "leandro") target.movimientos = target.movimientos.filter(m => m.id !== "c_lea_1112");
                             defObra.movimientos.forEach(defMov => {
                                 if (defMov.id && !target.movimientos.some(m => m.id === defMov.id)) {
                                     target.movimientos.unshift(JSON.parse(JSON.stringify(defMov)));

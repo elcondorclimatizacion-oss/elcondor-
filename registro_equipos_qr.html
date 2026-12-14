@@ -3,66 +3,330 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soporte Técnico - El Cóndor</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <title>Registro QR &amp; Historial Técnico — El Cóndor</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --whatsapp: #25D366; --text: #f8fafc; --warning: #f59e0b; }
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); padding: 1rem; margin: 0; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
-        .container { width: 100%; max-width: 500px; margin-top: 1.5rem; }
-        .panel { display: none; background: var(--card); border-radius: 24px; padding: 2rem; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); }
-        .btn { border: none; border-radius: 12px; padding: 1rem; font-weight: 800; cursor: pointer; transition: 0.3s; width: 100%; }
-        input, select, textarea { width: 100%; padding: 1rem; margin-top: 0.8rem; background: #000; color: white; border: 1px solid #444; border-radius: 12px; font-family: 'JetBrains Mono', monospace; box-sizing: border-box; }
-
-        /* Estilo exclusivo Ficha Cliente */
-        #clientFicha { border: 2px solid var(--accent); }
-        .data-label { font-size: 0.7rem; color: var(--accent); text-transform: uppercase; display: block; margin-top: 1.3rem; letter-spacing: 0.5px; font-weight: 700; }
-        .data-value { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; color: #fff; }
-        .btn-wpp { background: var(--whatsapp); color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 2rem; }
-
-        /* Timeline & Loading Styles */
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --card-dark: #0b1220;
+            --accent: #38bdf8;
+            --whatsapp: #25D366;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --warning: #f59e0b;
+            --success: #22c55e;
+            --danger: #ef4444;
         }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 1rem;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .container { width: 100%; max-width: 540px; margin-top: 1rem; margin-bottom: 2.5rem; }
+        .panel {
+            display: none;
+            background: var(--card);
+            border-radius: 22px;
+            padding: 1.65rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.12s, opacity 0.2s;
+            width: 100%;
+            font-size: 0.88rem;
+            letter-spacing: 0.2px;
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn:active { transform: scale(0.99); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.85rem 0.95rem;
+            margin-top: 0.65rem;
+            background: #020617;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+            outline: none;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+        }
+        textarea { min-height: 76px; resize: vertical; }
+        .field-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.85rem;
+            margin-bottom: -0.35rem;
+        }
+
+        /* Header Admin */
+        .admin-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge-ver {
+            font-size: 0.66rem;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 3px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+        .btn-sheets {
+            text-decoration: none;
+            font-size: 0.74rem;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Buscador Superior */
+        .search-card {
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 14px;
+            padding: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+        .search-card h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .search-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .search-row input { margin-top: 0; flex: 1; }
+        .search-row button {
+            width: auto;
+            padding: 0.85rem 1.05rem;
+            background: var(--accent);
+            color: #000;
+            white-space: nowrap;
+        }
+        .recent-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .chip {
+            background: rgba(148, 163, 184, 0.14);
+            color: #e2e8f0;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.72rem;
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* Banner Modo Edición */
+        .edit-banner {
+            display: none;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1.5px solid var(--warning);
+            border-radius: 12px;
+            padding: 0.8rem 0.95rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.8rem;
+            color: #fde68a;
+            line-height: 1.4;
+        }
+        .edit-banner-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .btn-mini-reset {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Caja Notas Privadas */
+        .tech-notes-box {
+            display: none;
+            background: rgba(245, 158, 11, 0.1);
+            border: 2px solid #f59e0b;
+            border-radius: 14px;
+            padding: 1rem;
+            margin-bottom: 1.1rem;
+            text-align: left;
+        }
+
+        /* Botones de Acción del Formulario */
+        .action-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 1.15rem;
+        }
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-edit-save { background: var(--warning); color: #000; }
+        .btn-visit-add { background: #0284c7; color: #fff; }
+
+        /* Resultado QR */
+        #qr_result {
+            display: none;
+            text-align: center;
+            margin-top: 1.4rem;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 1.15rem;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+        .qr-pill {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .qr-grid-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        /* Ficha Cliente */
+        .data-label {
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            display: block;
+            margin-top: 1.15rem;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+        .data-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.08rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+            color: #fff;
+            word-break: break-word;
+        }
+        .btn-wpp {
+            background: var(--whatsapp);
+            color: #052e16;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1.6rem;
+        }
+
+        /* Timeline */
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .timeline {
             position: relative;
-            margin-top: 1rem;
+            margin-top: 0.85rem;
             padding-left: 20px;
             border-left: 2px solid var(--accent);
             text-align: left;
         }
-        .timeline-item {
-            position: relative;
-            margin-bottom: 1.3rem;
-        }
+        .timeline-item { position: relative; margin-bottom: 1.1rem; }
         .timeline-item::before {
             content: '';
             position: absolute;
             left: -27px;
-            top: 5px;
-            width: 12px;
-            height: 12px;
+            top: 4px;
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
             background: var(--accent);
             border: 2px solid var(--card);
         }
         .timeline-date {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: var(--accent);
-            font-weight: bold;
+            font-weight: 700;
         }
         .timeline-title {
-            font-size: 0.95rem;
-            font-weight: bold;
+            font-size: 0.92rem;
+            font-weight: 600;
             margin-top: 2px;
             color: #f8fafc;
+            white-space: pre-wrap;
         }
         .timeline-obs {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #fbbf24;
-            margin-top: 5px;
+            margin-top: 4px;
             font-style: italic;
+            white-space: pre-wrap;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #065f46;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 10px 18px;
+            border-radius: 999px;
+            display: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            z-index: 999;
         }
     </style>
 </head>
@@ -71,107 +335,154 @@
     <div class="container">
         <!-- 1. LOGIN -->
         <div id="view_login" class="panel" style="display: block; text-align: center;">
-            <img src="logocondor.jpeg" width="100" style="border-radius: 50%; margin-bottom: 1.5rem; border: 3px solid var(--accent);" onerror="this.style.display='none'">
-            <h2>ACCESO PRIVADO</h2>
-            <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 2rem;">Solo para personal técnico de El Cóndor.</p>
-            <input type="password" id="pin_input" placeholder="Ingrese PIN Técnico">
-            <button class="btn" style="background: var(--accent); color: #000; margin-top: 1rem;" onclick="validate()">ENTRAR AL PANEL</button>
+            <img src="logocondor.jpeg" width="96" style="border-radius: 50%; margin-bottom: 1.2rem; border: 3px solid var(--accent);" onerror="this.style.display='none'">
+            <h2 style="margin: 0 0 6px;">ACCESO PRIVADO</h2>
+            <p style="color: var(--muted); font-size: 0.88rem; margin: 0 0 1.5rem;">Solo para personal técnico de El Cóndor.</p>
+            <input type="password" id="pin_input" placeholder="Ingrese PIN Técnico" onkeydown="if(event.key==='Enter') validate()">
+            <button class="btn btn-primary" style="margin-top: 1rem;" onclick="validate()">ENTRAR AL PANEL</button>
             <p id="login_err" style="color: #f87171; font-size: 0.8rem; margin-top: 10px; display: none;">PIN Incorrecto</p>
         </div>
 
-        <!-- 2. ADMIN PANEL (CARGA & DETALLES TÉCNICOS) -->
+        <!-- 2. ADMIN PANEL -->
         <div id="view_admin" class="panel">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px;">
-                <h2 style="color: var(--accent); margin: 0; font-size: 1.25rem;">PANEL TÉCNICO</h2>
-                <a href="https://docs.google.com/spreadsheets/d/15toPwkYg4lb_vbf26zWSZJ3K1x0AMVFuxq25j6ECYiU/edit" target="_blank" style="text-decoration: none; font-size: 0.75rem; background: rgba(34,197,94,0.15); color: #22c55e; padding: 6px 12px; border-radius: 8px; font-weight: bold; border: 1px solid rgba(34,197,94,0.3); display: inline-flex; align-items: center; gap: 5px;">📊 ABRIR PLANILLA SHEETS</a>
+            <div class="admin-top">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <h2 style="color: var(--accent); margin: 0; font-size: 1.2rem;">PANEL TÉCNICO</h2>
+                    <span class="badge-ver">QR CORTO v2</span>
+                </div>
+                <a href="https://docs.google.com/spreadsheets/d/15toPwkYg4lb_vbf26zWSZJ3K1x0AMVFuxq25j6ECYiU/edit" target="_blank" class="btn-sheets">📊 ABRIR PLANILLA SHEETS</a>
             </div>
 
-            <!-- CAJA EXCLUSIVA: DETALLES CLAVES PARA TÉCNICOS (NOTAS INTERNAS) -->
-            <div id="box_notas_tecnicas" style="display: none; background: rgba(245, 158, 11, 0.12); border: 2px solid #f59e0b; border-radius: 14px; padding: 1.2rem; margin-bottom: 1.5rem; text-align: left;">
+            <!-- BUSCADOR SUPERIOR PARA EDITAR O CONSULTAR -->
+            <div class="search-card">
+                <h3>🔎 Buscar / Editar Equipo Existente</h3>
+                <div class="search-row">
+                    <input type="text" id="search_id" placeholder="Ej: EC-9665" onkeydown="if(event.key==='Enter') searchTechnicalHistory()">
+                    <button class="btn" onclick="searchTechnicalHistory()">BUSCAR</button>
+                </div>
+
+                <!-- Desplegable automático si Apps Script v2 soporta listado -->
+                <div id="cloud_list_wrap" style="display: none; margin-top: 8px;">
+                    <select id="cloud_eq_select" style="margin-top: 0; font-size: 0.8rem;" onchange="onSelectCloudEq(this.value)">
+                        <option value="">📋 Elegir un equipo de Google Sheets...</option>
+                    </select>
+                </div>
+
+                <!-- Accesos rápidos recientes locales -->
+                <div id="recent_wrap" style="display: none; margin-top: 8px;">
+                    <div style="font-size: 0.68rem; color: var(--muted); text-transform: uppercase; font-weight: 700;">Recientes en este dispositivo:</div>
+                    <div class="recent-chips" id="recent_chips"></div>
+                </div>
+
+                <div id="search_result" style="display: none; margin-top: 12px; background: rgba(0, 0, 0, 0.45); padding: 0.9rem; border-radius: 11px; border: 1px solid #334155; text-align: left;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+                        <h4 style="margin: 0; font-size: 0.88rem; color: var(--accent);">Ficha <span id="search_title_id"></span></h4>
+                        <button class="btn btn-edit-save" id="btn_load_to_edit" style="display: none; width: auto; padding: 6px 11px; font-size: 0.74rem;" onclick="loadFoundIntoForm()">✏️ CARGAR PARA EDITAR</button>
+                    </div>
+                    <div id="search_details" style="font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; line-height: 1.5;"></div>
+                </div>
+            </div>
+
+            <!-- CAJA EXCLUSIVA: DETALLES CLAVES PARA TÉCNICOS -->
+            <div id="box_notas_tecnicas" class="tech-notes-box">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-                    <span style="color: #fbbf24; font-weight: 800; font-size: 0.85rem;">🔒 DETALLES CLAVES PARA TÉCNICOS (CONFIDENCIAL)</span>
+                    <span style="color: #fbbf24; font-weight: 800; font-size: 0.82rem;">🔒 DETALLES CLAVES PARA TÉCNICOS</span>
                     <span style="font-size: 0.65rem; background: #f59e0b; color: #000; font-weight: 800; padding: 2px 6px; border-radius: 4px;">PRIVADO</span>
                 </div>
-                <div style="font-size: 0.82rem; color: #cbd5e1; margin-bottom: 6px;">
-                    <strong>Último trabajo registrado:</strong> 
-                    <span id="view_tech_dt" style="color: #fff; font-weight: bold;">---</span>
+                <div style="font-size: 0.8rem; color: #cbd5e1; margin-bottom: 6px;">
+                    <strong>Último trabajo:</strong> <span id="view_tech_dt" style="color: #fff; font-weight: bold;">---</span>
                 </div>
-                <div style="font-size: 0.82rem; color: #cbd5e1;">
-                    <strong>Notas Internas / Claves de Acceso / Datos Clave:</strong>
-                </div>
-                <div id="view_tech_obs" style="margin-top: 6px; background: rgba(0,0,0,0.6); padding: 10px; border-radius: 8px; color: #fde047; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; line-height: 1.5; border-left: 3px solid #f59e0b; white-space: pre-wrap; word-break: break-word;">---</div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;"><strong>Notas Internas / Claves:</strong></div>
+                <div id="view_tech_obs" style="margin-top: 5px; background: rgba(0,0,0,0.6); padding: 9px; border-radius: 8px; color: #fde047; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; line-height: 1.45; border-left: 3px solid #f59e0b; white-space: pre-wrap; word-break: break-word;">---</div>
             </div>
 
-            <!-- FORMULARIO DE CARGA / ACTUALIZACIÓN -->
-            <h3 style="color: #94a3b8; font-size: 0.9rem; margin: 0 0 0.5rem 0; text-transform: uppercase;">Cargar o Actualizar Registro</h3>
-            <input type="text" id="in_id" placeholder="ID del Equipo (Vacío para generar nuevo)">
-            <input type="text" id="in_cli" placeholder="Nombre del Cliente">
-            <input type="text" id="in_dir" placeholder="Dirección del Cliente">
-            <input type="text" id="in_eq" placeholder="Equipo / Modelo (Ej: Split BGH 3000fg)">
-            <textarea id="in_dt" placeholder="Detalle del trabajo realizado"></textarea>
-            <textarea id="in_obs" placeholder="Observaciones o Notas adicionales (Nota Interna - Claves, etc.)"></textarea>
-            
+            <!-- BANNER MODO EDICIÓN -->
+            <div id="edit_banner" class="edit-banner">
+                <div class="edit-banner-top">
+                    <strong>✏️ EDITANDO EQUIPO <span id="edit_banner_id"></span></strong>
+                    <button type="button" class="btn-mini-reset" onclick="resetToNewForm()">× Nuevo equipo</button>
+                </div>
+                <span>Podés corregir cualquier dato mal escrito sin duplicar visitas, o sumar un nuevo service. <strong>El QR ya pegado se actualiza solo.</strong></span>
+            </div>
+
+            <!-- FORMULARIO -->
+            <h3 id="form_heading" style="color: #cbd5e1; font-size: 0.86rem; margin: 0 0 0.2rem 0; text-transform: uppercase;">Registrar Nuevo Equipo</h3>
+
+            <label class="field-label" for="in_id">Código / ID del Equipo (vacío genera uno nuevo)</label>
+            <input type="text" id="in_id" placeholder="Ej: EC-9665 (o dejar vacío)">
+
+            <label class="field-label" for="in_cli">Nombre del Cliente</label>
+            <input type="text" id="in_cli" placeholder="Ej: Maxikiosco July — Sebastián">
+
+            <label class="field-label" for="in_dir">Dirección</label>
+            <input type="text" id="in_dir" placeholder="Ej: Av. Belgrano y Alsina, Avellaneda">
+
+            <label class="field-label" for="in_eq">Equipo / Sistema / Modelo</label>
+            <input type="text" id="in_eq" placeholder="Ej: Split BGH 3000fg / CCTV Dahua 8CH">
+
+            <label class="field-label" for="in_dt">Detalle del trabajo realizado (visible al cliente)</label>
+            <textarea id="in_dt" placeholder="Escribí todo el detalle que quieras — el QR igual queda corto y liviano"></textarea>
+
+            <label class="field-label" for="in_obs">🔒 Notas Internas / Claves / IPs (SOLO técnicos con PIN)</label>
+            <textarea id="in_obs" placeholder="Usuario, clave NVR, IP local, gas, observaciones internas... (NO viaja en el QR)"></textarea>
+
+            <label class="field-label" for="in_nx">Próximo Mantenimiento Sugerido</label>
             <select id="in_nx">
                 <option value="6 Meses">Próximo Service en 6 meses</option>
                 <option value="1 Año">Próximo Service en 1 año</option>
                 <option value="Sin fecha">Sin fecha programada</option>
             </select>
-            
-            <button class="btn" style="background: var(--accent); color: #000; margin-top: 1.5rem;" onclick="generate()">GENERAR QR INTERACTIVO</button>
-            
-            <div id="qr_result" style="display: none; text-align: center; margin-top: 2rem; background: white; padding: 1.2rem; border-radius: 18px;">
-                <div id="status_sheets" style="font-size: 0.85rem; font-weight: bold; margin-bottom: 12px; line-height: 1.4;"></div>
-                <img id="qr_img" src="" style="width: 200px; height: 200px; border-radius: 8px; border: 1px solid #e2e8f0;">
-                <p id="qr_url_txt" style="color: #64748b; font-size: 9px; word-break: break-all; margin-top: 10px;"></p>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px;">
-                    <button class="btn" style="background: #0284c7; color: #fff; padding: 0.7rem 0.5rem; font-size: 0.75rem;" onclick="copyLink()">COPIAR ENLACE</button>
-                    <button class="btn" style="background: #0f766e; color: #fff; padding: 0.7rem 0.5rem; font-size: 0.75rem;" onclick="downloadQR()">DESCARGAR QR</button>
-                </div>
-                <button class="btn" id="btn_preview_client" style="background: #4f46e5; color: #fff; padding: 0.7rem 0.5rem; font-size: 0.8rem; margin-top: 8px;">PROBAR VISTA CLIENTE</button>
-                <button class="btn" style="background: #000; color: #fff; margin-top: 0.8rem; font-size: 0.85rem;" onclick="location.reload()">NUEVA CARGA</button>
+
+            <!-- BOTONES NUEVO VS EDICIÓN -->
+            <div class="action-stack" id="actions_new">
+                <button class="btn btn-primary" id="btn_gen_new" onclick="saveEquipment('new')">⚡ GUARDAR EN LA NUBE Y GENERAR QR CORTO</button>
             </div>
 
-            <!-- BUSCADOR INTERNO PARA EL TÉCNICO -->
-            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 2rem 0;">
-            <h3 style="color: var(--accent); font-size: 0.95rem; margin-bottom: 0.5rem;">HISTORIAL COMPLETO EN LA NUBE</h3>
-            <div style="display: flex; gap: 8px;">
-                <input type="text" id="search_id" placeholder="Ej: EC-8888" style="margin-top: 0; flex: 1;">
-                <button class="btn" style="background: var(--accent); color: #000; width: auto; padding: 0.5rem 1rem;" onclick="searchTechnicalHistory()">BUSCAR</button>
+            <div class="action-stack" id="actions_edit" style="display: none;">
+                <button class="btn btn-edit-save" id="btn_save_fix" onclick="saveEquipment('fix')">🟠 CORREGIR FICHA ACTUAL (REEMPLAZA EL ERROR)</button>
+                <button class="btn btn-visit-add" id="btn_save_visit" onclick="saveEquipment('visit')">🔵 AGREGAR NUEVO SERVICE / VISITA (MISMO QR)</button>
             </div>
-            
-            <div id="search_result" style="display: none; margin-top: 1.5rem; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 12px; border: 1px solid #333; text-align: left;">
-                <h4 style="margin: 0 0 10px 0; font-size: 0.95rem; color: var(--accent);">Resultados en la nube para <span id="search_title_id"></span>:</h4>
-                <div id="search_details" style="font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; line-height: 1.6;"></div>
+
+            <!-- RESULTADO QR -->
+            <div id="qr_result">
+                <div id="status_sheets" style="font-size: 0.84rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4;"></div>
+                <div id="qr_density_pill" class="qr-pill"></div><br>
+                <img id="qr_img" src="" alt="Código QR El Cóndor" style="width: 230px; height: 230px; border-radius: 10px; border: 2px solid #0f172a; padding: 4px; background: #fff;">
+                <p id="qr_id_big" style="font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 8px 0 3px;"></p>
+                <p id="qr_url_txt" style="color: #475569; font-size: 10.5px; word-break: break-all; margin: 0 0 10px; font-family: 'JetBrains Mono', monospace;"></p>
+
+                <div class="qr-grid-btns">
+                    <button class="btn" style="background: #0f766e; color: #fff; padding: 0.72rem 0.5rem; font-size: 0.76rem;" onclick="downloadQR()">📥 DESCARGAR QR HD</button>
+                    <button class="btn" style="background: #b45309; color: #fff; padding: 0.72rem 0.5rem; font-size: 0.76rem;" onclick="downloadSticker()">🏷️ ETIQUETA LISTA</button>
+                    <button class="btn" style="background: #0284c7; color: #fff; padding: 0.72rem 0.5rem; font-size: 0.76rem;" onclick="copyLink()">🔗 COPIAR ENLACE</button>
+                    <button class="btn" id="btn_preview_client" style="background: #4f46e5; color: #fff; padding: 0.72rem 0.5rem; font-size: 0.76rem;">👁️ PROBAR CLIENTE</button>
+                </div>
+                <button class="btn" style="background: #0f172a; color: #fff; margin-top: 8px; font-size: 0.8rem; padding: 0.75rem;" onclick="resetToNewForm()">➕ CARGAR OTRO EQUIPO</button>
             </div>
         </div>
 
         <!-- 3. CLIENTE (VISTA QR) -->
         <div id="view_client" class="panel">
-            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
-                <img src="logocondor.jpeg" width="50" style="border-radius: 50%; border: 2px solid var(--accent);" onerror="this.style.display='none'">
+            <div style="display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.2rem;">
+                <img src="logocondor.jpeg" width="52" style="border-radius: 50%; border: 2px solid var(--accent);" onerror="this.style.display='none'">
                 <div>
-                    <h3 style="margin: 0; font-size: 1.1rem;">EL CÓNDOR</h3>
-                    <p style="margin: 0; font-size: 0.7rem; color: var(--accent);">HISTORIAL TÉCNICO DIGITAL</p>
+                    <h3 style="margin: 0; font-size: 1.12rem;">EL CÓNDOR</h3>
+                    <p style="margin: 0; font-size: 0.72rem; color: var(--accent); font-weight: 700;">HISTORIAL TÉCNICO DIGITAL</p>
                 </div>
             </div>
 
-            <!-- Badge de estado de sincronización -->
-            <div id="sync_badge" style="margin-bottom: 1rem; text-align: center;"></div>
+            <div id="sync_badge" style="margin-bottom: 0.9rem; text-align: center;"></div>
 
-            <!-- Cargando -->
-            <div id="client_loading" style="text-align: center; padding: 2rem 0; color: #94a3b8; display: none;">
+            <div id="client_loading" style="text-align: center; padding: 2rem 0; color: var(--muted); display: none;">
                 <div style="font-size: 2rem; animation: spin 1s infinite linear; display: inline-block;">⏳</div>
-                <p style="margin-top: 10px; font-size: 0.9rem;">Consultando historial técnico...</p>
+                <p style="margin-top: 10px; font-size: 0.88rem;">Consultando historial técnico en la nube...</p>
             </div>
 
-            <!-- Error -->
-            <div id="client_error" style="display: none; text-align: center; padding: 1.5rem 0; color: #f87171;">
+            <div id="client_error" style="display: none; text-align: center; padding: 1.4rem 0; color: #f87171;">
                 <div style="font-size: 2rem;">⚠️</div>
-                <p id="error_msg" style="margin-top: 10px; font-size: 0.85rem; line-height: 1.4;"></p>
+                <p id="error_msg" style="margin-top: 10px; font-size: 0.86rem; line-height: 1.45;"></p>
             </div>
 
-            <!-- Contenido Principal (Visible para el Cliente) -->
             <div id="client_content" style="display: none;">
                 <span class="data-label">Cliente</span>
                 <div class="data-value" id="out_cli">---</div>
@@ -179,147 +490,202 @@
                 <span class="data-label">Dirección</span>
                 <div class="data-value" id="out_dir">---</div>
 
-                <span class="data-label">Equipo</span>
+                <span class="data-label">Equipo / Sistema</span>
                 <div class="data-value" id="out_eq">---</div>
 
-                <span class="data-label" style="margin-bottom: 10px;">Historial de Visitas</span>
-                <div class="timeline" id="out_timeline">
-                    <!-- Se renderiza dinámicamente -->
-                </div>
+                <span class="data-label" style="margin-bottom: 8px;">Historial de Visitas</span>
+                <div class="timeline" id="out_timeline"></div>
 
                 <span class="data-label">Próximo Mantenimiento Sugerido</span>
-                <div class="data-value" id="out_nx" style="color: var(--accent); border: none; margin-bottom: 1.5rem;">---</div>
+                <div class="data-value" id="out_nx" style="color: var(--accent); border: none; margin-bottom: 1.3rem;">---</div>
 
-                <a href="#" id="link_wpp" class="btn btn-wpp">SOLICITAR SERVICE</a>
+                <a href="#" id="link_wpp" class="btn btn-wpp">📲 SOLICITAR SERVICE POR WHATSAPP</a>
+                <p style="text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 0.85rem;">
+                    WhatsApp Oficial: <a href="https://wa.me/5491126139527" target="_blank" style="color: #fff; text-decoration: none; font-weight: 700;">11 2613-9527</a> / <a href="https://wa.me/5491169272348" target="_blank" style="color: #fff; text-decoration: none; font-weight: 700;">11 6927-2348</a>
+                </p>
             </div>
-            
-            <p style="text-align: center; font-size: 0.7rem; color: #64748b; margin-top: 2rem;">
-                ID de Seguimiento: <span id="out_id" style="font-weight: bold; color: #94a3b8;">---</span>
+
+            <p style="text-align: center; font-size: 0.72rem; color: #64748b; margin-top: 1.8rem;">
+                ID: <span id="out_id" style="font-weight: 800; color: #cbd5e1; font-family: 'JetBrains Mono', monospace;">---</span>
                 <span style="margin: 0 8px; color: #334155;">|</span>
-                <a href="#" onclick="showLoginFromClient()" style="color: var(--accent); text-decoration: none; font-weight: bold; padding: 4px 8px; border-radius: 6px; background: rgba(56,189,248,0.1);">🔑 ACCESO TÉCNICO</a>
+                <a href="#" onclick="showLoginFromClient(); return false;" style="color: var(--accent); text-decoration: none; font-weight: 700; padding: 5px 9px; border-radius: 6px; background: rgba(56, 189, 248, 0.12);">🔑 ACCESO TÉCNICO</a>
             </p>
         </div>
     </div>
 
+    <div id="toast"></div>
+
     <script>
         const PIN = "1234";
-        const GHP_URL = "https://elcondorclimatizacion-oss.github.io/elcondor-/registro_equipos_qr.html";
+        const SHORT_QR_BASE = "https://elcondorclimatizacion-oss.github.io/elcondor-/q";
+        const FULL_VIEW_BASE = "https://elcondorclimatizacion-oss.github.io/elcondor-/registro_equipos_qr.html";
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-MTwOP1oETVUgPW_zcJcwEDaUNAh-ynsKjB7AXElGwL3iyjbuis9nVm3_6U70qZ2xRA/exec";
+        const FIX_TAG = "[CORRECCION]";
+        const RECENT_STORAGE_KEY = "elcondor_qr_recientes_v2";
 
-        // Variable global para almacenar los datos del equipo actual (incluyendo las notas de técnicos)
+        let scriptSupportsV2 = false;
+        let isEditingExisting = false;
+        let lastSearchRecord = null;
+        let lastGeneratedQR = { id: '', url: '', qrSrc: '', eq: '', cli: '' };
+
         let currentEquipment = {
-            id: '',
-            cli: '',
-            dir: '',
-            eq: '',
-            dt: '',
-            obs: '',
-            nx: '',
-            f: ''
+            id: '', cli: '', dir: '', eq: '', dt: '', obs: '', nx: '', f: ''
         };
 
-        window.onload = function() {
-            const p = new URLSearchParams(window.location.search);
-            if (p.has('id')) {
-                const id = p.get('id');
-                currentEquipment.id = id;
+        function esc(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
 
-                // MODO CLIENTE: Ocultar login/admin y mostrar ficha cliente
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.display = 'block';
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+        }
+
+        // Normaliza historial aplicando correcciones [CORRECCION] sin duplicar filas en la vista
+        function normalizeVisits(rawList) {
+            if (!Array.isArray(rawList) || rawList.length === 0) return [];
+            const visits = [];
+            rawList.forEach(row => {
+                const rawTrabajo = String(row.trabajo || '').trim();
+                const isFix = rawTrabajo.indexOf(FIX_TAG) === 0;
+                const cleanTrabajo = isFix ? rawTrabajo.slice(FIX_TAG.length).trim() : rawTrabajo;
+                const cleanRow = {
+                    fecha: row.fecha || '',
+                    cliente: row.cliente || '',
+                    direccion: row.direccion || '',
+                    equipo: row.equipo || '',
+                    trabajo: cleanTrabajo || 'Instalación / Service Registrado',
+                    observacion: row.observacion || '',
+                    proximo_service: row.proximo_service || 'Sin fecha'
+                };
+                if (isFix && visits.length > 0) {
+                    // Reemplaza la última visita errónea conservando fecha original si existía
+                    const prev = visits[visits.length - 1];
+                    visits[visits.length - 1] = {
+                        fecha: prev.fecha || cleanRow.fecha,
+                        cliente: cleanRow.cliente || prev.cliente,
+                        direccion: cleanRow.direccion || prev.direccion,
+                        equipo: cleanRow.equipo || prev.equipo,
+                        trabajo: cleanRow.trabajo || prev.trabajo,
+                        observacion: cleanRow.observacion,
+                        proximo_service: cleanRow.proximo_service || prev.proximo_service
+                    };
+                } else {
+                    visits.push(cleanRow);
+                }
+            });
+            return visits;
+        }
+
+        function renderClientView(visits, id, badgeHtml) {
+            if (!visits || visits.length === 0) return;
+            const latest = visits[visits.length - 1];
+            currentEquipment = {
+                id: id,
+                cli: latest.cliente || currentEquipment.cli,
+                dir: latest.direccion || currentEquipment.dir,
+                eq: latest.equipo || currentEquipment.eq,
+                dt: latest.trabajo || currentEquipment.dt,
+                obs: latest.observacion !== undefined ? latest.observacion : currentEquipment.obs,
+                nx: latest.proximo_service || currentEquipment.nx,
+                f: latest.fecha || currentEquipment.f
+            };
+
+            document.getElementById('out_cli').textContent = currentEquipment.cli || '---';
+            document.getElementById('out_dir').textContent = currentEquipment.dir || '---';
+            document.getElementById('out_eq').textContent = currentEquipment.eq || '---';
+            document.getElementById('out_nx').textContent = currentEquipment.nx || '---';
+
+            const timeline = document.getElementById('out_timeline');
+            timeline.innerHTML = '';
+            visits.forEach(visit => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+                item.innerHTML = `
+                    <div class="timeline-date">${esc(visit.fecha)}</div>
+                    <div class="timeline-title">${esc(visit.trabajo)}</div>
+                `;
+                timeline.appendChild(item);
+            });
+
+            const msg = `Hola El Cóndor, solicito service para mi equipo ID: ${id} (${currentEquipment.eq || 'Equipo'}) en ${currentEquipment.dir || 'mi domicilio'}.`;
+            document.getElementById('link_wpp').href = `https://wa.me/5491126139527?text=${encodeURIComponent(msg)}`;
+            if (badgeHtml) document.getElementById('sync_badge').innerHTML = badgeHtml;
+            document.getElementById('client_content').style.display = 'block';
+        }
+
+        window.onload = function () {
+            const p = new URLSearchParams(window.location.search);
+            const idParam = (p.get('id') || p.get('i') || '').trim().toUpperCase();
+
+            if (idParam) {
+                currentEquipment.id = idParam;
                 document.getElementById('view_login').style.display = 'none';
                 document.getElementById('view_admin').style.display = 'none';
                 document.getElementById('view_client').style.display = 'block';
-                document.getElementById('out_id').innerText = id;
+                document.getElementById('out_id').textContent = idParam;
 
-                // ¿Viene con datos autónomos grabados directamente en el QR?
+                // Compatibilidad 100% con QRs antiguos que traían datos embebidos
                 const hasOfflineData = p.has('cli') || p.has('eq');
-                
                 if (hasOfflineData) {
-                    currentEquipment.cli = p.get('cli') || '';
-                    currentEquipment.dir = p.get('dir') || '';
-                    currentEquipment.eq = p.get('eq') || '';
-                    currentEquipment.dt = p.get('dt') || 'Instalación / Service Registrado';
-                    currentEquipment.obs = p.get('obs') || '';
-                    currentEquipment.nx = p.get('nx') || 'Sin fecha programada';
-                    currentEquipment.f = p.get('f') || new Date().toLocaleDateString('es-AR');
-
-                    document.getElementById('out_cli').innerText = currentEquipment.cli || '---';
-                    document.getElementById('out_dir').innerText = currentEquipment.dir || '---';
-                    document.getElementById('out_eq').innerText = currentEquipment.eq || '---';
-                    document.getElementById('out_nx').innerText = currentEquipment.nx || '---';
-
-                    const timeline = document.getElementById('out_timeline');
-                    timeline.innerHTML = `
-                        <div class="timeline-item">
-                            <div class="timeline-date">${currentEquipment.f}</div>
-                            <div class="timeline-title">${currentEquipment.dt}</div>
-                        </div>
-                    `;
-
-                    // Enlace WhatsApp listo
-                    const msg = `Hola El Cóndor, solicito service para mi equipo ID: ${id} (${currentEquipment.eq}) en la dirección ${currentEquipment.dir}.`;
-                    document.getElementById('link_wpp').href = `https://wa.me/5491126139527?text=${encodeURIComponent(msg)}`;
-
-                    document.getElementById('sync_badge').innerHTML = `<span style="display:inline-block; padding:4px 10px; border-radius:12px; background:rgba(56,189,248,0.15); color:var(--accent); font-size:0.75rem; font-weight:600;">⚡ Ficha grabada en QR (Acceso inmediato)</span>`;
-                    document.getElementById('client_content').style.display = 'block';
+                    const offlineVisit = [{
+                        fecha: p.get('f') || new Date().toLocaleDateString('es-AR'),
+                        cliente: p.get('cli') || '',
+                        direccion: p.get('dir') || '',
+                        equipo: p.get('eq') || '',
+                        trabajo: p.get('dt') || 'Instalación / Service Registrado',
+                        observacion: p.get('obs') || '',
+                        proximo_service: p.get('nx') || 'Sin fecha programada'
+                    }];
+                    renderClientView(
+                        offlineVisit,
+                        idParam,
+                        `<span style="display:inline-block; padding:4px 10px; border-radius:12px; background:rgba(56,189,248,0.15); color:var(--accent); font-size:0.75rem; font-weight:600;">⚡ Ficha rápida (Sincronizando nube...)</span>`
+                    );
                 } else {
-                    // Si no tiene datos en el QR (QR antiguo), mostrar spinner de carga
                     document.getElementById('client_loading').style.display = 'block';
                 }
 
-                // Sincronizar en segundo plano con Google Sheets si el script responde
-                if (SCRIPT_URL && SCRIPT_URL.trim() !== '') {
-                    fetch(`${SCRIPT_URL}?id=${encodeURIComponent(id)}`)
+                // Consultar Google Sheets (siempre actualiza con la última versión corregida)
+                if (SCRIPT_URL) {
+                    fetch(`${SCRIPT_URL}?id=${encodeURIComponent(idParam)}`)
                         .then(res => {
                             if (!res.ok) throw new Error("HTTP " + res.status);
                             return res.json();
                         })
                         .then(data => {
                             document.getElementById('client_loading').style.display = 'none';
-                            if (data && Array.isArray(data) && data.length > 0) {
-                                const latest = data[data.length - 1];
-                                currentEquipment.cli = latest.cliente || currentEquipment.cli;
-                                currentEquipment.dir = latest.direccion || currentEquipment.dir;
-                                currentEquipment.eq = latest.equipo || currentEquipment.eq;
-                                currentEquipment.dt = latest.trabajo || currentEquipment.dt;
-                                currentEquipment.obs = latest.observacion || currentEquipment.obs;
-                                currentEquipment.nx = latest.proximo_service || currentEquipment.nx;
-
-                                document.getElementById('out_cli').innerText = currentEquipment.cli || '---';
-                                document.getElementById('out_dir').innerText = currentEquipment.dir || '---';
-                                document.getElementById('out_eq').innerText = currentEquipment.eq || '---';
-                                document.getElementById('out_nx').innerText = currentEquipment.nx || '---';
-
-                                const timeline = document.getElementById('out_timeline');
-                                timeline.innerHTML = '';
-                                data.forEach(visit => {
-                                    const item = document.createElement('div');
-                                    item.className = 'timeline-item';
-                                    item.innerHTML = `
-                                        <div class="timeline-date">${visit.fecha}</div>
-                                        <div class="timeline-title">${visit.trabajo}</div>
-                                    `;
-                                    timeline.appendChild(item);
-                                });
-
-                                document.getElementById('sync_badge').innerHTML = `<span style="display:inline-block; padding:4px 10px; border-radius:12px; background:rgba(34,197,94,0.15); color:#22c55e; font-size:0.75rem; font-weight:600;">☁️ Sincronizado con la nube</span>`;
-                                document.getElementById('client_content').style.display = 'block';
+                            if (Array.isArray(data) && data.length > 0) {
+                                const cleanVisits = normalizeVisits(data);
+                                renderClientView(
+                                    cleanVisits,
+                                    idParam,
+                                    `<span style="display:inline-block; padding:4px 10px; border-radius:12px; background:rgba(34,197,94,0.15); color:#4ade80; font-size:0.75rem; font-weight:700;">☁️ Ficha oficial actualizada en la nube</span>`
+                                );
                             } else if (!hasOfflineData) {
-                                showError("No se encontró ningún historial para este ID.");
+                                showError(`No se encontró ningún registro para el código ${idParam}. Verificá el ID o ingresá con Acceso Técnico.`);
                             }
                         })
-                        .catch(err => {
+                        .catch(() => {
                             document.getElementById('client_loading').style.display = 'none';
                             if (!hasOfflineData) {
-                                showError("No se pudo conectar con la nube. Si estás en una zona sin cobertura, verificá la conexión o ingresá con Acceso Técnico.");
+                                showError("No se pudo conectar con la nube. Verificá la señal de internet del celular o reintentá en unos segundos.");
                             }
                         });
                 }
             }
-        }
+        };
 
         function showError(msg) {
             document.getElementById('client_error').style.display = 'block';
-            document.getElementById('error_msg').innerText = msg;
+            document.getElementById('error_msg').textContent = msg;
         }
 
         function validate() {
@@ -327,52 +693,172 @@
                 document.getElementById('login_err').style.display = 'none';
                 document.getElementById('view_login').style.display = 'none';
                 document.getElementById('view_admin').style.display = 'block';
-                
-                // Si veníamos de la vista de un equipo, pre-completar TODO y mostrar la caja de notas privadas
+
+                renderRecentChips();
+                probeAppsScriptV2();
+
                 const p = new URLSearchParams(window.location.search);
-                const id = p.get('id') || currentEquipment.id;
-                
+                const id = (p.get('id') || p.get('i') || currentEquipment.id || '').trim().toUpperCase();
                 if (id) {
-                    document.getElementById('in_id').value = id;
                     document.getElementById('search_id').value = id;
-                    
-                    const cli = p.get('cli') || currentEquipment.cli;
-                    const dir = p.get('dir') || currentEquipment.dir;
-                    const eq = p.get('eq') || currentEquipment.eq;
-                    const dt = p.get('dt') || currentEquipment.dt;
-                    const obs = p.get('obs') || currentEquipment.obs;
-                    const nx = p.get('nx') || currentEquipment.nx;
-
-                    if (cli) document.getElementById('in_cli').value = cli;
-                    if (dir) document.getElementById('in_dir').value = dir;
-                    if (eq) document.getElementById('in_eq').value = eq;
-                    if (dt) document.getElementById('in_dt').value = dt;
-                    if (obs) document.getElementById('in_obs').value = obs;
-                    if (nx) document.getElementById('in_nx').value = nx;
-
-                    // MOSTRAR LA CAJA DE DETALLES CLAVES PARA TÉCNICOS
-                    const boxTech = document.getElementById('box_notas_tecnicas');
-                    const viewTechDt = document.getElementById('view_tech_dt');
-                    const viewTechObs = document.getElementById('view_tech_obs');
-
-                    viewTechDt.innerText = dt || 'Instalación Inicial';
-                    viewTechObs.innerText = obs || '(Sin notas internas cargadas para este equipo)';
-                    boxTech.style.display = 'block';
-
-                    // Si hay conexión a la nube, buscar automáticamente el historial completo
-                    searchTechnicalHistory();
+                    if (currentEquipment.cli || currentEquipment.eq) {
+                        fillFormForEdit({
+                            id: id,
+                            cliente: currentEquipment.cli,
+                            direccion: currentEquipment.dir,
+                            equipo: currentEquipment.eq,
+                            trabajo: currentEquipment.dt,
+                            observacion: currentEquipment.obs,
+                            proximo_service: currentEquipment.nx
+                        });
+                    }
+                    searchTechnicalHistory(true);
                 }
-            } else { 
+            } else {
                 document.getElementById('login_err').style.display = 'block';
             }
         }
 
-        function generate() {
-            let id = document.getElementById('in_id').value.trim().toUpperCase();
-            if (!id) {
-                id = "EC-" + Math.floor(Math.random()*9000 + 1000);
+        // Detecta silenciosamente si el Apps Script ya fue actualizado a v2 (para listado y sobrescritura directa)
+        function probeAppsScriptV2() {
+            fetch(`${SCRIPT_URL}?action=listar`)
+                .then(r => r.json())
+                .then(res => {
+                    if (res && res.ok && Array.isArray(res.equipos)) {
+                        scriptSupportsV2 = true;
+                        const sel = document.getElementById('cloud_eq_select');
+                        sel.innerHTML = `<option value="">📋 Elegir entre ${res.equipos.length} equipos en Google Sheets...</option>`;
+                        res.equipos.forEach(item => {
+                            const opt = document.createElement('option');
+                            opt.value = item.id;
+                            opt.textContent = `${item.id} — ${item.cliente || 'Sin nombre'} (${item.equipo || 'Equipo'})`;
+                            sel.appendChild(opt);
+                        });
+                        document.getElementById('cloud_list_wrap').style.display = 'block';
+                    }
+                })
+                .catch(() => { /* v1 activo: funciona el modo compatible automático */ });
+        }
+
+        function onSelectCloudEq(val) {
+            if (!val) return;
+            document.getElementById('search_id').value = val;
+            searchTechnicalHistory(true);
+        }
+
+        function saveRecentLocal(id, cli, eq) {
+            try {
+                let list = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) || '[]');
+                list = list.filter(x => x.id !== id);
+                list.unshift({ id, cli: cli || '', eq: eq || '' });
+                list = list.slice(0, 8);
+                localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(list));
+                renderRecentChips();
+            } catch (e) {}
+        }
+
+        function renderRecentChips() {
+            try {
+                const list = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) || '[]');
+                const wrap = document.getElementById('recent_wrap');
+                const cont = document.getElementById('recent_chips');
+                if (!list.length) { wrap.style.display = 'none'; return; }
+                cont.innerHTML = '';
+                list.forEach(item => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'chip';
+                    b.textContent = item.cli ? `${item.id} · ${item.cli.slice(0, 14)}` : item.id;
+                    b.onclick = () => {
+                        document.getElementById('search_id').value = item.id;
+                        searchTechnicalHistory(true);
+                    };
+                    cont.appendChild(b);
+                });
+                wrap.style.display = 'block';
+            } catch (e) {}
+        }
+
+        function setSelectValueSafe(selectId, val) {
+            const sel = document.getElementById(selectId);
+            if (!val) return;
+            for (let i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === val) {
+                    sel.selectedIndex = i;
+                    return;
+                }
             }
-            
+        }
+
+        function fillFormForEdit(rec) {
+            isEditingExisting = true;
+            document.getElementById('in_id').value = rec.id || '';
+            document.getElementById('in_cli').value = rec.cliente || '';
+            document.getElementById('in_dir').value = rec.direccion || '';
+            document.getElementById('in_eq').value = rec.equipo || '';
+            document.getElementById('in_dt').value = rec.trabajo || '';
+            document.getElementById('in_obs').value = rec.observacion || '';
+            setSelectValueSafe('in_nx', rec.proximo_service);
+
+            document.getElementById('edit_banner_id').textContent = rec.id;
+            document.getElementById('edit_banner').style.display = 'block';
+            document.getElementById('form_heading').textContent = `Editando Ficha ${rec.id}`;
+            document.getElementById('actions_new').style.display = 'none';
+            document.getElementById('actions_edit').style.display = 'flex';
+
+            const boxTech = document.getElementById('box_notas_tecnicas');
+            document.getElementById('view_tech_dt').textContent = rec.trabajo || '---';
+            document.getElementById('view_tech_obs').textContent = rec.observacion || '(Sin notas internas cargadas)';
+            boxTech.style.display = 'block';
+        }
+
+        function loadFoundIntoForm() {
+            if (!lastSearchRecord) return;
+            fillFormForEdit(lastSearchRecord);
+            document.getElementById('edit_banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`✏️ Datos de ${lastSearchRecord.id} cargados para editar`);
+        }
+
+        function resetToNewForm() {
+            isEditingExisting = false;
+            lastSearchRecord = null;
+            document.getElementById('in_id').value = '';
+            document.getElementById('in_cli').value = '';
+            document.getElementById('in_dir').value = '';
+            document.getElementById('in_eq').value = '';
+            document.getElementById('in_dt').value = '';
+            document.getElementById('in_obs').value = '';
+            document.getElementById('in_nx').selectedIndex = 0;
+
+            document.getElementById('edit_banner').style.display = 'none';
+            document.getElementById('box_notas_tecnicas').style.display = 'none';
+            document.getElementById('qr_result').style.display = 'none';
+            document.getElementById('form_heading').textContent = 'Registrar Nuevo Equipo';
+            document.getElementById('actions_new').style.display = 'flex';
+            document.getElementById('actions_edit').style.display = 'none';
+        }
+
+        async function verifyInCloud(id, attempts) {
+            for (let i = 0; i < attempts; i++) {
+                await new Promise(r => setTimeout(r, 1700));
+                try {
+                    const res = await fetch(`${SCRIPT_URL}?id=${encodeURIComponent(id)}&t=${Date.now()}`);
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length > 0) {
+                        return normalizeVisits(data);
+                    }
+                } catch (e) {}
+            }
+            return null;
+        }
+
+        async function saveEquipment(mode) {
+            let id = document.getElementById('in_id').value.trim().toUpperCase().replace(/[^A-Z0-9\-_]/g, '');
+            if (!id) {
+                id = "EC-" + Math.floor(Math.random() * 9000 + 1000);
+                document.getElementById('in_id').value = id;
+            }
+
             const cli = document.getElementById('in_cli').value.trim();
             const dir = document.getElementById('in_dir').value.trim();
             const eq = document.getElementById('in_eq').value.trim();
@@ -382,146 +868,257 @@
             const fecha = new Date().toLocaleDateString('es-AR');
 
             if (!eq || !dt) {
-                alert("Por favor ingresa al menos el Equipo/Modelo y el Detalle del Trabajo.");
+                alert("Por favor ingresá al menos el Equipo/Modelo y el Detalle del Trabajo.");
                 return;
             }
 
-            // URL HÍBRIDA AUTÓNOMA: Lleva el ID, los datos públicos Y las notas para el técnico
-            const params = new URLSearchParams({
-                id: id,
-                cli: cli,
-                dir: dir,
-                eq: eq,
-                dt: dt,
-                obs: obs, // 🔒 Se guarda en el QR para que los técnicos puedan verla con el PIN
-                nx: nx,
-                f: fecha
-            });
-            const final = `${GHP_URL}?${params.toString()}`;
-            
-            // Mostrar estado
-            const statusSheets = document.getElementById('status_sheets');
-            statusSheets.innerHTML = "<span style='color: #0284c7;'>⚡ QR generado con datos y notas para técnicos.</span><br><span style='font-size: 0.75rem; color: #64748b;'>Enviando respaldo a Google Sheets...</span>";
+            // URL ULTRA CORTA (~65 chars): QR grandote, limpio y eterno — SIN datos ni claves expuestas
+            const shortUrl = `${SHORT_QR_BASE}?i=${encodeURIComponent(id)}`;
+            const directViewUrl = `${FULL_VIEW_BASE}?id=${encodeURIComponent(id)}`;
+            const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&ecc=M&margin=20&data=${encodeURIComponent(shortUrl)}`;
 
-            // Datos para Sheets
-            const datos = {
-                action: "registrar_equipo",
+            lastGeneratedQR = { id, url: shortUrl, qrSrc, eq, cli };
+
+            const qrResult = document.getElementById('qr_result');
+            const statusSheets = document.getElementById('status_sheets');
+            qrResult.style.display = 'block';
+            document.getElementById('qr_img').src = qrSrc;
+            document.getElementById('qr_id_big').textContent = `ID: ${id}`;
+            document.getElementById('qr_url_txt').textContent = shortUrl;
+            document.getElementById('qr_density_pill').textContent = `⚡ QR Ultra Corto (${shortUrl.length} caracteres • Lectura instantánea)`;
+            document.getElementById('btn_preview_client').onclick = () => window.open(directViewUrl, '_blank');
+
+            statusSheets.innerHTML = "<span style='color:#0284c7;'>⏳ Guardando y verificando en Google Sheets...</span>";
+            qrResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Payload inteligente: si es corrección en v2 usa editar_ultimo; en v1 usa etiqueta [CORRECCION] que reemplaza sin duplicar
+            let actionToSend = "registrar_equipo";
+            let trabajoToSend = dt;
+            if (mode === 'fix') {
+                if (scriptSupportsV2) {
+                    actionToSend = "editar_ultimo";
+                } else {
+                    trabajoToSend = `${FIX_TAG} ${dt}`;
+                }
+            }
+
+            const payload = {
+                action: actionToSend,
                 id: id,
                 cliente: cli,
                 direccion: dir,
                 equipo: eq,
-                trabajo: dt,
+                trabajo: trabajoToSend,
                 observacion: obs,
                 proximo_service: nx,
                 fecha: fecha
             };
 
-            // Enviar datos vía POST al Apps Script en segundo plano
-            if (SCRIPT_URL && SCRIPT_URL.trim() !== '') {
-                fetch(SCRIPT_URL, {
+            try {
+                await fetch(SCRIPT_URL, {
                     method: 'POST',
                     mode: 'no-cors',
-                    body: JSON.stringify(datos)
-                }).then(() => {
-                    statusSheets.innerHTML = "<span style='color: #15803d;'>✅ ¡QR Híbrido Generado con Éxito!</span><br><span style='font-size: 0.75rem; color: #475569;'>Notas técnicas grabadas en el QR (offline) y respaldadas en la nube.</span>";
-                }).catch(err => {
-                    statusSheets.innerHTML = "<span style='color: #0284c7;'>⚡ ¡QR Autónomo Generado!</span><br><span style='font-size: 0.75rem; color: #475569;'>Las notas técnicas están guardadas en el QR y listas para tus técnicos.</span>";
+                    body: JSON.stringify(payload)
                 });
+
+                saveRecentLocal(id, cli, eq);
+
+                const verified = await verifyInCloud(id, 2);
+                if (verified && verified.length > 0) {
+                    const last = verified[verified.length - 1];
+                    const msgAction = mode === 'fix'
+                        ? '✅ ¡Ficha corregida y verificada en Google Sheets!'
+                        : (mode === 'visit' ? '✅ ¡Nueva visita sumada y verificada!' : '✅ ¡Guardado y verificado en Google Sheets!');
+                    statusSheets.innerHTML =
+                        `<span style="color:#15803d;">${msgAction}</span><br>` +
+                        `<span style="font-size:0.74rem; color:#475569;">Cliente: <b>${esc(last.cliente || cli)}</b> • El QR corto ya refleja los cambios al instante.</span>`;
+                    fillFormForEdit({
+                        id: id,
+                        cliente: last.cliente,
+                        direccion: last.direccion,
+                        equipo: last.equipo,
+                        trabajo: last.trabajo,
+                        observacion: last.observacion,
+                        proximo_service: last.proximo_service
+                    });
+                    if (scriptSupportsV2) probeAppsScriptV2();
+                } else {
+                    statusSheets.innerHTML =
+                        `<span style="color:#b45309;">⚠️ Enviado a Google Sheets (sin confirmación inmediata).</span><br>` +
+                        `<span style="font-size:0.74rem; color:#475569;">Tocá "PROBAR CLIENTE" en unos segundos o verificá la Planilla Sheets arriba.</span>`;
+                }
+            } catch (err) {
+                statusSheets.innerHTML =
+                    `<span style="color:#dc2626;">❌ Error de conexión al guardar en la nube.</span><br>` +
+                    `<span style="font-size:0.74rem; color:#475569;">Verificá tu conexión a internet y volvé a presionar Guardar.</span>`;
             }
-
-            document.getElementById('qr_result').style.display = 'block';
-            document.getElementById('qr_img').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(final)}`;
-            document.getElementById('qr_url_txt').innerText = final;
-
-            // Botón de prueba directa para el técnico
-            const previewBtn = document.getElementById('btn_preview_client');
-            if (previewBtn) {
-                previewBtn.onclick = function() {
-                    window.open(final, '_blank');
-                };
-            }
         }
 
-        function copyLink() {
-            const url = document.getElementById('qr_url_txt').innerText;
-            navigator.clipboard.writeText(url).then(() => {
-                alert("¡Enlace copiado al portapapeles!");
-            }).catch(err => {
-                alert("Error al copiar enlace: " + err);
-            });
-        }
-
-        function downloadQR() {
-            const img = document.getElementById('qr_img');
-            const eqName = document.getElementById('in_eq').value || 'Equipo';
-            const id = document.getElementById('in_id').value || 'ID';
-            
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            const tempImg = new Image();
-            tempImg.crossOrigin = "anonymous";
-            tempImg.src = img.src;
-            tempImg.onload = function() {
-                canvas.width = tempImg.width;
-                canvas.height = tempImg.height;
-                ctx.drawImage(tempImg, 0, 0);
-                
-                canvas.toBlob(function(blob) {
-                    const url = window.URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `QR_${id}_${eqName.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.png`;
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                    window.URL.revokeObjectURL(url);
-                }, 'image/png');
-            };
-            tempImg.onerror = function() {
-                alert("No se pudo descargar automáticamente. Mantén presionada la imagen del QR para guardarla en tu galería.");
-            };
-        }
-
-        function searchTechnicalHistory() {
+        function searchTechnicalHistory(autoFillIfFromUrl) {
             const id = document.getElementById('search_id').value.trim().toUpperCase();
             if (!id) return;
-            
+
             const detailsDiv = document.getElementById('search_details');
-            detailsDiv.innerHTML = "Buscando en la nube...";
+            const btnLoad = document.getElementById('btn_load_to_edit');
+            detailsDiv.innerHTML = "Buscando en Google Sheets...";
+            btnLoad.style.display = 'none';
             document.getElementById('search_result').style.display = 'block';
-            document.getElementById('search_title_id').innerText = id;
-            
-            fetch(`${SCRIPT_URL}?id=${encodeURIComponent(id)}`)
+            document.getElementById('search_title_id').textContent = id;
+
+            fetch(`${SCRIPT_URL}?id=${encodeURIComponent(id)}&t=${Date.now()}`)
                 .then(res => res.json())
                 .then(data => {
-                    if (!data || data.length === 0 || data.error) {
-                        detailsDiv.innerHTML = "<span style='color: #94a3b8;'>Sin historial adicional en la nube aún. Las notas del QR están cargadas arriba.</span>";
+                    if (!Array.isArray(data) || data.length === 0) {
+                        lastSearchRecord = null;
+                        detailsDiv.innerHTML = `<span style="color:#fca5a5;">No se encontró el código <b>${esc(id)}</b> en Google Sheets.</span>`;
                         return;
                     }
-                    
+
+                    const visits = normalizeVisits(data);
+                    const latest = visits[visits.length - 1];
+                    lastSearchRecord = {
+                        id: id,
+                        cliente: latest.cliente,
+                        direccion: latest.direccion,
+                        equipo: latest.equipo,
+                        trabajo: latest.trabajo,
+                        observacion: latest.observacion,
+                        proximo_service: latest.proximo_service
+                    };
+
+                    saveRecentLocal(id, latest.cliente, latest.equipo);
+                    btnLoad.style.display = 'inline-block';
+
                     let html = "";
-                    const latest = data[data.length - 1];
-                    html += `<strong>Cliente:</strong> ${latest.cliente || '---'}<br>`;
-                    html += `<strong>Dirección:</strong> ${latest.direccion || '---'}<br>`;
-                    html += `<strong>Equipo:</strong> ${latest.equipo || '---'}<br>`;
-                    html += `<strong>Próximo Mantenimiento:</strong> ${latest.proximo_service || '---'}<br>`;
-                    html += `<hr style='border-color:#444; margin:10px 0;'>`;
-                    html += `<strong>Historial de Visitas (Interno - Incluye Notas):</strong><br><br>`;
-                    
-                    data.forEach(v => {
-                        html += `<div style='margin-bottom: 12px; padding-left: 8px; border-left: 2px solid var(--accent);'>`;
-                        html += `<span style='color: var(--accent); font-weight:bold;'>[${v.fecha}]</span> <strong>${v.trabajo}</strong><br>`;
+                    html += `<strong>Cliente:</strong> ${esc(latest.cliente || '---')}<br>`;
+                    html += `<strong>Dirección:</strong> ${esc(latest.direccion || '---')}<br>`;
+                    html += `<strong>Equipo:</strong> ${esc(latest.equipo || '---')}<br>`;
+                    html += `<strong>Próximo Service:</strong> ${esc(latest.proximo_service || '---')}<br>`;
+                    html += `<hr style="border:0; border-top:1px solid #334155; margin:8px 0;">`;
+                    html += `<strong>Historial (${visits.length} visita${visits.length > 1 ? 's' : ''}):</strong><br>`;
+
+                    visits.forEach(v => {
+                        html += `<div style="margin-top:8px; padding-left:8px; border-left:2px solid var(--accent);">`;
+                        html += `<span style="color:var(--accent); font-weight:700;">[${esc(v.fecha)}]</span> ${esc(v.trabajo)}`;
                         if (v.observacion && v.observacion.trim() !== "") {
-                            html += `<div style='color: #fbbf24; font-style:italic; margin-top: 3px;'>🔒 Nota interna: <b>${v.observacion}</b></div>`;
+                            html += `<div style="color:#fbbf24; font-style:italic; margin-top:2px;">🔒 Nota interna: <b>${esc(v.observacion)}</b></div>`;
                         }
                         html += `</div>`;
                     });
-                    
+
                     detailsDiv.innerHTML = html;
+
+                    if (autoFillIfFromUrl) {
+                        fillFormForEdit(lastSearchRecord);
+                    }
                 })
-                .catch(err => {
-                    detailsDiv.innerHTML = "<span style='color: #64748b;'>Nota: No se pudo conectar a Google Sheets. Los datos grabados en el QR se muestran arriba.</span>";
+                .catch(() => {
+                    detailsDiv.innerHTML = "<span style='color:#fca5a5;'>No se pudo conectar a Google Sheets. Revisá internet y reintentá.</span>";
                 });
+        }
+
+        function copyLink() {
+            const url = document.getElementById('qr_url_txt').textContent;
+            navigator.clipboard.writeText(url)
+                .then(() => showToast("🔗 ¡Enlace corto copiado!"))
+                .catch(() => alert("Copiá manualmente este enlace:\n" + url));
+        }
+
+        function downloadQR() {
+            const { id, qrSrc, eq } = lastGeneratedQR;
+            if (!qrSrc) return;
+            const tempImg = new Image();
+            tempImg.crossOrigin = "anonymous";
+            tempImg.src = qrSrc;
+            tempImg.onload = function () {
+                const canvas = document.createElement('canvas');
+                canvas.width = tempImg.naturalWidth || 600;
+                canvas.height = tempImg.naturalHeight || 600;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(tempImg, 0, 0, canvas.width, canvas.height);
+                canvas.toBlob(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `QR_${id}_${(eq || 'equipo').replace(/[^a-z0-9]/gi, '_').toLowerCase().slice(0, 28)}.png`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                    showToast("📥 QR HD descargado");
+                }, 'image/png');
+            };
+            tempImg.onerror = () => alert("Mantené presionada la imagen del QR para guardarla en tu galería.");
+        }
+
+        // Genera etiqueta lista para imprimir en alta resolución (650x840 px) con marca, ID y teléfonos
+        function downloadSticker() {
+            const { id, qrSrc, eq } = lastGeneratedQR;
+            if (!qrSrc) return;
+            const tempImg = new Image();
+            tempImg.crossOrigin = "anonymous";
+            tempImg.src = qrSrc;
+            tempImg.onload = function () {
+                const W = 650, H = 840;
+                const canvas = document.createElement('canvas');
+                canvas.width = W;
+                canvas.height = H;
+                const ctx = canvas.getContext('2d');
+
+                // Fondo blanco + borde técnico
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, W, H);
+                ctx.strokeStyle = '#0f2d59';
+                ctx.lineWidth = 10;
+                ctx.strokeRect(14, 14, W - 28, H - 28);
+
+                // Cabecera azul marino
+                ctx.fillStyle = '#0f2d59';
+                ctx.fillRect(19, 19, W - 38, 112);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 30px Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('EL CÓNDOR • SERVICIOS INTEGRALES', W / 2, 68);
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = 'bold 19px Arial, sans-serif';
+                ctx.fillText('HISTORIAL TÉCNICO & SERVICE DIGITAL', W / 2, 104);
+
+                // QR HD centrado
+                ctx.drawImage(tempImg, (W - 490) / 2, 152, 490, 490);
+
+                // Código ID grande
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 38px "Courier New", monospace';
+                ctx.fillText(`ID: ${id}`, W / 2, 694);
+
+                // Equipo (cortado prolijo)
+                const eqTxt = (eq || 'Equipo Registrado').slice(0, 38);
+                ctx.fillStyle = '#334155';
+                ctx.font = 'bold 21px Arial, sans-serif';
+                ctx.fillText(eqTxt, W / 2, 732);
+
+                // Pie teléfonos oficiales
+                ctx.fillStyle = '#f97316';
+                ctx.fillRect(19, 756, W - 38, 65);
+                ctx.fillStyle = '#000000';
+                ctx.font = 'bold 22px Arial, sans-serif';
+                ctx.fillText('📱 WhatsApp: 11 2613-9527 / 11 6927-2348', W / 2, 797);
+
+                canvas.toBlob(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `ETIQUETA_${id}_EL_CONDOR.png`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                    showToast("🏷️ Etiqueta lista para imprimir descargada");
+                }, 'image/png');
+            };
+            tempImg.onerror = () => alert("No se pudo generar la etiqueta. Intentá descargar el QR HD.");
         }
 
         function showLoginFromClient() {

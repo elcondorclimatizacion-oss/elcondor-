@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro QR &amp; Historial Técnico — El Cóndor</title>
+    <title>Registro QR &amp; NIIMBOT B1 — El Cóndor</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Generador QR nativo 100% local (sin CORS) + Driver oficial Web Bluetooth NIIMBOT B1 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mmote/niimbluelib@0.50.0/dist/umd/niimbluelib.js"></script>
     <style>
         :root {
             --bg: #0f172a;
             --card: #1e293b;
-            --card-dark: #0b1220;
             --accent: #38bdf8;
             --whatsapp: #25D366;
             --text: #f8fafc;
@@ -35,19 +37,19 @@
             display: none;
             background: var(--card);
             border-radius: 22px;
-            padding: 1.65rem;
+            padding: 1.55rem;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .btn {
             border: none;
             border-radius: 12px;
-            padding: 0.9rem 1rem;
+            padding: 0.88rem 1rem;
             font-weight: 800;
             cursor: pointer;
             transition: transform 0.12s, opacity 0.2s;
             width: 100%;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             letter-spacing: 0.2px;
         }
         .btn:hover { opacity: 0.92; }
@@ -55,30 +57,30 @@
         .btn:disabled { opacity: 0.55; cursor: not-allowed; }
         input, select, textarea {
             width: 100%;
-            padding: 0.85rem 0.95rem;
-            margin-top: 0.65rem;
+            padding: 0.82rem 0.92rem;
+            margin-top: 0.62rem;
             background: #020617;
             color: #ffffff;
             border: 1px solid #334155;
             border-radius: 11px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             outline: none;
         }
         input:focus, select:focus, textarea:focus {
             border-color: var(--accent);
             box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
         }
-        textarea { min-height: 76px; resize: vertical; }
+        textarea { min-height: 72px; resize: vertical; }
         .field-label {
             display: block;
-            font-size: 0.7rem;
+            font-size: 0.69rem;
             font-weight: 700;
             color: var(--muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-top: 0.85rem;
-            margin-bottom: -0.35rem;
+            margin-top: 0.82rem;
+            margin-bottom: -0.32rem;
         }
 
         /* Header Admin */
@@ -91,7 +93,7 @@
             gap: 8px;
         }
         .badge-ver {
-            font-size: 0.66rem;
+            font-size: 0.64rem;
             font-family: 'JetBrains Mono', monospace;
             background: rgba(56, 189, 248, 0.15);
             color: var(--accent);
@@ -119,42 +121,33 @@
             background: rgba(2, 6, 23, 0.55);
             border: 1px solid rgba(56, 189, 248, 0.25);
             border-radius: 14px;
-            padding: 0.95rem;
-            margin-bottom: 1.2rem;
+            padding: 0.92rem;
+            margin-bottom: 1.15rem;
         }
         .search-card h3 {
             margin: 0 0 0.5rem 0;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--accent);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-        .search-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
+        .search-row { display: flex; gap: 8px; align-items: center; }
         .search-row input { margin-top: 0; flex: 1; }
         .search-row button {
             width: auto;
-            padding: 0.85rem 1.05rem;
+            padding: 0.82rem 1rem;
             background: var(--accent);
             color: #000;
             white-space: nowrap;
         }
-        .recent-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 8px;
-        }
+        .recent-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
         .chip {
             background: rgba(148, 163, 184, 0.14);
             color: #e2e8f0;
             border: 1px solid rgba(148, 163, 184, 0.28);
             border-radius: 999px;
             padding: 4px 10px;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-family: 'JetBrains Mono', monospace;
             cursor: pointer;
             font-weight: 700;
@@ -167,9 +160,9 @@
             background: rgba(245, 158, 11, 0.14);
             border: 1.5px solid var(--warning);
             border-radius: 12px;
-            padding: 0.8rem 0.95rem;
+            padding: 0.78rem 0.92rem;
             margin-bottom: 0.9rem;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             color: #fde68a;
             line-height: 1.4;
         }
@@ -197,30 +190,24 @@
             background: rgba(245, 158, 11, 0.1);
             border: 2px solid #f59e0b;
             border-radius: 14px;
-            padding: 1rem;
+            padding: 0.95rem;
             margin-bottom: 1.1rem;
             text-align: left;
         }
 
-        /* Botones de Acción del Formulario */
-        .action-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 1.15rem;
-        }
+        .action-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 1.1rem; }
         .btn-primary { background: var(--accent); color: #000; }
         .btn-edit-save { background: var(--warning); color: #000; }
         .btn-visit-add { background: #0284c7; color: #fff; }
 
-        /* Resultado QR */
+        /* Resultado QR + Panel NIIMBOT B1 */
         #qr_result {
             display: none;
             text-align: center;
-            margin-top: 1.4rem;
+            margin-top: 1.35rem;
             background: #ffffff;
             color: #0f172a;
-            padding: 1.15rem;
+            padding: 1.1rem;
             border-radius: 18px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
@@ -231,15 +218,113 @@
             border: 1px solid #86efac;
             border-radius: 999px;
             padding: 3px 10px;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 700;
             margin-bottom: 10px;
         }
+        .sticker-preview-wrap {
+            background: #e2e8f0;
+            border: 1px dashed #94a3b8;
+            border-radius: 12px;
+            padding: 10px;
+            margin: 4px auto 10px;
+            display: inline-block;
+            max-width: 100%;
+        }
+        .sticker-preview-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #334155;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        #niimbot_canvas {
+            display: block;
+            width: 100%;
+            max-width: 384px;
+            height: auto;
+            border-radius: 6px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            image-rendering: pixelated;
+        }
+
+        /* Caja Impresión Bluetooth NIIMBOT B1 */
+        .niimbot-box {
+            background: #f0f9ff;
+            border: 2px solid #0284c7;
+            border-radius: 14px;
+            padding: 0.85rem;
+            margin-top: 10px;
+            text-align: left;
+        }
+        .niimbot-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .niimbot-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #0f2d59;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .bt-status {
+            font-size: 0.72rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: #475569;
+        }
+        .niimbot-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 9px;
+        }
+        .niimbot-controls label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+        }
+        .niimbot-controls select {
+            margin-top: 0;
+            padding: 0.48rem 0.6rem;
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #94a3b8;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .btn-niimbot {
+            background: linear-gradient(135deg, #0284c7, #0f2d59);
+            color: #ffffff;
+            font-size: 0.9rem;
+            padding: 0.92rem;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+        }
+        .niimbot-log {
+            margin-top: 7px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #0f2d59;
+            text-align: center;
+            min-height: 16px;
+        }
+
         .qr-grid-btns {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         /* Ficha Cliente */
@@ -271,7 +356,6 @@
             margin-top: 1.6rem;
         }
 
-        /* Timeline */
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .timeline {
             position: relative;
@@ -303,13 +387,6 @@
             font-weight: 600;
             margin-top: 2px;
             color: #f8fafc;
-            white-space: pre-wrap;
-        }
-        .timeline-obs {
-            font-size: 0.78rem;
-            color: #fbbf24;
-            margin-top: 4px;
-            font-style: italic;
             white-space: pre-wrap;
         }
 
@@ -346,54 +423,61 @@
         <!-- 2. ADMIN PANEL -->
         <div id="view_admin" class="panel">
             <div class="admin-top">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <h2 style="color: var(--accent); margin: 0; font-size: 1.2rem;">PANEL TÉCNICO</h2>
-                    <span class="badge-ver">QR CORTO v2</span>
+                <div style="display: flex; align-items: center; gap: 7px;">
+                    <h2 style="color: var(--accent); margin: 0; font-size: 1.15rem;">PANEL TÉCNICO</h2>
+                    <span class="badge-ver">QR CORTO + B1</span>
                 </div>
-                <a href="https://docs.google.com/spreadsheets/d/15toPwkYg4lb_vbf26zWSZJ3K1x0AMVFuxq25j6ECYiU/edit" target="_blank" class="btn-sheets">📊 ABRIR PLANILLA SHEETS</a>
+                <a href="https://docs.google.com/spreadsheets/d/15toPwkYg4lb_vbf26zWSZJ3K1x0AMVFuxq25j6ECYiU/edit" target="_blank" class="btn-sheets">📊 PLANILLA SHEETS</a>
             </div>
 
-            <!-- BUSCADOR SUPERIOR PARA EDITAR O CONSULTAR -->
+            <!-- Aviso si abrieron en file:// (Web Bluetooth requiere https://) -->
+            <div id="https_warn" style="display: none; background: rgba(245,158,11,0.14); border: 1px solid #f59e0b; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; font-size: 0.76rem; color: #fde68a; line-height: 1.38;">
+                ⚠️ Para imprimir por Bluetooth a tu <strong>NIIMBOT B1</strong>, abrí la app desde la versión online segura:
+                <a href="https://elcondorclimatizacion-oss.github.io/elcondor-/registro_equipos_qr.html" target="_blank" style="color: #38bdf8; font-weight: 800;">Abrir versión Online (HTTPS)</a>
+            </div>
+
+            <!-- BUSCADOR SUPERIOR PARA EDITAR O REIMPRIMIR -->
             <div class="search-card">
-                <h3>🔎 Buscar / Editar Equipo Existente</h3>
+                <h3>🔎 Buscar / Editar / Reimprimir Equipo</h3>
                 <div class="search-row">
                     <input type="text" id="search_id" placeholder="Ej: EC-9665" onkeydown="if(event.key==='Enter') searchTechnicalHistory()">
                     <button class="btn" onclick="searchTechnicalHistory()">BUSCAR</button>
                 </div>
 
-                <!-- Desplegable automático si Apps Script v2 soporta listado -->
                 <div id="cloud_list_wrap" style="display: none; margin-top: 8px;">
-                    <select id="cloud_eq_select" style="margin-top: 0; font-size: 0.8rem;" onchange="onSelectCloudEq(this.value)">
+                    <select id="cloud_eq_select" style="margin-top: 0; font-size: 0.79rem;" onchange="onSelectCloudEq(this.value)">
                         <option value="">📋 Elegir un equipo de Google Sheets...</option>
                     </select>
                 </div>
 
-                <!-- Accesos rápidos recientes locales -->
                 <div id="recent_wrap" style="display: none; margin-top: 8px;">
-                    <div style="font-size: 0.68rem; color: var(--muted); text-transform: uppercase; font-weight: 700;">Recientes en este dispositivo:</div>
+                    <div style="font-size: 0.67rem; color: var(--muted); text-transform: uppercase; font-weight: 700;">Recientes en este dispositivo:</div>
                     <div class="recent-chips" id="recent_chips"></div>
                 </div>
 
-                <div id="search_result" style="display: none; margin-top: 12px; background: rgba(0, 0, 0, 0.45); padding: 0.9rem; border-radius: 11px; border: 1px solid #334155; text-align: left;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
-                        <h4 style="margin: 0; font-size: 0.88rem; color: var(--accent);">Ficha <span id="search_title_id"></span></h4>
-                        <button class="btn btn-edit-save" id="btn_load_to_edit" style="display: none; width: auto; padding: 6px 11px; font-size: 0.74rem;" onclick="loadFoundIntoForm()">✏️ CARGAR PARA EDITAR</button>
+                <div id="search_result" style="display: none; margin-top: 12px; background: rgba(0, 0, 0, 0.45); padding: 0.85rem; border-radius: 11px; border: 1px solid #334155; text-align: left;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;">
+                        <h4 style="margin: 0; font-size: 0.86rem; color: var(--accent);">Ficha <span id="search_title_id"></span></h4>
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                            <button class="btn btn-edit-save" id="btn_load_to_edit" style="display: none; width: auto; padding: 6px 10px; font-size: 0.72rem;" onclick="loadFoundIntoForm()">✏️ EDITAR</button>
+                            <button class="btn" id="btn_reprint_found" style="display: none; width: auto; padding: 6px 10px; font-size: 0.72rem; background: #0284c7; color: #fff;" onclick="reprintFoundSticker()">🖨️ ETIQUETA B1</button>
+                        </div>
                     </div>
-                    <div id="search_details" style="font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; line-height: 1.5;"></div>
+                    <div id="search_details" style="font-size: 0.79rem; font-family: 'JetBrains Mono', monospace; line-height: 1.48;"></div>
                 </div>
             </div>
 
             <!-- CAJA EXCLUSIVA: DETALLES CLAVES PARA TÉCNICOS -->
             <div id="box_notas_tecnicas" class="tech-notes-box">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-                    <span style="color: #fbbf24; font-weight: 800; font-size: 0.82rem;">🔒 DETALLES CLAVES PARA TÉCNICOS</span>
-                    <span style="font-size: 0.65rem; background: #f59e0b; color: #000; font-weight: 800; padding: 2px 6px; border-radius: 4px;">PRIVADO</span>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: #fbbf24; font-weight: 800; font-size: 0.8rem;">🔒 DETALLES CLAVES PARA TÉCNICOS</span>
+                    <span style="font-size: 0.64rem; background: #f59e0b; color: #000; font-weight: 800; padding: 2px 6px; border-radius: 4px;">PRIVADO</span>
                 </div>
-                <div style="font-size: 0.8rem; color: #cbd5e1; margin-bottom: 6px;">
+                <div style="font-size: 0.79rem; color: #cbd5e1; margin-bottom: 5px;">
                     <strong>Último trabajo:</strong> <span id="view_tech_dt" style="color: #fff; font-weight: bold;">---</span>
                 </div>
-                <div style="font-size: 0.8rem; color: #cbd5e1;"><strong>Notas Internas / Claves:</strong></div>
-                <div id="view_tech_obs" style="margin-top: 5px; background: rgba(0,0,0,0.6); padding: 9px; border-radius: 8px; color: #fde047; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; line-height: 1.45; border-left: 3px solid #f59e0b; white-space: pre-wrap; word-break: break-word;">---</div>
+                <div style="font-size: 0.79rem; color: #cbd5e1;"><strong>Notas Internas / Claves:</strong></div>
+                <div id="view_tech_obs" style="margin-top: 5px; background: rgba(0,0,0,0.6); padding: 8px; border-radius: 8px; color: #fde047; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; line-height: 1.45; border-left: 3px solid #f59e0b; white-space: pre-wrap; word-break: break-word;">---</div>
             </div>
 
             <!-- BANNER MODO EDICIÓN -->
@@ -402,11 +486,11 @@
                     <strong>✏️ EDITANDO EQUIPO <span id="edit_banner_id"></span></strong>
                     <button type="button" class="btn-mini-reset" onclick="resetToNewForm()">× Nuevo equipo</button>
                 </div>
-                <span>Podés corregir cualquier dato mal escrito sin duplicar visitas, o sumar un nuevo service. <strong>El QR ya pegado se actualiza solo.</strong></span>
+                <span>Podés corregir cualquier dato sin duplicar visitas o sumar un nuevo service. <strong>El QR ya pegado se actualiza solo.</strong></span>
             </div>
 
             <!-- FORMULARIO -->
-            <h3 id="form_heading" style="color: #cbd5e1; font-size: 0.86rem; margin: 0 0 0.2rem 0; text-transform: uppercase;">Registrar Nuevo Equipo</h3>
+            <h3 id="form_heading" style="color: #cbd5e1; font-size: 0.84rem; margin: 0 0 0.2rem 0; text-transform: uppercase;">Registrar Nuevo Equipo</h3>
 
             <label class="field-label" for="in_id">Código / ID del Equipo (vacío genera uno nuevo)</label>
             <input type="text" id="in_id" placeholder="Ej: EC-9665 (o dejar vacío)">
@@ -435,7 +519,7 @@
 
             <!-- BOTONES NUEVO VS EDICIÓN -->
             <div class="action-stack" id="actions_new">
-                <button class="btn btn-primary" id="btn_gen_new" onclick="saveEquipment('new')">⚡ GUARDAR EN LA NUBE Y GENERAR QR CORTO</button>
+                <button class="btn btn-primary" id="btn_gen_new" onclick="saveEquipment('new')">⚡ GUARDAR EN LA NUBE Y GENERAR ETIQUETA B1</button>
             </div>
 
             <div class="action-stack" id="actions_edit" style="display: none;">
@@ -443,21 +527,58 @@
                 <button class="btn btn-visit-add" id="btn_save_visit" onclick="saveEquipment('visit')">🔵 AGREGAR NUEVO SERVICE / VISITA (MISMO QR)</button>
             </div>
 
-            <!-- RESULTADO QR -->
+            <!-- RESULTADO QR + VISTA PREVIA ETIQUETA 50x30 MM + IMPRESIÓN DIRECTA NIIMBOT B1 -->
             <div id="qr_result">
-                <div id="status_sheets" style="font-size: 0.84rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4;"></div>
-                <div id="qr_density_pill" class="qr-pill"></div><br>
-                <img id="qr_img" src="" alt="Código QR El Cóndor" style="width: 230px; height: 230px; border-radius: 10px; border: 2px solid #0f172a; padding: 4px; background: #fff;">
-                <p id="qr_id_big" style="font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 8px 0 3px;"></p>
-                <p id="qr_url_txt" style="color: #475569; font-size: 10.5px; word-break: break-all; margin: 0 0 10px; font-family: 'JetBrains Mono', monospace;"></p>
+                <div id="status_sheets" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; line-height: 1.4;"></div>
+                <div id="qr_density_pill" class="qr-pill"></div>
 
-                <div class="qr-grid-btns">
-                    <button class="btn" style="background: #0f766e; color: #fff; padding: 0.72rem 0.5rem; font-size: 0.76rem;" onclick="downloadQR()">📥 DESCARGAR QR HD</button>
-                    <button class="btn" style="background: #b45309; color: #fff; padding: 0.72rem 0.5rem; font-size: 0.76rem;" onclick="downloadSticker()">🏷️ ETIQUETA LISTA</button>
-                    <button class="btn" style="background: #0284c7; color: #fff; padding: 0.72rem 0.5rem; font-size: 0.76rem;" onclick="copyLink()">🔗 COPIAR ENLACE</button>
-                    <button class="btn" id="btn_preview_client" style="background: #4f46e5; color: #fff; padding: 0.72rem 0.5rem; font-size: 0.76rem;">👁️ PROBAR CLIENTE</button>
+                <!-- Vista previa real a escala 1:1 (384x240 px = 50x30 mm @ 203 DPI) -->
+                <div class="sticker-preview-wrap">
+                    <div class="sticker-preview-label">Vista previa exacta NIIMBOT B1 — Papel 50 × 30 mm (B/N térmico)</div>
+                    <canvas id="niimbot_canvas" width="384" height="240"></canvas>
                 </div>
-                <button class="btn" style="background: #0f172a; color: #fff; margin-top: 8px; font-size: 0.8rem; padding: 0.75rem;" onclick="resetToNewForm()">➕ CARGAR OTRO EQUIPO</button>
+
+                <p id="qr_url_txt" style="color: #475569; font-size: 10px; word-break: break-all; margin: 0 0 8px; font-family: 'JetBrains Mono', monospace;"></p>
+
+                <!-- PANEL BLUETOOTH NIIMBOT B1 -->
+                <div class="niimbot-box">
+                    <div class="niimbot-head">
+                        <span class="niimbot-title">🖨️ Impresión Directa NIIMBOT B1 (50×30 mm)</span>
+                        <span id="bt_status" class="bt-status">⚪ Lista para conectar</span>
+                    </div>
+                    <div class="niimbot-controls">
+                        <div>
+                            <label for="b1_copies">Copias</label>
+                            <select id="b1_copies">
+                                <option value="1" selected>1 Etiqueta</option>
+                                <option value="2">2 Etiquetas</option>
+                                <option value="3">3 Etiquetas</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="b1_density">Oscuridad Térmica</label>
+                            <select id="b1_density">
+                                <option value="3">3 — Normal</option>
+                                <option value="4" selected>4 — Oscura (QR ★)</option>
+                                <option value="5">5 — Máxima</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-niimbot" id="btn_print_b1" onclick="printToNiimbotB1()">🖨️ IMPRIMIR DIRECTO EN NIIMBOT B1</button>
+                    <div id="niimbot_log" class="niimbot-log"></div>
+                    <div id="bt_disconnect_wrap" style="display: none; text-align: right; margin-top: 4px;">
+                        <button type="button" onclick="disconnectNiimbot()" style="background: none; border: none; color: #dc2626; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-decoration: underline;">Desconectar Bluetooth</button>
+                    </div>
+                </div>
+
+                <!-- ACCIONES SECUNDARIAS / PLAN B -->
+                <div class="qr-grid-btns">
+                    <button class="btn" style="background: #b45309; color: #fff; padding: 0.7rem 0.5rem; font-size: 0.75rem;" onclick="downloadSticker50x30()">🏷️ BAJAR PNG 50×30</button>
+                    <button class="btn" style="background: #0f766e; color: #fff; padding: 0.7rem 0.5rem; font-size: 0.75rem;" onclick="downloadQRSoloHD()">📥 BAJAR QR SOLO HD</button>
+                    <button class="btn" style="background: #0284c7; color: #fff; padding: 0.7rem 0.5rem; font-size: 0.75rem;" onclick="copyLink()">🔗 COPIAR ENLACE</button>
+                    <button class="btn" id="btn_preview_client" style="background: #4f46e5; color: #fff; padding: 0.7rem 0.5rem; font-size: 0.75rem;">👁️ PROBAR CLIENTE</button>
+                </div>
+                <button class="btn" style="background: #0f172a; color: #fff; margin-top: 8px; font-size: 0.78rem; padding: 0.72rem;" onclick="resetToNewForm()">➕ CARGAR OTRO EQUIPO</button>
             </div>
         </div>
 
@@ -524,9 +645,10 @@
         const RECENT_STORAGE_KEY = "elcondor_qr_recientes_v2";
 
         let scriptSupportsV2 = false;
-        let isEditingExisting = false;
         let lastSearchRecord = null;
-        let lastGeneratedQR = { id: '', url: '', qrSrc: '', eq: '', cli: '' };
+        let lastGeneratedQR = { id: '', url: '', eq: '', cli: '' };
+        let niimbotClient = null;
+        let isPrintingB1 = false;
 
         let currentEquipment = {
             id: '', cli: '', dir: '', eq: '', dt: '', obs: '', nx: '', f: ''
@@ -545,7 +667,7 @@
             t.textContent = msg;
             t.style.display = 'block';
             clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+            window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
         }
 
         // Normaliza historial aplicando correcciones [CORRECCION] sin duplicar filas en la vista
@@ -566,7 +688,6 @@
                     proximo_service: row.proximo_service || 'Sin fecha'
                 };
                 if (isFix && visits.length > 0) {
-                    // Reemplaza la última visita errónea conservando fecha original si existía
                     const prev = visits[visits.length - 1];
                     visits[visits.length - 1] = {
                         fecha: prev.fecha || cleanRow.fecha,
@@ -622,6 +743,11 @@
         }
 
         window.onload = function () {
+            if (window.location.protocol === 'file:') {
+                const hw = document.getElementById('https_warn');
+                if (hw) hw.style.display = 'block';
+            }
+
             const p = new URLSearchParams(window.location.search);
             const idParam = (p.get('id') || p.get('i') || '').trim().toUpperCase();
 
@@ -632,7 +758,6 @@
                 document.getElementById('view_client').style.display = 'block';
                 document.getElementById('out_id').textContent = idParam;
 
-                // Compatibilidad 100% con QRs antiguos que traían datos embebidos
                 const hasOfflineData = p.has('cli') || p.has('eq');
                 if (hasOfflineData) {
                     const offlineVisit = [{
@@ -653,7 +778,6 @@
                     document.getElementById('client_loading').style.display = 'block';
                 }
 
-                // Consultar Google Sheets (siempre actualiza con la última versión corregida)
                 if (SCRIPT_URL) {
                     fetch(`${SCRIPT_URL}?id=${encodeURIComponent(idParam)}`)
                         .then(res => {
@@ -719,7 +843,6 @@
             }
         }
 
-        // Detecta silenciosamente si el Apps Script ya fue actualizado a v2 (para listado y sobrescritura directa)
         function probeAppsScriptV2() {
             fetch(`${SCRIPT_URL}?action=listar`)
                 .then(r => r.json())
@@ -737,7 +860,7 @@
                         document.getElementById('cloud_list_wrap').style.display = 'block';
                     }
                 })
-                .catch(() => { /* v1 activo: funciona el modo compatible automático */ });
+                .catch(() => {});
         }
 
         function onSelectCloudEq(val) {
@@ -791,7 +914,6 @@
         }
 
         function fillFormForEdit(rec) {
-            isEditingExisting = true;
             document.getElementById('in_id').value = rec.id || '';
             document.getElementById('in_cli').value = rec.cliente || '';
             document.getElementById('in_dir').value = rec.direccion || '';
@@ -819,8 +941,24 @@
             showToast(`✏️ Datos de ${lastSearchRecord.id} cargados para editar`);
         }
 
+        function reprintFoundSticker() {
+            if (!lastSearchRecord) return;
+            const id = lastSearchRecord.id;
+            const shortUrl = `${SHORT_QR_BASE}?i=${encodeURIComponent(id)}`;
+            const directViewUrl = `${FULL_VIEW_BASE}?id=${encodeURIComponent(id)}`;
+            lastGeneratedQR = { id, url: shortUrl, eq: lastSearchRecord.equipo || '', cli: lastSearchRecord.cliente || '' };
+
+            renderNiimbotB1Sticker50x30(lastGeneratedQR);
+            document.getElementById('qr_result').style.display = 'block';
+            document.getElementById('status_sheets').innerHTML = `<span style="color:#0284c7;">🏷️ Etiqueta 50×30 mm lista para reimprimir (${esc(id)})</span>`;
+            document.getElementById('qr_density_pill').textContent = `⚡ QR Ultra Corto (${shortUrl.length} caracteres • Listo para NIIMBOT B1)`;
+            document.getElementById('qr_url_txt').textContent = shortUrl;
+            document.getElementById('btn_preview_client').onclick = () => window.open(directViewUrl, '_blank');
+            document.getElementById('niimbot_log').textContent = '';
+            document.getElementById('qr_result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
         function resetToNewForm() {
-            isEditingExisting = false;
             lastSearchRecord = null;
             document.getElementById('in_id').value = '';
             document.getElementById('in_cli').value = '';
@@ -836,6 +974,234 @@
             document.getElementById('form_heading').textContent = 'Registrar Nuevo Equipo';
             document.getElementById('actions_new').style.display = 'flex';
             document.getElementById('actions_edit').style.display = 'none';
+        }
+
+        // Recorta texto para que entre exacto en px dentro de la etiqueta 50x30 mm
+        function fitText(ctx, text, maxWidth) {
+            let s = String(text || '').trim();
+            if (!s) return '';
+            if (ctx.measureText(s).width <= maxWidth) return s;
+            while (s.length > 1 && ctx.measureText(s + '…').width > maxWidth) {
+                s = s.slice(0, -1);
+            }
+            return s.trim() + '…';
+        }
+
+        // Renderiza la etiqueta EXACTA para NIIMBOT B1 50x30 mm (384x240 px @ 203 DPI) en B/N puro 1-bit
+        function renderNiimbotB1Sticker50x30(info) {
+            const canvas = document.getElementById('niimbot_canvas');
+            const W = 384, H = 240;
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            ctx.imageSmoothingEnabled = false;
+
+            // 1. Fondo blanco puro
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+
+            // Marco limpio de etiqueta
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(3, 3, W - 6, H - 6);
+
+            // 2. IZQUIERDA: QR nativo pixel-perfect (entero exacto por módulo, sin CORS ni borrosidad)
+            const qrZoneX = 8, qrZoneY = 16, qrZoneSize = 204;
+            if (typeof window.qrcode === 'function') {
+                const qr = window.qrcode(0, 'M');
+                qr.addData(info.url);
+                qr.make();
+                const count = qr.getModuleCount();
+                // Quiet-zone mínimo 1 módulo a cada lado + módulos enteros exactos
+                const cell = Math.max(2, Math.floor((qrZoneSize - 8) / count));
+                const qrPx = cell * count;
+                const ox = qrZoneX + Math.floor((qrZoneSize - qrPx) / 2);
+                const oy = qrZoneY + Math.floor((qrZoneSize - qrPx) / 2);
+
+                ctx.fillStyle = '#000000';
+                for (let r = 0; r < count; r++) {
+                    for (let c = 0; c < count; c++) {
+                        if (qr.isDark(r, c)) {
+                            ctx.fillRect(ox + c * cell, oy + r * cell, cell, cell);
+                        }
+                    }
+                }
+            }
+
+            // 3. DERECHA: Información nítida de marca, ID, equipo y teléfonos oficiales
+            const rx = 216, rw = 160, rcx = rx + rw / 2;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // Cabecera negra con letra blanca
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(rx, 12, rw, 31);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 21px Arial, sans-serif';
+            ctx.fillText('EL CÓNDOR', rcx, 28);
+
+            // Subtítulo
+            ctx.fillStyle = '#000000';
+            ctx.font = 'bold 11.5px Arial, sans-serif';
+            ctx.fillText('SERVICIOS INTEGRALES', rcx, 56);
+
+            // Separador superior
+            ctx.fillRect(rx + 4, 67, rw - 8, 2);
+
+            // ID grande en monospace
+            ctx.font = 'bold 27px "Courier New", monospace';
+            ctx.fillText(fitText(ctx, info.id, rw - 4), rcx, 93);
+
+            // Equipo + Cliente (2 líneas limpias)
+            ctx.font = 'bold 12.5px Arial, sans-serif';
+            ctx.fillText(fitText(ctx, info.eq || 'Equipo Registrado', rw - 4), rcx, 118);
+
+            ctx.font = 'bold 11.5px Arial, sans-serif';
+            ctx.fillText(fitText(ctx, info.cli || 'Historial Digital', rw - 4), rcx, 136);
+
+            // Separador inferior
+            ctx.fillRect(rx + 4, 150, rw - 8, 2);
+
+            // Llamado a escanear + 2 teléfonos oficiales
+            ctx.font = 'bold 11px Arial, sans-serif';
+            ctx.fillText('ESCANEÁ PARA SERVICE', rcx, 166);
+
+            ctx.font = 'bold 16.5px "Courier New", monospace';
+            ctx.fillText('11 2613-9527', rcx, 190);
+            ctx.fillText('11 6927-2348', rcx, 212);
+
+            // 4. Binarización estricta 1-bit (#000000 o #ffffff) para quemado térmico perfecto en NIIMBOT B1
+            const imgData = ctx.getImageData(0, 0, W, H);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                const v = lum < 170 ? 0 : 255;
+                d[i] = v;
+                d[i + 1] = v;
+                d[i + 2] = v;
+                d[i + 3] = 255;
+            }
+            ctx.putImageData(imgData, 0, 0);
+        }
+
+        // IMPRESIÓN DIRECTA POR BLUETOOTH A NIIMBOT B1 (50x30 mm)
+        async function printToNiimbotB1() {
+            const logEl = document.getElementById('niimbot_log');
+            const statusEl = document.getElementById('bt_status');
+            const btn = document.getElementById('btn_print_b1');
+
+            if (isPrintingB1) return;
+
+            if (window.location.protocol === 'file:') {
+                logEl.style.color = '#b45309';
+                logEl.textContent = '⚠️ Abrí la app desde el link HTTPS online para usar Bluetooth.';
+                return;
+            }
+            if (!navigator.bluetooth) {
+                logEl.style.color = '#dc2626';
+                logEl.textContent = '❌ Este navegador no soporta Web Bluetooth. Abrila en Google Chrome (Android o PC).';
+                return;
+            }
+            if (typeof window.niimbluelib === 'undefined') {
+                logEl.style.color = '#dc2626';
+                logEl.textContent = '❌ No se cargó el driver NIIMBOT. Revisá internet y recargá la página.';
+                return;
+            }
+
+            const canvas = document.getElementById('niimbot_canvas');
+            const copies = parseInt(document.getElementById('b1_copies').value, 10) || 1;
+            const density = parseInt(document.getElementById('b1_density').value, 10) || 4;
+
+            isPrintingB1 = true;
+            btn.disabled = true;
+
+            try {
+                // 1. Conectar o reutilizar conexión Bluetooth activa
+                if (!niimbotClient || !niimbotClient.isConnected()) {
+                    statusEl.textContent = '🔵 Buscando NIIMBOT B1...';
+                    logEl.style.color = '#0284c7';
+                    logEl.textContent = 'Seleccioná tu NIIMBOT B1 en la ventana de Bluetooth...';
+
+                    niimbotClient = new niimbluelib.NiimbotBluetoothClient();
+                    niimbotClient.on('disconnect', () => {
+                        statusEl.textContent = '⚪ Desconectada';
+                        document.getElementById('bt_disconnect_wrap').style.display = 'none';
+                    });
+
+                    const connInfo = await niimbotClient.connect();
+                    const pInfo = niimbotClient.getPrinterInfo ? niimbotClient.getPrinterInfo() : {};
+                    const devName = (connInfo && connInfo.deviceName) ? connInfo.deviceName : 'NIIMBOT B1';
+                    const bat = (pInfo && pInfo.chargeLevel !== undefined) ? ` · Bat ${pInfo.chargeLevel}%` : '';
+                    statusEl.textContent = `🟢 ${devName}${bat}`;
+                    document.getElementById('bt_disconnect_wrap').style.display = 'block';
+                }
+
+                // 2. Codificar canvas 384x240 en protocolo NIIMBOT B1 (direction="top", SingleColor)
+                logEl.style.color = '#0284c7';
+                logEl.textContent = `🖨️ Enviando ${copies} etiqueta${copies > 1 ? 's' : ''} 50×30 mm...`;
+
+                const meta = niimbotClient.getModelMetadata ? niimbotClient.getModelMetadata() : null;
+                const direction = (meta && meta.printDirection) ? meta.printDirection : 'top';
+                const taskName = (niimbotClient.getPrintTaskType && niimbotClient.getPrintTaskType()) || 'B1';
+
+                const encoded = niimbluelib.ImageEncoder.encodeCanvas(
+                    canvas,
+                    niimbluelib.PageColorType.SingleColor,
+                    direction
+                );
+
+                const printTask = niimbotClient.protocol.newPrintTask(taskName, {
+                    totalPages: copies,
+                    density: density,
+                    labelType: niimbluelib.LabelType.WithGaps,
+                    pageColor: niimbluelib.PageColorType.SingleColor,
+                    statusPollIntervalMs: 250,
+                    statusTimeoutMs: 12000
+                });
+
+                try {
+                    await printTask.printInit();
+                    await printTask.printPage(encoded, copies);
+                    await printTask.waitForPageFinished();
+                    await printTask.waitForFinished();
+                } finally {
+                    try { await printTask.printEnd(); } catch (e) {}
+                }
+
+                logEl.style.color = '#15803d';
+                logEl.textContent = `✅ ¡Impresión completa en NIIMBOT B1 (${copies}× 50×30 mm)!`;
+                showToast('🖨️ ¡Etiqueta impresa en NIIMBOT B1!');
+            } catch (err) {
+                const msg = (err && err.message) ? err.message : String(err);
+                if (/cancelled|canceled|chooser/i.test(msg)) {
+                    logEl.style.color = '#64748b';
+                    logEl.textContent = 'Selección de Bluetooth cancelada.';
+                } else {
+                    logEl.style.color = '#dc2626';
+                    logEl.textContent = `⚠️ Error NIIMBOT: ${msg}. Revisá que la B1 esté encendida, con papel 50×30 y Bluetooth/Ubicación activos.`;
+                    try {
+                        if (niimbotClient && niimbotClient.isConnected()) await niimbotClient.disconnect();
+                    } catch (e) {}
+                    niimbotClient = null;
+                    statusEl.textContent = '⚪ Reconectar';
+                }
+            } finally {
+                isPrintingB1 = false;
+                btn.disabled = false;
+            }
+        }
+
+        async function disconnectNiimbot() {
+            try {
+                if (niimbotClient && niimbotClient.isConnected()) {
+                    await niimbotClient.disconnect();
+                }
+            } catch (e) {}
+            niimbotClient = null;
+            document.getElementById('bt_status').textContent = '⚪ Desconectada';
+            document.getElementById('bt_disconnect_wrap').style.display = 'none';
+            document.getElementById('niimbot_log').textContent = '';
+            showToast('Bluetooth desconectado');
         }
 
         async function verifyInCloud(id, attempts) {
@@ -872,26 +1238,23 @@
                 return;
             }
 
-            // URL ULTRA CORTA (~65 chars): QR grandote, limpio y eterno — SIN datos ni claves expuestas
             const shortUrl = `${SHORT_QR_BASE}?i=${encodeURIComponent(id)}`;
             const directViewUrl = `${FULL_VIEW_BASE}?id=${encodeURIComponent(id)}`;
-            const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&ecc=M&margin=20&data=${encodeURIComponent(shortUrl)}`;
+            lastGeneratedQR = { id, url: shortUrl, eq, cli };
 
-            lastGeneratedQR = { id, url: shortUrl, qrSrc, eq, cli };
+            renderNiimbotB1Sticker50x30(lastGeneratedQR);
 
             const qrResult = document.getElementById('qr_result');
             const statusSheets = document.getElementById('status_sheets');
             qrResult.style.display = 'block';
-            document.getElementById('qr_img').src = qrSrc;
-            document.getElementById('qr_id_big').textContent = `ID: ${id}`;
             document.getElementById('qr_url_txt').textContent = shortUrl;
-            document.getElementById('qr_density_pill').textContent = `⚡ QR Ultra Corto (${shortUrl.length} caracteres • Lectura instantánea)`;
+            document.getElementById('qr_density_pill').textContent = `⚡ QR Ultra Corto (${shortUrl.length} caracteres • 25×25 mm nítido)`;
             document.getElementById('btn_preview_client').onclick = () => window.open(directViewUrl, '_blank');
+            document.getElementById('niimbot_log').textContent = '';
 
             statusSheets.innerHTML = "<span style='color:#0284c7;'>⏳ Guardando y verificando en Google Sheets...</span>";
             qrResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-            // Payload inteligente: si es corrección en v2 usa editar_ultimo; en v1 usa etiqueta [CORRECCION] que reemplaza sin duplicar
             let actionToSend = "registrar_equipo";
             let trabajoToSend = dt;
             if (mode === 'fix') {
@@ -931,7 +1294,7 @@
                         : (mode === 'visit' ? '✅ ¡Nueva visita sumada y verificada!' : '✅ ¡Guardado y verificado en Google Sheets!');
                     statusSheets.innerHTML =
                         `<span style="color:#15803d;">${msgAction}</span><br>` +
-                        `<span style="font-size:0.74rem; color:#475569;">Cliente: <b>${esc(last.cliente || cli)}</b> • El QR corto ya refleja los cambios al instante.</span>`;
+                        `<span style="font-size:0.73rem; color:#475569;">Cliente: <b>${esc(last.cliente || cli)}</b> • Ya podés imprimir directo en tu NIIMBOT B1.</span>`;
                     fillFormForEdit({
                         id: id,
                         cliente: last.cliente,
@@ -945,12 +1308,12 @@
                 } else {
                     statusSheets.innerHTML =
                         `<span style="color:#b45309;">⚠️ Enviado a Google Sheets (sin confirmación inmediata).</span><br>` +
-                        `<span style="font-size:0.74rem; color:#475569;">Tocá "PROBAR CLIENTE" en unos segundos o verificá la Planilla Sheets arriba.</span>`;
+                        `<span style="font-size:0.73rem; color:#475569;">Tocá "PROBAR CLIENTE" en unos segundos o revisá la Planilla Sheets arriba.</span>`;
                 }
             } catch (err) {
                 statusSheets.innerHTML =
                     `<span style="color:#dc2626;">❌ Error de conexión al guardar en la nube.</span><br>` +
-                    `<span style="font-size:0.74rem; color:#475569;">Verificá tu conexión a internet y volvé a presionar Guardar.</span>`;
+                    `<span style="font-size:0.73rem; color:#475569;">Verificá tu conexión a internet y volvé a presionar Guardar.</span>`;
             }
         }
 
@@ -960,8 +1323,10 @@
 
             const detailsDiv = document.getElementById('search_details');
             const btnLoad = document.getElementById('btn_load_to_edit');
+            const btnReprint = document.getElementById('btn_reprint_found');
             detailsDiv.innerHTML = "Buscando en Google Sheets...";
             btnLoad.style.display = 'none';
+            btnReprint.style.display = 'none';
             document.getElementById('search_result').style.display = 'block';
             document.getElementById('search_title_id').textContent = id;
 
@@ -988,6 +1353,7 @@
 
                     saveRecentLocal(id, latest.cliente, latest.equipo);
                     btnLoad.style.display = 'inline-block';
+                    btnReprint.style.display = 'inline-block';
 
                     let html = "";
                     html += `<strong>Cliente:</strong> ${esc(latest.cliente || '---')}<br>`;
@@ -998,7 +1364,7 @@
                     html += `<strong>Historial (${visits.length} visita${visits.length > 1 ? 's' : ''}):</strong><br>`;
 
                     visits.forEach(v => {
-                        html += `<div style="margin-top:8px; padding-left:8px; border-left:2px solid var(--accent);">`;
+                        html += `<div style="margin-top:7px; padding-left:8px; border-left:2px solid var(--accent);">`;
                         html += `<span style="color:var(--accent); font-weight:700;">[${esc(v.fecha)}]</span> ${esc(v.trabajo)}`;
                         if (v.observacion && v.observacion.trim() !== "") {
                             html += `<div style="color:#fbbf24; font-style:italic; margin-top:2px;">🔒 Nota interna: <b>${esc(v.observacion)}</b></div>`;
@@ -1024,101 +1390,60 @@
                 .catch(() => alert("Copiá manualmente este enlace:\n" + url));
         }
 
-        function downloadQR() {
-            const { id, qrSrc, eq } = lastGeneratedQR;
-            if (!qrSrc) return;
-            const tempImg = new Image();
-            tempImg.crossOrigin = "anonymous";
-            tempImg.src = qrSrc;
-            tempImg.onload = function () {
-                const canvas = document.createElement('canvas');
-                canvas.width = tempImg.naturalWidth || 600;
-                canvas.height = tempImg.naturalHeight || 600;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(tempImg, 0, 0, canvas.width, canvas.height);
-                canvas.toBlob(blob => {
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `QR_${id}_${(eq || 'equipo').replace(/[^a-z0-9]/gi, '_').toLowerCase().slice(0, 28)}.png`;
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                    URL.revokeObjectURL(url);
-                    showToast("📥 QR HD descargado");
-                }, 'image/png');
-            };
-            tempImg.onerror = () => alert("Mantené presionada la imagen del QR para guardarla en tu galería.");
+        // Descarga la etiqueta exacta 50x30 mm (384x240 B/N térmico)
+        function downloadSticker50x30() {
+            const canvas = document.getElementById('niimbot_canvas');
+            const id = lastGeneratedQR.id || 'ID';
+            canvas.toBlob(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `NIIMBOT_B1_50x30_${id}.png`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast("🏷️ Etiqueta 50×30 mm descargada");
+            }, 'image/png');
         }
 
-        // Genera etiqueta lista para imprimir en alta resolución (650x840 px) con marca, ID y teléfonos
-        function downloadSticker() {
-            const { id, qrSrc, eq } = lastGeneratedQR;
-            if (!qrSrc) return;
-            const tempImg = new Image();
-            tempImg.crossOrigin = "anonymous";
-            tempImg.src = qrSrc;
-            tempImg.onload = function () {
-                const W = 650, H = 840;
-                const canvas = document.createElement('canvas');
-                canvas.width = W;
-                canvas.height = H;
-                const ctx = canvas.getContext('2d');
-
-                // Fondo blanco + borde técnico
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, W, H);
-                ctx.strokeStyle = '#0f2d59';
-                ctx.lineWidth = 10;
-                ctx.strokeRect(14, 14, W - 28, H - 28);
-
-                // Cabecera azul marino
-                ctx.fillStyle = '#0f2d59';
-                ctx.fillRect(19, 19, W - 38, 112);
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 30px Arial, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('EL CÓNDOR • SERVICIOS INTEGRALES', W / 2, 68);
-                ctx.fillStyle = '#38bdf8';
-                ctx.font = 'bold 19px Arial, sans-serif';
-                ctx.fillText('HISTORIAL TÉCNICO & SERVICE DIGITAL', W / 2, 104);
-
-                // QR HD centrado
-                ctx.drawImage(tempImg, (W - 490) / 2, 152, 490, 490);
-
-                // Código ID grande
-                ctx.fillStyle = '#0f172a';
-                ctx.font = 'bold 38px "Courier New", monospace';
-                ctx.fillText(`ID: ${id}`, W / 2, 694);
-
-                // Equipo (cortado prolijo)
-                const eqTxt = (eq || 'Equipo Registrado').slice(0, 38);
-                ctx.fillStyle = '#334155';
-                ctx.font = 'bold 21px Arial, sans-serif';
-                ctx.fillText(eqTxt, W / 2, 732);
-
-                // Pie teléfonos oficiales
-                ctx.fillStyle = '#f97316';
-                ctx.fillRect(19, 756, W - 38, 65);
-                ctx.fillStyle = '#000000';
-                ctx.font = 'bold 22px Arial, sans-serif';
-                ctx.fillText('📱 WhatsApp: 11 2613-9527 / 11 6927-2348', W / 2, 797);
-
-                canvas.toBlob(blob => {
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `ETIQUETA_${id}_EL_CONDOR.png`;
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                    URL.revokeObjectURL(url);
-                    showToast("🏷️ Etiqueta lista para imprimir descargada");
-                }, 'image/png');
-            };
-            tempImg.onerror = () => alert("No se pudo generar la etiqueta. Intentá descargar el QR HD.");
+        // Descarga solo el QR en alta definición (600x600 px) generado localmente
+        function downloadQRSoloHD() {
+            const { id, url, eq } = lastGeneratedQR;
+            if (!url || typeof window.qrcode !== 'function') return;
+            const qr = window.qrcode(0, 'M');
+            qr.addData(url);
+            qr.make();
+            const count = qr.getModuleCount();
+            const pad = 4;
+            const totalMods = count + pad * 2;
+            const cell = Math.floor(600 / totalMods);
+            const size = cell * totalMods;
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+            ctx.fillStyle = '#000000';
+            for (let r = 0; r < count; r++) {
+                for (let col = 0; col < count; col++) {
+                    if (qr.isDark(r, col)) {
+                        ctx.fillRect((col + pad) * cell, (r + pad) * cell, cell, cell);
+                    }
+                }
+            }
+            c.toBlob(blob => {
+                const bUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = bUrl;
+                a.download = `QR_${id}_${(eq || 'equipo').replace(/[^a-z0-9]/gi, '_').toLowerCase().slice(0, 26)}.png`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(bUrl);
+                showToast("📥 QR HD descargado");
+            }, 'image/png');
         }
 
         function showLoginFromClient() {

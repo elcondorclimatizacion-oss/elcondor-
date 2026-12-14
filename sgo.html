@@ -1118,17 +1118,18 @@
                     caja: "CONDOR_50_50",
                     rubro: "📹 CCTV",
                     estado: "3-Agendada",
-                    fechas: "Sáb 12/12 • 08:00 hs (CONFIRMADA)",
+                    fechas: "Sáb 12/12 • 08:00 a 17:00 hs (CONFIRMADA • Calendar OK)",
                     totalMO: 1450000,
                     cobradoAntes: 0,
-                    diferidoDic: 1450000,
-                    cobradoMes: 0,
+                    diferidoDic: 725000,
+                    cobradoMes: 725000,
                     adicionalesMO: 0,
                     reintegrosPendientes: 0,
                     listaMateriales: "PRESUPUESTO MATERIALES DAHUA IP PoE (09/12/2026 — Neto $1.533.673,68 | c/IVA $1.855.745,15):\n• 3 u. Cámara Bullet IP 4MP Dahua DH-IPC-HFW1439TL1P-A-IL-0280B-S6-QH (Interior, Smart Dual Light 30m, MIC, PoE)\n• 2 u. Cámara Eyeball IP 2MP Dahua DH-IPC-HDW1230V-SA-0280B-S6 (Exterior, IR 30m, MIC, IP67, PoE)\n• 1 u. Grabador NVR 8CH Dahua DHI-NVR1108HS-S3/H\n• 1 u. Switch PoE Administrable Dahua 8p+1G 110W DH-CS4009-8ET1GT-110\n• 1 u. Disco Rígido 2 TB CCTV 24/7 Seagate SkyHawk\n• 2 u. Rollo Cable UTP Exterior 100% Cobre ×100m Signotel (200 m)\n• 1 u. Rack / Gabinete Mural Metálico 40×40×8 cm\n• 1 u. Zapatilla Multitoma Top 5 Tomas c/cable (N3199)\n• 5 u. Caja Estanca 115×115×50 mm TAAD CI3100\n• Insumos El Cóndor s/cargo: RJ45, capuchones, patch cords a medida, Fischer SX6/SX8, precintos UV y grampas.",
-                    estrategia: "Obra agendada Sábado 12/12 a las 08:00 hs en Comandante Carbonari 1609, CABA (La Boca). Instalación de 5 Cámaras IP PoE Dahua (3× 4MP interior + 2× 2MP exterior) + 180 m UTP 100% Cobre en superficie/cabreadas (sin cañería, Nivel 2 Media Altura 2,5–4 m) + Gabinete mural 40×40×8 + NVR 8CH + Switch PoE 8p + HDD 2 TB + App DMSS. MO: $1.450.000 (Factura C — 50% inicio $725.000 / 50% entrega $725.000). Equipo previsto: Pablo, Cristian y Axel. Checklist: escalera extensible 4-5m + tijera + arnés + rotomartillo SDS+ + mecha pasamuros 10/12x400 + escalonada + crimpeadora/tester RJ45 + notebook + monitor portátil + silicona neutra.",
+                    estrategia: "Obra confirmada Sábado 12/12 de 08:00 a 17:00 hs en Comandante Carbonari 1609, CABA (La Boca). Equipamiento DAHUA confirmado: 5 Cámaras IP PoE Dahua (3× 4MP interior + 2× 2MP exterior) + 180 m UTP 100% Cobre en superficie/cabreadas (sin cañería, Nivel 2 Media Altura 2,5–4 m) + Gabinete mural 40×40×8 + NVR 8CH + Switch PoE 8p + HDD 2 TB + App DMSS. MO: $1.450.000 (Factura C — Anticipo 50% $725.000 RECIBIDO / Saldo 50% $725.000 contra entrega). Equipo confirmado: Pablo, Cristian y Axel ($100.000 jornal). Checklist: escalera extensible 4-5m + tijera + arnés + rotomartillo SDS+ + mecha pasamuros 10/12x400 + escalonada + crimpeadora/tester RJ45 + notebook + monitor portátil + silicona neutra.",
                     movimientos: [
-                        { id: "n_lea_1112", fecha: "11/12 (Viernes)", tipo: "📅 Agenda", resumen: "Agendada obra Leandro (Comandante Carbonari 1609, La Boca) para mañana Sábado 12/12 a las 08:00 hs. MO $1.450.000 (50% inicio $725k / 50% entrega $725k • Factura C). 5 Cámaras IP PoE Dahua + 180 m UTP + NVR 8CH + Switch PoE." },
+                        { id: "c_lea_1112", fecha: "11/12 (Viernes)", tipo: "💰 Dinero", resumen: "Cobro Anticipo 50% Mano de Obra (Transferencia): $725.000 • Saldo restante contra entrega: $725.000 • Confirmado equipo Pablo + Cristian + Axel con equipos Dahua.", revert: { kind: "cobro_mo", monto: 725000 } },
+                        { id: "n_lea_1112", fecha: "11/12 (Viernes)", tipo: "📅 Agenda", resumen: "Agendada obra Leandro (Comandante Carbonari 1609, La Boca) Sábado 12/12 de 08:00 a 17:00 hs en SGO y Google Calendar. MO $1.450.000 (50% inicio $725k cobrado / 50% entrega $725k • Factura C). 5 Cámaras IP PoE Dahua + 180 m UTP + NVR 8CH + Switch PoE." },
                         { id: "n_lea_0912", fecha: "09/12 (Miércoles)", tipo: "💰 Presupuesto", resumen: "Presupuesto Materiales Dahua ($1.533.673,68 neto / $1.855.745,15 c/IVA) + MO $1.450.000 (08/12) + Checklist de Herramientas cargados en carpeta LEANDRO_LA_BOCA." }
                     ]
                 },
@@ -1546,6 +1547,7 @@
                         target.fechas = defObra.fechas;
                         target.estrategia = defObra.estrategia;
                         if (defObra.listaMateriales && !target.listaMateriales) target.listaMateriales = defObra.listaMateriales;
+                        if (typeof defObra.diferidoDic === "number") target.diferidoDic = defObra.diferidoDic;
                         if ((defObra.cobradoMes || 0) > (target.cobradoMes || 0)) target.cobradoMes = defObra.cobradoMes;
                         if ((defObra.adicionalesMO || 0) > (target.adicionalesMO || 0)) target.adicionalesMO = defObra.adicionalesMO;
                         if (Array.isArray(defObra.movimientos)) {
